@@ -32,6 +32,11 @@ TRAIN_SHARDS = [
     SHARDS_DIR / "lane_c_all_train.jsonl",
     SHARDS_DIR / "lane_d_all_train.jsonl",
     SHARDS_DIR / "lane_e_vlm_train.jsonl",
+    SHARDS_DIR / "w2_lane_a_all_train.jsonl",
+    SHARDS_DIR / "w2_lane_b_all_train.jsonl",
+    SHARDS_DIR / "w2_lane_c_all_train.jsonl",
+    SHARDS_DIR / "w2_lane_d_all_train.jsonl",
+    SHARDS_DIR / "w2_lane_e_vlm_train.jsonl",
 ]
 
 VALID_SHARDS = [
@@ -40,6 +45,11 @@ VALID_SHARDS = [
     SHARDS_DIR / "lane_c_all_valid.jsonl",
     SHARDS_DIR / "lane_d_all_valid.jsonl",
     SHARDS_DIR / "lane_e_vlm_valid.jsonl",
+    SHARDS_DIR / "w2_lane_a_all_valid.jsonl",
+    SHARDS_DIR / "w2_lane_b_all_valid.jsonl",
+    SHARDS_DIR / "w2_lane_c_all_valid.jsonl",
+    SHARDS_DIR / "w2_lane_d_all_valid.jsonl",
+    SHARDS_DIR / "w2_lane_e_vlm_valid.jsonl",
 ]
 
 
@@ -188,9 +198,44 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def filter_cross_split_disjoint(
+    train_rows: list[dict[str, Any]],
+    valid_rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Fail-closed cross-split disjointness: drop any valid row overlapping train on 12-gram or Jaccard >= 0.70."""
+    train_ng: set[str] = set()
+    train_code: list[frozenset[str]] = []
+    for r in train_rows:
+        pb = "\n".join(gate.msg_text(m) for m in r["messages"] if isinstance(m, dict) and m.get("role") == "user")
+        cb = "\n".join(code for _f, code in gate.extract_code_artifacts(r["messages"]))
+        train_ng.update(gate.ngrams12(pb) | gate.ngrams12(cb))
+        sh = gate.alpha_rename_code_5_shingles(cb)
+        if len(sh) >= 10:
+            train_code.append(sh)
+
+    kept: list[dict[str, Any]] = []
+    drop_12g = 0
+    drop_jac = 0
+    for r in valid_rows:
+        pb = "\n".join(gate.msg_text(m) for m in r["messages"] if isinstance(m, dict) and m.get("role") == "user")
+        cb = "\n".join(code for _f, code in gate.extract_code_artifacts(r["messages"]))
+        if (gate.ngrams12(pb) | gate.ngrams12(cb)) & train_ng:
+            drop_12g += 1
+            continue
+        sh = gate.alpha_rename_code_5_shingles(cb)
+        if len(sh) >= 10 and any(gate.jaccard_sim(sh, tsh) >= 0.70 for tsh in train_code):
+            drop_jac += 1
+            continue
+        kept.append(r)
+    return kept, drop_12g, drop_jac
+
+
 def main() -> None:
     train_rows = load_rows(TRAIN_SHARDS)
     valid_rows = load_rows(VALID_SHARDS)
+    valid_rows, drop_12g, drop_jac = filter_cross_split_disjoint(train_rows, valid_rows)
+    if drop_12g or drop_jac:
+        print(f"Cross-split disjointness filter dropped from valid: 12gram={drop_12g}, jaccard_070={drop_jac}")
 
     # Deterministic shuffle
     random.Random(20261214).shuffle(train_rows)
