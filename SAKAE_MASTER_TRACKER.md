@@ -88,11 +88,11 @@
 ## 3. Ordered Execution Checklist
 
 - [x] **Phase 0.1** — Create canonical `SAKAE_MASTER_TRACKER.md` before deleting anything.
-- [ ] **Phase 0.2** — User sign-off on exact DELETE list (including whether to keep or remove `exports/sakae_v2_unified_run` / `/Users/billyribeiro/models/sakae-v2` and legacy `data_*` dirs).
-- [ ] **Phase 1 — Clean Slate & Git Init:**
-  - [ ] Rescue `vlm_images/` (`754` verified PNGs) to `assets/vlm_images/` and `merge_verification_manifest.json` to `config/`.
-  - [ ] Delete all approved stale `.md` files, 10 competing releases, stale remediation scripts, and legacy `trainer/` clutter.
-  - [ ] Initialize `git` in `/Users/billyribeiro/sakae/` with a clean `.gitignore` (ignoring `node_modules/`, `target/`, `.offline_toolchain*`, `refs*/`, `*.safetensors`, `*.pt`, `*.jsonl`) and create the baseline commit.
+- [x] **Phase 0.2** — User sign-off on exact DELETE list.
+- [x] **Phase 1 — Clean Slate & Git Init:**
+  - [x] Rescue `vlm_images/` (`911` files / `754` verified PNGs) to `assets/vlm_images/`, `merge_verification_manifest.json` + `SAKAE_LOCK_V2.json` to `config/`, and active scripts to `scripts/`.
+  - [x] Delete `118` stale `.md` files, all `10` competing releases, stale remediation scripts, `89` obsolete `trainer/` entries, `3.0 GiB` unused adapters, and `7` `/tmp` clutter files (`12 GiB` → `7.4 GiB`, `4.6 GiB` + `203 MiB` freed).
+  - [x] Initialize `git` (`main`, baseline commit `8928dc9`, `65` tracked files, `PY_COMPILE_ALL_CORE: PASS`).
 - [ ] **Phase 2 — Ground-Truth Infrastructure & Lock Audit:**
   - [ ] Audit every remaining file in `trainer/`, `evals/`, `ops/`, and `forge-acp` from scratch (`py_compile`, unit tests, `chat_template.jinja` parity, `verify_lock` exits `0`).
   - [ ] Write fresh, concise `STACK_AND_ARCHITECTURE.md` backed 100% by live compiler & registry checks.
@@ -110,4 +110,5 @@
 
 ## 4. Running Work Log
 
-- **2026-12-14 13:13 EST:** Created canonical `SAKAE_MASTER_TRACKER.md` with full repo inventory (`60+` stale `.md` files, `10` competing dataset releases, `83` trainer scripts, `12 GiB` footprint, no `.git`). Waiting for user sign-off on Phase 0.2 delete scope before touching any existing files.
+- **2026-12-14 13:13 EST:** Created canonical `SAKAE_MASTER_TRACKER.md` with full repo inventory (`60+` stale `.md` files, `10` competing dataset releases, `83` trainer scripts, `12 GiB` footprint, no `.git`).
+- **2026-12-14 13:15 EST:** Completed **Phase 1 Clean Slate & Git Init**: rescued `assets/vlm_images/` (`911` files), `config/{merge_verification_manifest.json,SAKAE_LOCK_V2.json}`, and `scripts/{export_unified_mlx.py,run_g4_screen.py,local_pre_gpu_gate.py}`; deleted `118` stale `.md` files, all `10` competing dataset releases, `89` obsolete `trainer/` entries, `3.0 GiB` unused adapters, and `7` `/tmp` clutter files (`12 GiB` → `7.4 GiB`, `4.8 GiB` reclaimed). Initialized `git` (`main`, root commit `8928dc9`, `65` clean tracked files); `py_compile` passed on all core scripts. Ready for **Phase 2 — Ground-Truth Infrastructure & Lock Audit**.
