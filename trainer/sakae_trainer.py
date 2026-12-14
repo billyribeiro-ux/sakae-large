@@ -3706,7 +3706,13 @@ def read_datasets(args, cfg):
             min_pixels=cfg.min_pixels, max_pixels=cfg.max_pixels, vlm_max_len=cfg.vlm_max_len,
             strict_omlx_order=True,
         )
-    st, sv, dt, dv = (read_rows(p) for p in (args.sft_train, args.sft_valid, args.divpo_train, args.divpo_valid))
+    st = read_rows(args.sft_train)
+    sv = read_rows(args.sft_valid)
+    has_divpo = (args.divpo_train is not None and args.divpo_valid is not None)
+    if not cfg.sft_only:
+        require(has_divpo, "full SFT+DivPO run requires both --divpo-train and --divpo-valid")
+    dt = read_rows(args.divpo_train) if has_divpo else []
+    dv = read_rows(args.divpo_valid) if has_divpo else []
     for left, right in ((st, sv), (dt, dv)):
         require({r["id"] for r in left}.isdisjoint(r["id"] for r in right), "train/validation ID overlap")
     require({bucket_of(r) for r in sv} == set(BUCKETS), "incomplete SFT bucket inventory")
@@ -3745,9 +3751,10 @@ def read_datasets(args, cfg):
                 "rejected": rejected_enc,
             })
         return out
-    train, valid = pairs(dt), pairs(dv)
-    train_keys = {comparison_key(row) for row in train}
-    require(train_keys.isdisjoint(comparison_key(row) for row in valid), "train/validation encoded comparison overlap")
+    train, valid = (pairs(dt), pairs(dv)) if has_divpo else ([], [])
+    if has_divpo:
+        train_keys = {comparison_key(row) for row in train}
+        require(train_keys.isdisjoint(comparison_key(row) for row in valid), "train/validation encoded comparison overlap")
     trained_tasks = {task_prefix_key(e) for e in examples}
     trained_tasks.update(task_prefix_key(row[side]) for row in train for side in ("chosen", "rejected"))
     sft_overlap = [row["id"] for row, e in zip(sv, supervised_valid, strict=True)
@@ -3757,36 +3764,48 @@ def read_datasets(args, cfg):
     require(not (sft_overlap or divpo_overlap),
             f"held-out task prefix occurs in training: SFT {len(sft_overlap)} {sft_overlap[:3]}, "
             f"DivPO {len(divpo_overlap)} {divpo_overlap[:3]}")
-    pool_sizes(
-        valid,
-        {row["source_pool"] for row in train},
-        args.allow_small_pools,
-        diagnostic_only_pools=cfg.diagnostic_only_pools,
-    )
-    random.Random(20261201).shuffle(train)
+    if has_divpo:
+        pool_sizes(
+            valid,
+            {row["source_pool"] for row in train},
+            args.allow_small_pools,
+            diagnostic_only_pools=cfg.diagnostic_only_pools,
+        )
+        random.Random(20261201).shuffle(train)
     print("SFT packing", json.dumps(stats), flush=True)
     return sft_batches, supervised_valid, train, valid
 
 
 def load_verified_datasets(args, cfg):
-    paths = {name: getattr(args, name) for name in ("sft_train", "sft_valid", "divpo_train", "divpo_valid")}
-    for name, path in paths.items():
-        require(path is not None, f"missing --{name.replace('_', '-')}")
+    required_names = ("sft_train", "sft_valid") if cfg.sft_only else ("sft_train", "sft_valid", "divpo_train", "divpo_valid")
+    paths = {}
+    for name in ("sft_train", "sft_valid", "divpo_train", "divpo_valid"):
+        path = getattr(args, name)
+        if name in required_names:
+            require(path is not None, f"missing --{name.replace('_', '-')}")
+        if path is not None:
+            paths[name] = path
+    if cfg.sft_only:
+        require(
+            ("divpo_train" in paths) == ("divpo_valid" in paths),
+            "in --sft-only mode, provide either both --divpo-train/--divpo-valid or neither",
+        )
+    has_divpo = ("divpo_train" in paths and "divpo_valid" in paths)
     hashes = {name: file_sha(path) for name, path in paths.items()}
     require(args.tokenizer_json is not None and file_sha(args.tokenizer_json) == TOKENIZER_SHA,
             "unrecognized production tokenizer")
-    audit_path = Path(args.divpo_valid).parent / "SHORTCUT_AUDIT.json"
-    if not cfg.diagnostic_only_pools and audit_path.is_file():
+    audit_path = Path(args.divpo_valid).parent / "SHORTCUT_AUDIT.json" if has_divpo else None
+    if has_divpo and not cfg.diagnostic_only_pools and audit_path is not None and audit_path.is_file():
         aux = load_diagnostic_only_pools_from_audit(audit_path)
         if aux:
             cfg.diagnostic_only_pools = aux
     datasets = read_datasets(args, cfg)
     require(all(file_sha(path) == hashes[name] for name, path in paths.items()) and
             file_sha(args.tokenizer_json) == TOKENIZER_SHA, "dataset or tokenizer changed while loading")
-    # Fail-closed 6-pillar & per-pool shortcut enforcement on production releases
-    if not cfg.allow_small_pools:
+    # Fail-closed 6-pillar & per-pool shortcut enforcement on production releases with DivPO
+    if has_divpo and not cfg.allow_small_pools:
         present_pillars = {pillar_of(p) for p in datasets[3]}
-        if audit_path.is_file() or present_pillars >= set(PILLARS):
+        if (audit_path is not None and audit_path.is_file()) or present_pillars >= set(PILLARS):
             raw_dv = read_rows(args.divpo_valid)
             enc_map = {
                 p["id"]: {
@@ -5522,7 +5541,8 @@ def cli(argv=None):
         )
         check_summary = {
             "status": "PASS",
-            "scope": "CPU data qualification",
+            "scope": "CPU data qualification (sft_only)" if cfg.sft_only else "CPU data qualification",
+            "sft_only": cfg.sft_only,
             "max_len": cfg.max_len,
             "vlm_max_len": cfg.vlm_max_len,
             "sft_packs": packed_text_sft,

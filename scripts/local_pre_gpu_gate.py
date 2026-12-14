@@ -1,4 +1,4 @@
-#!/Users/billyribeiro/sakae/data_audit/.work/py/bin/python
+#!/usr/bin/env python3
 """Sakae v2 ($0.00) Local Pre-GPU Qualification Gate.
 
 Modular 5-stage fail-closed local gate before any cloud GPU spend:
@@ -59,7 +59,7 @@ OXLINT_BIN = (
 SVELTE_COMPILER_ENTRY = OFFLINE_TC / "node_modules" / "svelte" / "src" / "compiler" / "index.js"
 OMLX_PYTHON = Path("/Users/billyribeiro/.omlx/bin/omlx-cluster-python")
 FORGEV1_DIR = Path("/Users/billyribeiro/Library/CloudStorage/GoogleDrive-willribeirodrums@gmail.com/My Drive/Forge-Models-Archive/forgev1")
-SFT_ANCHOR_DIR = SAKAE_ROOT / "exports/sakae_master_run/mlx_candidates/sft_anchor_damped"
+SFT_ANCHOR_DIR = SAKAE_ROOT / "exports/sakae_v2_unified_run/mlx_candidates/u2_ep1_00_g075"
 
 FROZEN_BENCHMARKS = {
     "SAB70_v2": Path("/Users/billyribeiro/sakae-small/evals/benchmarks/ship_auditor_bench_v2_2026.jsonl"),
@@ -136,7 +136,12 @@ POLICY_LEAK_PATTERNS = {
     "vitest_direct_import": re.compile(r"""from\s+['"]vitest['"]"""),
     "sk_legacy_app_stores": re.compile(r"""['"]\$app/stores['"]"""),
     "sk_legacy_app_environment": re.compile(r"""['"]\$app/environment['"]"""),
-    "sk_legacy_svelte_config_js": re.compile(r"\bsvelte\.config\.js\b"),
+    "sk_legacy_env_module": re.compile(r"""['"]\$env/(?:static|dynamic)/(?:public|private)['"]"""),
+    "svelte5_banned_const_tag": re.compile(r"\{@const\b"),
+    "sk_legacy_svelte_config_js": re.compile(r"\bsvelte\.config\.(?:js|ts|mjs)\b"),
+    "sk_legacy_dollar_lib": re.compile(r"""['"]\$lib/"""),
+    "plain_vite_define_config": re.compile(r"""import\s+\{[^}]*\bdefineConfig\b[^}]*\}\s+from\s+['"]vite['"]"""),
+    "rust_banned_chrono": re.compile(r"\bchrono::"),
     "sk_legacy_invalidate_all": re.compile(r"\binvalidateAll\s*\("),
     "deprecated_valibot_v0": re.compile(r"\bv\.(?:string|number|boolean|array)\s*\(\s*\["),
     "pkg_mgr_forbidden_cli": re.compile(r"(?<![\w/.-])(?:npm\s+(?:install|run|test|exec|ci)|npx\s+|yarn\s+(?:add|install|run|test)|bun\s+(?:add|install|run|test))"),
@@ -155,13 +160,14 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def resolve_splits(args: argparse.Namespace) -> dict[str, Path]:
     splits: dict[str, Path] = {}
+    allowed = ("sft_train", "sft_valid") if getattr(args, "sft_only", False) else ("sft_train", "sft_valid", "divpo_train", "divpo_valid")
     if args.dataset_dir:
         ddir = Path(args.dataset_dir).resolve()
-        for name in ("sft_train", "sft_valid", "divpo_train", "divpo_valid"):
+        for name in allowed:
             cand = ddir / f"{name}.jsonl"
             if cand.is_file():
                 splits[name] = cand
-    for name in ("sft_train", "sft_valid", "divpo_train", "divpo_valid"):
+    for name in allowed:
         val = getattr(args, name, None)
         if val:
             splits[name] = Path(val).resolve()
@@ -260,8 +266,19 @@ def extract_code_artifacts(msgs: list[dict[str, Any]]) -> list[tuple[str, str]]:
         if txt:
             cleaned = RE_DIFF_BLOCK.sub("", txt)
             cleaned = RE_TOOL_CALL_XML.sub("", cleaned)
-            for lang, body in RE_CODE_BLOCK.findall(cleaned):
-                out.append((lang.strip().lower(), body))
+            for match in RE_CODE_BLOCK.finditer(cleaned):
+                lang = match.group(1).strip().lower()
+                body = match.group(2)
+                if not lang:
+                    pre = cleaned[max(0, match.start() - 160):match.start()]
+                    fm = re.findall(r"([a-zA-Z0-9_./-]+\.(?:svelte|rs|ts|mts|js|mjs))\b", pre)
+                    if fm:
+                        lang = fm[-1].lower()
+                    elif "<script" in body and ("$state(" in body or "$props(" in body or "$derived(" in body):
+                        lang = "svelte"
+                    elif re.search(r"(?m)^\s*(?:pub\s+)?(?:async\s+)?fn\s+\w+|^\s*use\s+[a-z_][a-z0-9_]*::", body):
+                        lang = "rust"
+                out.append((lang, body))
     return out
 
 
@@ -505,6 +522,28 @@ def run_check_parity(splits: dict[str, Path]) -> dict[str, Any]:
                 if RE_DOUBLE_THINK.search(rendered):
                     counts["rows_double_think"] += 1
 
+                # Single leading system message invariant (STACK_AND_ARCHITECTURE.md)
+                sys_indices = [idx for idx, m in enumerate(msgs) if isinstance(m, dict) and m.get("role") == "system"]
+                if sys_indices != [0]:
+                    counts["rows_missing_or_multi_system"] += 1
+
+                # Declared tool schema parity invariant (forge-acp 10 canonical tools)
+                if isinstance(tools, list):
+                    for tdef in tools:
+                        if not isinstance(tdef, dict):
+                            counts["legacy_or_unknown_tool_schemas"] += 1
+                            continue
+                        fn = tdef.get("function") if isinstance(tdef.get("function"), dict) else tdef
+                        tname = str(fn.get("name") or "")
+                        if tname not in CANONICAL_TOOLS:
+                            counts["legacy_or_unknown_tool_schemas"] += 1
+                        elif tname == "edit_file":
+                            props = ((fn.get("parameters") or {}).get("properties") or {})
+                            if any(k in props for k in ("start_line", "end_line", "old_str", "new_str")) or not (
+                                {"path", "search", "replace"} <= set(props.keys())
+                            ):
+                                counts["legacy_edit_file_tool_schemas"] += 1
+
                 last_user_idx = -1
                 for idx, m in enumerate(msgs):
                     if isinstance(m, dict) and m.get("role") == "user":
@@ -573,6 +612,9 @@ def run_check_parity(splits: dict[str, Path]) -> dict[str, Any]:
             + counts["canonical_param_mismatches"]
             + counts["vlm_image_before_text_violations"]
             + counts["rows_synthetic_think_filler"]
+            + counts["rows_missing_or_multi_system"]
+            + counts["legacy_or_unknown_tool_schemas"]
+            + counts["legacy_edit_file_tool_schemas"]
         )
         total_defects += split_defects
         per_split[sname] = dict(counts)
@@ -1244,6 +1286,7 @@ def run_check_leakage(
     mult_violations = 0
     share_violations = 0
     sym_violations = 0
+    leakage_render_errors = 0
 
     for sname, spath in splits.items():
         rows = load_jsonl(spath)
@@ -1308,7 +1351,7 @@ def run_check_leakage(
                         total_sup_tokens += sup_n
                         pool_tokens[spool] += sup_n
                     except Exception:
-                        pass
+                        leakage_render_errors += 1
                 if "chosen" in pair_metrics and "rejected" in pair_metrics:
                     divpo_by_pool[spool].append(pair_metrics)
             else:
@@ -1321,7 +1364,7 @@ def run_check_leakage(
                         total_sup_tokens += sup_n
                         pool_tokens[spool] += sup_n
                     except Exception:
-                        pass
+                        leakage_render_errors += 1
 
         c_cl, c_max, f_cl, f_max = cluster_jaccard_070(cluster_items)
         max_mult = max(c_max, f_max)
@@ -1466,11 +1509,13 @@ def run_check_leakage(
         and mult_violations == 0
         and share_violations == 0
         and sym_violations == 0
+        and leakage_render_errors == 0
     )
     return {
         "gate": "leakage_and_bloat",
         "passed": passed,
         "benchmark_errors": bench_errors,
+        "render_errors": leakage_render_errors,
         "total_leakage_hits": leak_hits,
         "cross_split_leakage": {
             "checked_pairs": checked_pairs,
@@ -1924,6 +1969,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-pool-token-share", type=float, default=0.18, help="Max allowed single-pool supervised token share (default: 0.18)")
     ap.add_argument("--max-symmetry-ceiling", type=float, default=0.70, help="Max allowed 5-axis DivPO symmetry score (default: 0.70)")
     ap.add_argument("--omlx-url", default="http://127.0.0.1:8123/v1", help="Local oMLX base URL (default: http://127.0.0.1:8123/v1)")
+    ap.add_argument("--sft-only", action="store_true", help="Gate SFT splits only (sft_train + sft_valid) without requiring DivPO splits")
     ap.add_argument("--check-parity", action="store_true", help="Run Stage 1 rendering.py/omlx.rs parity & wire hygiene checks")
     ap.add_argument("--check-compilers", action="store_true", help="Run Stage 2 Svelte/TS/Oxlint/Rust/policy/autofixer checks")
     ap.add_argument("--check-leakage", action="store_true", help="Run Stage 3 frozen benchmark leakage, multiplicity, token share & 5-axis symmetry checks")
