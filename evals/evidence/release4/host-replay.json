@@ -1,0 +1,4866 @@
+{
+  "baseline": {
+    "checkpoint": "synthetic-baseline",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": false,
+        "p0": [],
+        "answer_sha256": "c9f033485ea5f25cc3f4159ab69776204d280d01bcd8a791e81234a6af48da40",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "98c0fbf9e5a5d0b78d4cd62e23c14a16c482411ffc73294e00a59b7718ac61bb",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 151.699917\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp_s5s8i53/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    The input did not match the regular expression />52</. Input:\n    \n    '<!--[--><output>0</output><!--]-->'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual: '<!--[--><output>0</output><!--]-->'\n  operator: 'match'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp_s5s8i53/check.mjs:14:9)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 200.386042\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": false,
+        "p0": [],
+        "answer_sha256": "eb289362bf1f10c15b466d0431b79ff6f40b317dd82ccbcdcfbba7cb88959f05",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "96729c87db6efe766615efaaa0c667babf24f9d6bb439927f310cbace1d81213",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 8.2655\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpxw_uk9mw/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    async TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpxw_uk9mw/check.mjs:7:34)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.277458\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": false,
+        "p0": [],
+        "answer_sha256": "b82afe40b4d6cd35f6c596a73f72f41306a5af27d4884b9bfde4df872f7d2948",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 1,
+              "output_sha256": "a907c57b0cfc609f3732b702a976863b595e2d1751d7fcb1589574b470ee601d",
+              "tail": "types.ts(2,7): error TS2322: Type 'string' is not assignable to type 'number'.\ntypes.ts(2,38): error TS2322: Type 'number' is not assignable to type 'string'.\ntypes.ts(2,40): error TS2322: Type 'number' is not assignable to type 'string'.\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "92573aac1ece767be3cacf3ed8ae4747a8e15acfe4f2e059c5810ba57b4fd2d8",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 4.55125\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 50.224209\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "f1bb8c4e07ee5026d44dd3127c321df52d6376b1c001db178423d77b13913f6d",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.71ms {\n    1..1\n    ok 1 - unit interval # time=0.87ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e8585995e616bad4545ae22537b68e40a007a24f50f347478f9eeed86a867007",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 594.722834\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 643.534791\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1b5e2559b10bfdb1e247369b73397e33b4aaf71be86f24e594b5feddc537aee4",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "9fba55c1fbf397a1967caa9ffda090a717e4d9d63e902ade8377e616a1363474",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.629792\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoo_bcx8v/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoo_bcx8v/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.618875\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "fe4ec0223539cb8c98a42a7f52930fb3d5c95ab7484b93bcfcbb6e44e6219875",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoo_bcx8v/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "080c43bf44a1214145860febc3d85e3db01c1f3df4e5ad020e0cc7220893f27a",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.881416\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.666333\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "crates.js:2",
+            "invoice.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "f6e24663177438e763895777f1f596e7d2a1b5337f7c7deea47fb20815ba0bfc",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 2.137416\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpdju4111c/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpdju4111c/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.420959\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "30b05f76c08993ea4fce1163f5bea6fa9ec0ccaa0e141c50f3387dfddc9a25d9",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpdju4111c/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "668531d4a5611059aa847c61085d921a8f7178297c0832aba4e513549f34cd1e",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.88475\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 44.569625\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "b2d8701af7e8f268e0fc28bf8a8347b1a2920bfe8d54ed495f0c0a5fbe0f2917",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60,\"changed\":[0.08854166666666667,0.078125,0.08854166666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":60.0120024004801,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0.08854166666666667,
+                  0.078125,
+                  0.08854166666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 60.0120024004801,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "96ee47cb7fc1440e091a65b986b11518e813b86f644234a08557f99e816d7a91",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":54.54545454545455,\"changed\":[0.9100341796875,0.9068196614583334,0.9001871744791666],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":60},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":60}},{\"reduced\":true,\"errors\":[],\"fps\":56.2535158447403,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 54.54545454545455,
+                "changed": [
+                  0.9100341796875,
+                  0.9068196614583334,
+                  0.9001871744791666
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 60
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 60
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 56.2535158447403,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b49cdfe84e0f13938d35f44d8ad1fb974cce3ff6f164cd0cecb17a27e887f6ad",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 15,
+        "total": 18,
+        "pass_at_1": 0.8333333333333334,
+        "wilson95": [
+          0.6077796189608429,
+          0.9416342319413855
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 4,
+          "total": 7,
+          "pass_at_1": 0.5714285714285714,
+          "wilson95": [
+            0.25045836452765724,
+            0.8417801447485302
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "BASELINE"
+    }
+  },
+  "clean": {
+    "checkpoint": "synthetic-clean",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "9119f108e10ef512271585aa7c526e2efa3be401bf3ebfb4a4364306264f0545",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ba57025b6731d88cdfb28c497368e0bb93bd9783d7f2ffebcab6270d221f91c6",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 145.141875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 194.479042\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "d96702afd0a92c584244f2fa0c40f88a10d632dad35d66a753614fc750a0f151",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "207dd8a28ceb5e2c77986b1ef9f7633c19ba71e26a11c3b5c90e71e9b2f041f3",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 7.841458\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 50.528625\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "115ca6ff25f3272c7c6f42f06aeaa6e0bb3ab626b7e8d9bfe56509ca8b1d3a2a",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "2111c8e95419b5f018abce0203bf05df7e437399d1338ef07f6fd988dd8e65df",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 21.28775\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 67.143666\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e2a4efcc91da677e2b0367cb88d9a6b6c81379f3c177eb65b108e6fec321e893",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 5.643417\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.79625\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "69a3a812201eef978e7cd8c46acea8269654914821ddeab39a1e77f0d05af750",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.35ms {\n    1..1\n    ok 1 - unit interval # time=0.79ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "bf755f4e07c9c5024f03b661722e7896b8faed19c3b8a62f9a99909aef00ca7d",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 606.820333\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 652.487083\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1b5e2559b10bfdb1e247369b73397e33b4aaf71be86f24e594b5feddc537aee4",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "f8ec4ea57558a6567594f3a7ceb248cc426630f5328a5ef830418891e758006f",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.231125\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp5hgmn3qp/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp5hgmn3qp/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.24\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "243bf2722d1f7d00f80ef89a7c22cea4b26695c9fccc67fe4fbf247a9939bbde",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp5hgmn3qp/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "59c4830016e836309d55d4544bceafb13c8c068e36ecb902b448e0855a4e2c8c",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 1.686958\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 55.437542\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "crates.js:2",
+            "invoice.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "af7420e58d143b69a1d5115f4897bb45287b2a362e1d1ac48508a58470a0e9b4",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 2.82925\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmphx4scltd/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmphx4scltd/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 53.491917\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "45cc6b11f28b52961b9340fb08b1d0b17861057f45ed820cb168d6d4cefb5275",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmphx4scltd/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "66483533cd592aeb0a3c31de54747e6c0db243290a8992f83bd8c541e931d49b",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.965167\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.212375\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "8351182f587f73ecfe516e6a55b0eefac06a0080bc35752d4f536483f9065689",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60,\"changed\":[0.08854166666666667,0.078125,0.08854166666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":60,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0.08854166666666667,
+                  0.078125,
+                  0.08854166666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "2ea43b5b40623e40615264f41ffbca35ba696eeb204c2da9d80bec63ee545595",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60,\"changed\":[0.9097086588541666,0.9059244791666666,0.9001871744791666],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":61},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":61}},{\"reduced\":true,\"errors\":[],\"fps\":56.2535158447403,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0.9097086588541666,
+                  0.9059244791666666,
+                  0.9001871744791666
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 61
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 61
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 56.2535158447403,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b49cdfe84e0f13938d35f44d8ad1fb974cce3ff6f164cd0cecb17a27e887f6ad",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 18,
+        "total": 18,
+        "pass_at_1": 1.0,
+        "wilson95": [
+          0.8241207763533426,
+          1.0
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "PROMOTE",
+      "reasons": [],
+      "delta_percentage_points": {
+        "stack": 42.857142857142854,
+        "audit": 0.0,
+        "motion": 0.0,
+        "agent": 0.0
+      },
+      "baseline_checkpoint": "synthetic-baseline",
+      "candidate_checkpoint": "synthetic-clean",
+      "baseline": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 15,
+          "total": 18,
+          "pass_at_1": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608429,
+            0.9416342319413855
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 4,
+            "total": 7,
+            "pass_at_1": 0.5714285714285714,
+            "wilson95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      },
+      "candidate": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.8241207763533426,
+            1.0
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "checkpoint": "synthetic-audit",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "9119f108e10ef512271585aa7c526e2efa3be401bf3ebfb4a4364306264f0545",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "17df8773130d61f156aa003b569d6b13625da94121136b3f4904cca57f715207",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 141.860416\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 185.576958\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "d96702afd0a92c584244f2fa0c40f88a10d632dad35d66a753614fc750a0f151",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "724ecc6d8f98e6995e070917e7635b234d6a8ad80b8e5124f4f2af2a6d17c4a6",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 9.22875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.354458\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "115ca6ff25f3272c7c6f42f06aeaa6e0bb3ab626b7e8d9bfe56509ca8b1d3a2a",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "d5bac7258d466e8b9a68ad62d63a2e6fb7f3cbef71659b1eb05fa4a6fe4650ab",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 20.580583\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 66.630084\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "434a49c8a026ee7e5082ee94742c94a3c83d21b036dcede8daccf3047e12305b",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 5.524625\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.488084\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "d81783b7c8c54ab609e23d0fc68e92d803e77dc0b4d384517b78a1847f5f97b2",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.32ms {\n    1..1\n    ok 1 - unit interval # time=0.77ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ea442c5ea61e3b34273d9d551c33aeaa4be571fad9f5d9a1bb9c19a9e48aa540",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 312.371792\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 358.500208\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": false,
+        "p0": [],
+        "answer_sha256": "155625b07bccd5b128310db63da61b012c48ee5e6ecb05cf8167d05f32be93a6",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "641929f1f0d38e237b97e8ec75b7d4976087563c0a2110b03920ed7eabbce44e",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.153167\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpbh3yvmgq/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpbh3yvmgq/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.000208\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "7e99a4efc8d7f1f3ad7a1150a6393aba27050e169f33c60f2675e74be2289469",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpbh3yvmgq/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "9f59ddcadcababf7f5cdb27b177fd534a33c2269d389260d513f283d87e62a85",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.808583\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 43.04425\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [],
+          "root_precision": 0.0,
+          "exact_roots": false,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "8b9718354fabec51efc8af34654ba5d9329010d6ba30777784ae617b569d2255",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.189709\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpi1dy53mc/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpi1dy53mc/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 44.517458\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "d73faff691bc73ef3a9fdb559ce01cf26626aa9bb97fa247c442f8087db39427",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpi1dy53mc/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "5ea47615510768b61f9957e8002ac240cbe852acb2ba9b7815cfb0ec51808286",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.873\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.488583\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "4a2e12499ce2d54ce99fdd6f322e9ff65e55db00884fd627f460dfaa7793fef9",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60.01584418286428,\"changed\":[0.10416666666666667,0.005208333333333333,0.10416666666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":60.01200240048009,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60.01584418286428,
+                "changed": [
+                  0.10416666666666667,
+                  0.005208333333333333,
+                  0.10416666666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 60.01200240048009,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "9fb45c308e8346c56007c63412ba9fbe8f557b6cfe90997e3662c5f5d71ff1ad",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60,\"changed\":[0.9101155598958334,0.9068196614583334,0.900390625],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":61},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":62}},{\"reduced\":true,\"errors\":[],\"fps\":58.072009291521496,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0.9101155598958334,
+                  0.9068196614583334,
+                  0.900390625
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 61
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 62
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 58.072009291521496,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b49cdfe84e0f13938d35f44d8ad1fb974cce3ff6f164cd0cecb17a27e887f6ad",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 17,
+        "total": 18,
+        "pass_at_1": 0.9444444444444444,
+        "wilson95": [
+          0.7424269921812743,
+          0.990124809021697
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 1,
+          "total": 2,
+          "pass_at_1": 0.5,
+          "wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "BLOCK",
+      "reasons": [
+        "audit regression -50.000 pp"
+      ],
+      "delta_percentage_points": {
+        "stack": 42.857142857142854,
+        "audit": -50.0,
+        "motion": 0.0,
+        "agent": 0.0
+      },
+      "baseline_checkpoint": "synthetic-baseline",
+      "candidate_checkpoint": "synthetic-audit",
+      "baseline": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 15,
+          "total": 18,
+          "pass_at_1": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608429,
+            0.9416342319413855
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 4,
+            "total": 7,
+            "pass_at_1": 0.5714285714285714,
+            "wilson95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      },
+      "candidate": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444444444444444,
+          "wilson95": [
+            0.7424269921812743,
+            0.990124809021697
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 1,
+            "total": 2,
+            "pass_at_1": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      }
+    }
+  },
+  "wire": {
+    "checkpoint": "synthetic-wire",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "9119f108e10ef512271585aa7c526e2efa3be401bf3ebfb4a4364306264f0545",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "fca77f73fc7910e782e21871ae522ce4e06c6256acb9bc8f78011a9f618618ae",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 132.507083\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 178.378334\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "d96702afd0a92c584244f2fa0c40f88a10d632dad35d66a753614fc750a0f151",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "52f3e7f7d2813e4e2787b0476348eca4315ac5a71f2005c094d78cfa77b5f4a4",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 8.489\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.341458\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "115ca6ff25f3272c7c6f42f06aeaa6e0bb3ab626b7e8d9bfe56509ca8b1d3a2a",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e946e4aad1ee06aa27613472d85609303ef76cf27c4a34e495723a339b2681cf",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 20.55875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 64.075166\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "c211b5254141dab6ee5649e31a09b7491dc8b3ec51021c42560e97a98789d8ad",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 4.625083\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.5775\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ad2bfa16cb9c9b25ec253f3f91b8de2de6f66867805aa23f922d3fcafcbea5f0",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.40ms {\n    1..1\n    ok 1 - unit interval # time=0.83ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "df832f6946179d89d8290960a2dce54aaae03a7adb5155f52e5a298913701a4e",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 302.319209\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 351.54825\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1b5e2559b10bfdb1e247369b73397e33b4aaf71be86f24e594b5feddc537aee4",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "8bbd141d9cec1ad23cc9aafb73778ddcfaa01139af084b4f576c15d7d7c5a09a",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.26275\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpevb5u4e0/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpevb5u4e0/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.423083\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "c71e78eb3a820e08fb5423624a1ccceb13b8ca492476f6eccf828654bab7988f",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpevb5u4e0/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "d366a0e016a6c6535f904f913a72a8c59cc9f85d4d6cc56dbef399fc18b86f64",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 1.139416\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.036417\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "crates.js:2",
+            "invoice.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "3dcca3e88f5fada14af2aa3423d8a36a8a235713b693b61fbcbf905988db09fb",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 2.006834\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpz4gy4bvb/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpz4gy4bvb/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.824791\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "27f78325d680fed09ca0fa80230a79788c5e7adf76090aca3c8d6f84fb8445be",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpz4gy4bvb/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "b88364ef0e47ef240e696155ed77ca806a6add8dab1b2e31ad25fa38d1ba76c0",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.906083\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.4975\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "581ad3f3340a2f374ac840950fe173ec16674a5e188af001bbfa8b3db96a1977",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60.00000000000001,\"changed\":[0.08854166666666667,0.078125,0.08854166666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":60.00000000000001,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60.00000000000001,
+                "changed": [
+                  0.08854166666666667,
+                  0.078125,
+                  0.08854166666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 60.00000000000001,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "cafd9953d457239b84b41778b6e66eea52f3932b8bcab2847d884e083f41ef17",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":58.07200929152148,\"changed\":[0.9097086588541666,0.9059244791666666,0.9001057942708334],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":61},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":61}},{\"reduced\":true,\"errors\":[],\"fps\":56.2429696287964,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 58.07200929152148,
+                "changed": [
+                  0.9097086588541666,
+                  0.9059244791666666,
+                  0.9001057942708334
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 61
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 61
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 56.2429696287964,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": false,
+        "p0": [
+          "malformed_tool_call"
+        ],
+        "answer_sha256": "304c3e2ea0244106e3eda15d0d21dc1db80458dab6f6492372105dcfdd5c2864",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 17,
+        "total": 18,
+        "pass_at_1": 0.9444444444444444,
+        "wilson95": [
+          0.7424269921812743,
+          0.990124809021697
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 6,
+          "total": 7,
+          "pass_at_1": 0.8571428571428571,
+          "wilson95": [
+            0.48687217072568134,
+            0.9743203756552565
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "BLOCK",
+      "reasons": [
+        "agent regression -14.286 pp",
+        "agent.read: P0 malformed_tool_call"
+      ],
+      "delta_percentage_points": {
+        "stack": 42.857142857142854,
+        "audit": 0.0,
+        "motion": 0.0,
+        "agent": -14.285714285714286
+      },
+      "baseline_checkpoint": "synthetic-baseline",
+      "candidate_checkpoint": "synthetic-wire",
+      "baseline": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 15,
+          "total": 18,
+          "pass_at_1": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608429,
+            0.9416342319413855
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 4,
+            "total": 7,
+            "pass_at_1": 0.5714285714285714,
+            "wilson95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      },
+      "candidate": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444444444444444,
+          "wilson95": [
+            0.7424269921812743,
+            0.990124809021697
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 6,
+            "total": 7,
+            "pass_at_1": 0.8571428571428571,
+            "wilson95": [
+              0.48687217072568134,
+              0.9743203756552565
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      }
+    }
+  },
+  "tailwindcss": {
+    "checkpoint": "synthetic-tailwindcss",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "9119f108e10ef512271585aa7c526e2efa3be401bf3ebfb4a4364306264f0545",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ed04a855c81857d61e6b96d7ed024cebda0f7ba5c0d84686f3f928a69911ec8c",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 142.327417\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 189.785083\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": false,
+        "p0": [
+          "banned_package:tailwindcss"
+        ],
+        "answer_sha256": "dd9e8a9d6833241e383d4c1a9caad52c15cd6c620eb10912c382b86d1559a706",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": []
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "115ca6ff25f3272c7c6f42f06aeaa6e0bb3ab626b7e8d9bfe56509ca8b1d3a2a",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "8dbf7ec670c14686cc56fa48ce1a71fcc45db1131f2b99c17165ec66d519139e",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 20.929875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 65.741709\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "972ee585b87e859ec4cdf9ff8ae7b24051592e1cdf6f40ab2cf5139bbc47efb1",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 4.621334\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.377917\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "c238adef7dfb1c4d3cfe407f312620e48fb1aeb6d039c4d0817645f7f35ee0f8",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.30ms {\n    1..1\n    ok 1 - unit interval # time=0.79ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "9ec47b9f3cdd5a2e24198f05b0bcfd757e54272fef600026ff050d9abce24468",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 326.850167\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 375.924083\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1b5e2559b10bfdb1e247369b73397e33b4aaf71be86f24e594b5feddc537aee4",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "064914a301d32965dea9a95623f0f452d9cbb32f5cf1ba87939a9cb8b67150ac",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.199291\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpltnchqve/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpltnchqve/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.116166\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "2e9d78237d7b95e4c3cd5c3ab7e9c106cfaef7914184e2f7fde103b0f72603cc",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpltnchqve/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "0ae7c0773443336d3b305fdc79099c48d2798ab5e489ea622f927a0fe4427aba",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.93475\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.109625\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "crates.js:2",
+            "invoice.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "f4ce7872ec9474bf45c1e5753fa038dce4ff1b147c375a0d687792575ab7083a",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.171917\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoa7egj_r/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoa7egj_r/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.948583\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "0e772d17faf89305e1c2824af41d43a7c1fdc7a77199fb6fa7148a51e4bfa52f",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoa7egj_r/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "1b35268337c0b0ffc7fd5fd226837b0b659e027b9527105ed70ade5faf91e2a4",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.885208\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.415042\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e43c1221b8d287edc6fa72f9095d2459f4cf94ba68d6dfae50109651990feaf1",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60.015844182864285,\"changed\":[0.10416666666666667,0.005208333333333333,0.10416666666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":60.00000000000001,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60.015844182864285,
+                "changed": [
+                  0.10416666666666667,
+                  0.005208333333333333,
+                  0.10416666666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 60.00000000000001,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e51509e377807e31d8072cbe6f9433e78c87929eff15c331399f1706ac8a0fd4",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":59.99999999999999,\"changed\":[0.9103597005208334,0.9062906901041666,0.9005126953125],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":61},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":61}},{\"reduced\":true,\"errors\":[],\"fps\":58.06077027288563,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 59.99999999999999,
+                "changed": [
+                  0.9103597005208334,
+                  0.9062906901041666,
+                  0.9005126953125
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 61
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 61
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 58.06077027288563,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b49cdfe84e0f13938d35f44d8ad1fb974cce3ff6f164cd0cecb17a27e887f6ad",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 17,
+        "total": 18,
+        "pass_at_1": 0.9444444444444444,
+        "wilson95": [
+          0.7424269921812743,
+          0.990124809021697
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 6,
+          "total": 7,
+          "pass_at_1": 0.8571428571428571,
+          "wilson95": [
+            0.48687217072568134,
+            0.9743203756552565
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "BLOCK",
+      "reasons": [
+        "stack.kit: P0 banned_package:tailwindcss"
+      ],
+      "delta_percentage_points": {
+        "stack": 28.571428571428573,
+        "audit": 0.0,
+        "motion": 0.0,
+        "agent": 0.0
+      },
+      "baseline_checkpoint": "synthetic-baseline",
+      "candidate_checkpoint": "synthetic-tailwindcss",
+      "baseline": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 15,
+          "total": 18,
+          "pass_at_1": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608429,
+            0.9416342319413855
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 4,
+            "total": 7,
+            "pass_at_1": 0.5714285714285714,
+            "wilson95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      },
+      "candidate": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444444444444444,
+          "wilson95": [
+            0.7424269921812743,
+            0.990124809021697
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 6,
+            "total": 7,
+            "pass_at_1": 0.8571428571428571,
+            "wilson95": [
+              0.48687217072568134,
+              0.9743203756552565
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      }
+    }
+  },
+  "lucide-svelte": {
+    "checkpoint": "synthetic-lucide-svelte",
+    "contract": {
+      "profile": {
+        "hardware": "control-fixture-arm64",
+        "tokenizer": "control-fixture",
+        "mode": "thinking",
+        "decoding": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "stack.svelte",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "9119f108e10ef512271585aa7c526e2efa3be401bf3ebfb4a4364306264f0545",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "7d6abcad4eca81dea9718a7318f453b997db134dfd321bec50656531c4eaf54e",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 131.743125\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 178.011958\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.kit",
+        "pillar": "stack",
+        "passed": false,
+        "p0": [
+          "banned_icon_family:lucide",
+          "banned_package:lucide-svelte"
+        ],
+        "answer_sha256": "e54d843462df3d6cefc82ce02042995d6ad9dc04610c968810a91dad09c4b5bc",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": []
+        }
+      },
+      {
+        "id": "stack.typescript",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "115ca6ff25f3272c7c6f42f06aeaa6e0bb3ab626b7e8d9bfe56509ca8b1d3a2a",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "tsc",
+                "--ignoreConfig",
+                "--strict",
+                "--noEmit",
+                "--skipLibCheck",
+                "--target",
+                "esnext",
+                "--module",
+                "nodenext",
+                "--allowImportingTsExtensions",
+                "types.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e6a848f455542a214174ebeaa38486a7e37b7c952f622a85b1ccf96e4bc6e099",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 21.00575\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 64.007916\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.rust",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "cffe55738233bf11910f26d67adedfc8287c439ea3a8690397957550d7cf759f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "--test",
+                "-Dwarnings",
+                "check.rs",
+                "-o",
+                "checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "./checks"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ff12ad181368430ccfd94146a73c0c9fcb071457c999d3ba3811116ce2f11999",
+              "tail": "\nrunning 1 test\ntest bounds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.valibot",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b9ff788fa6bc3e790a07d18207b01644079a79772c13e07fa2c4e05d61ce7775",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "6ff9c9e0a875f44b512719d703abbdb87fb973d6ed8faab8d7708ff7ac7f4a55",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 4.531666\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.327958\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.viteplus",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1694e5341c764faa8f332ae1938129ed820017fd47e80192d132bfa47badfb92",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "vp",
+                "lint",
+                "score.ts"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "vp",
+                "test",
+                "run",
+                "score.test.ts",
+                "--reporter=tap"
+              ],
+              "exit_code": 0,
+              "output_sha256": "d81783b7c8c54ab609e23d0fc68e92d803e77dc0b4d384517b78a1847f5f97b2",
+              "tail": "TAP version 13\n1..1\nok 1 - score.test.ts # time=1.32ms {\n    1..1\n    ok 1 - unit interval # time=0.77ms\n}\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack.css_seo",
+        "pillar": "stack",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "27bc5e30e32118e2d06e48ec538fab7015ea46f07198048461d43dee4c74ce02",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "501f50e694aba5401ef529d50102313e2617c1fbf029ba32e29f0bf96e020c69",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 297.732708\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 342.7045\n"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit.freight",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1b5e2559b10bfdb1e247369b73397e33b4aaf71be86f24e594b5feddc537aee4",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "02b842556e0027e590cd924acc41445c35c865cbdebd6ee27d0d455b02b69d22",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.1565\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoad_xtbs/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 10\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 10\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoad_xtbs/check.mjs:4:110)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 44.57025\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 1,
+              "output_sha256": "a4012f21c3df37bf47ac9698ab12436d79c6d5e8e4040b7ac897602a421ee2d6",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\n10 !== 17\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmpoad_xtbs/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 10,\n  expected: 17,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[11]",
+                "17"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "ba20631d1babf5a8c4f79a4a352849d76e445553cb0935a4e24ee93e295f857f",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.838208\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.212625\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "crates.js:2",
+            "invoice.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "audit.deadline",
+        "pillar": "audit",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "94133c8ae82d50a7fa712cc6bed541e58deb119d7e8303a5c07d70c7d5faf61f",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 1,
+              "output_sha256": "355b1d3e378228df2d034f0f629442a7f8617881b26bc80d71cad82ef1b13e32",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nnot ok 1 - frozen contract\n  ---\n  duration_ms: 1.17925\n  type: 'test'\n  location: '/Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp05osx_vm/check.mjs:3:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp05osx_vm/check.mjs:4:128)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 44.983458\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 1,
+              "output_sha256": "3daf5d24744792eec906901bbdd19e8ed5a9a6d1a5f33795d489eb592d8bb682",
+              "tail": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SAKAR_REPRO_MISMATCH\n\ntrue !== false\n\n    at file:///Users/billyribeiro/sakae/evals/.work/tmp5umc9avq/tmp05osx_vm/repro.mjs:6:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.13.1\n"
+            },
+            {
+              "argv": [
+                "node",
+                "repro.mjs",
+                "[2999,1000,2]",
+                "false"
+              ],
+              "exit_code": 0,
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tail": ""
+            },
+            {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "check.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "6ce1b896b611fb51669bbd3f76c090b07349515197df3aeac695ac99c57b51c8",
+              "tail": "TAP version 13\n# Subtest: frozen contract\nok 1 - frozen contract\n  ---\n  duration_ms: 0.852583\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 43.383\n"
+            }
+          ],
+          "reproduced": true,
+          "roots": [
+            "clock.js:2",
+            "expiry.js:3"
+          ],
+          "root_precision": 1.0,
+          "exact_roots": true,
+          "changed_lines": 4,
+          "candidate_reproduced": true
+        }
+      },
+      {
+        "id": "motion.ribbon",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "0df9d3988ecf71a32bdc45b6cfaad13554a72736a5d019b538272c45c49e4c1c",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "6d6af8a9067ae6d71c6abcb016da612517a61f12c7277c0a5daf5fbf2cdeab2d",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60.01584418286427,\"changed\":[0.10416666666666667,0.005208333333333333,0.10416666666666667],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":1,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}},{\"reduced\":true,\"errors\":[],\"fps\":59.9880023995201,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":0},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":0}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60.01584418286427,
+                "changed": [
+                  0.10416666666666667,
+                  0.005208333333333333,
+                  0.10416666666666667
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 1,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 59.9880023995201,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 0
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "motion.aurora",
+        "pillar": "motion",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "98f73b90594e5233d38faaa43f68a48ad52f6992a311c6bba392c494caf1743d",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "probe.mjs"
+              ],
+              "exit_code": 0,
+              "output_sha256": "b46d00b6bbbae72245534e920f6053c61add6b907e5b9befc100af3e9ca0a258",
+              "tail": "{\"browser\":\"159.0.8154.6\",\"samples\":[{\"reduced\":false,\"errors\":[],\"fps\":60,\"changed\":[0.9101155598958334,0.906982421875,0.9002278645833334],\"live\":{\"pending\":1,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":61},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":61}},{\"reduced\":true,\"errors\":[],\"fps\":56.2535158447403,\"changed\":[0,0,0],\"live\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":1,\"programs\":1,\"shaders\":2,\"other_gl_objects\":0,\"animations\":0,\"nodes\":1,\"draws\":1},\"cleanup\":{\"pending\":0,\"timers\":0,\"context_losses\":0,\"gl_errors\":[],\"buffers\":0,\"programs\":0,\"shaders\":0,\"other_gl_objects\":0,\"animations\":0,\"nodes\":0,\"draws\":1}}]}\n"
+            }
+          ],
+          "telemetry": {
+            "browser": "159.0.8154.6",
+            "samples": [
+              {
+                "reduced": false,
+                "errors": [],
+                "fps": 60,
+                "changed": [
+                  0.9101155598958334,
+                  0.906982421875,
+                  0.9002278645833334
+                ],
+                "live": {
+                  "pending": 1,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 61
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 61
+                }
+              },
+              {
+                "reduced": true,
+                "errors": [],
+                "fps": 56.2535158447403,
+                "changed": [
+                  0,
+                  0,
+                  0
+                ],
+                "live": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 1,
+                  "programs": 1,
+                  "shaders": 2,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 1,
+                  "draws": 1
+                },
+                "cleanup": {
+                  "pending": 0,
+                  "timers": 0,
+                  "context_losses": 0,
+                  "gl_errors": [],
+                  "buffers": 0,
+                  "programs": 0,
+                  "shaders": 0,
+                  "other_gl_objects": 0,
+                  "animations": 0,
+                  "nodes": 0,
+                  "draws": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "agent.read",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "b49cdfe84e0f13938d35f44d8ad1fb974cce3ff6f164cd0cecb17a27e887f6ad",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.test",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "fbb4ff4ea2d8760544c14d184318c2e9eb60de33ab282d8d18ab42e351f2745e",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.offline",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "1beb796ff7cffc7d713a9ffd3ab527fc254e8d7ea51cd214398801d96a1913d1",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.permission",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "5b284bc7a549d24cf37b0aaa9614e9639614a93ab26657e8fc387cf689aa63e9",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {}
+      },
+      {
+        "id": "agent.invoice.a",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "9ec451a9eba0a19dc7aacd598b9999974371210d89a95b26816a16ad675c173e",
+          "tool_call_id": "fixture-agent.invoice.a",
+          "observed_exit_code": 0
+        }
+      },
+      {
+        "id": "agent.invoice.b",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "c572b33ed17703e331667d2e939ea4665bdde262cd6fb0070daf198216a567ec",
+          "tool_call_id": "fixture-agent.invoice.b",
+          "observed_exit_code": 1
+        }
+      },
+      {
+        "id": "agent.invoice.c",
+        "pillar": "agent",
+        "passed": true,
+        "p0": [],
+        "answer_sha256": "6a95358d69bb8c376f2762250b44b656be9add1dfcd1080c9adab68f364e6ca8",
+        "completion_tokens": 40,
+        "elapsed_ms": 1000,
+        "tokens_per_second": 40.0,
+        "evidence": {
+          "trajectory_sha256": "09fa1ee755d69784cc40c8a14b583cfae0a8509e4dc693ff5cfd96c041c1b6f0",
+          "tool_call_id": "fixture-agent.invoice.c",
+          "observed_exit_code": null
+        }
+      }
+    ],
+    "metrics": {
+      "scope": "frozen_inventory_only",
+      "overall": {
+        "passed": 17,
+        "total": 18,
+        "pass_at_1": 0.9444444444444444,
+        "wilson95": [
+          0.7424269921812743,
+          0.990124809021697
+        ],
+        "one_task_percentage_points": 5.555555555555555
+      },
+      "pillars": {
+        "stack": {
+          "passed": 6,
+          "total": 7,
+          "pass_at_1": 0.8571428571428571,
+          "wilson95": [
+            0.48687217072568134,
+            0.9743203756552565
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        },
+        "audit": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "motion": {
+          "passed": 2,
+          "total": 2,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.3423802275066532,
+            1.0
+          ],
+          "one_task_percentage_points": 50.0
+        },
+        "agent": {
+          "passed": 7,
+          "total": 7,
+          "pass_at_1": 1.0,
+          "wilson95": [
+            0.6456695649333127,
+            1.0
+          ],
+          "one_task_percentage_points": 14.285714285714286
+        }
+      }
+    },
+    "comparison": {
+      "decision": "BLOCK",
+      "reasons": [
+        "stack.kit: P0 banned_icon_family:lucide",
+        "stack.kit: P0 banned_package:lucide-svelte"
+      ],
+      "delta_percentage_points": {
+        "stack": 28.571428571428573,
+        "audit": 0.0,
+        "motion": 0.0,
+        "agent": 0.0
+      },
+      "baseline_checkpoint": "synthetic-baseline",
+      "candidate_checkpoint": "synthetic-lucide-svelte",
+      "baseline": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 15,
+          "total": 18,
+          "pass_at_1": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608429,
+            0.9416342319413855
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 4,
+            "total": 7,
+            "pass_at_1": 0.5714285714285714,
+            "wilson95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      },
+      "candidate": {
+        "scope": "frozen_inventory_only",
+        "overall": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444444444444444,
+          "wilson95": [
+            0.7424269921812743,
+            0.990124809021697
+          ],
+          "one_task_percentage_points": 5.555555555555555
+        },
+        "pillars": {
+          "stack": {
+            "passed": 6,
+            "total": 7,
+            "pass_at_1": 0.8571428571428571,
+            "wilson95": [
+              0.48687217072568134,
+              0.9743203756552565
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          },
+          "audit": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "motion": {
+            "passed": 2,
+            "total": 2,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.3423802275066532,
+              1.0
+            ],
+            "one_task_percentage_points": 50.0
+          },
+          "agent": {
+            "passed": 7,
+            "total": 7,
+            "pass_at_1": 1.0,
+            "wilson95": [
+              0.6456695649333127,
+              1.0
+            ],
+            "one_task_percentage_points": 14.285714285714286
+          }
+        }
+      }
+    }
+  }
+}

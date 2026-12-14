@@ -1,0 +1,13 @@
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Error: ERR_PNPM_NO_OFFLINE_META
+
+  × installing dependencies
+  ├─▶ Failed to resolve dependency tree: Failed to resolve pg@8.23.1 in
+  │   package mirror "/Users/billyribeiro/sakae/data_motion/.runtime/cache/
+  │   v12/metadata/https%3A+registry.npmjs.org/pg.jsonl"
+  │   
+  │   Failed to resolve pg@8.23.1
+  ╰─▶ Failed to resolve pg@8.23.1 in package mirror "/Users/billyribeiro/
+      sakae/data_motion/.runtime/cache/v12/metadata/
+      https%3A+registry.npmjs.org/pg.jsonl"
+

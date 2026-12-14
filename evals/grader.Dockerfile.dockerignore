@@ -1,0 +1,6 @@
+**
+!SAKAE_LOCK.json
+!evals/
+!evals/benchmark_spec.json
+!evals/grader_manifest.cjs
+!evals/grader.Dockerfile

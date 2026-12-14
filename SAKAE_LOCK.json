@@ -1,0 +1,251 @@
+{
+  "project": "Sakae",
+  "verified_at_utc": "2026-12-13T23:20:00+00:00",
+  "stack_lock_date": "2026-12-13",
+  "source": "live https://registry.npmjs.org/<pkg>/latest",
+  "local_toolchains": {
+    "node": "v26.15.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "vp": "vp v1.10.0",
+    "pnpm": "12.29.0"
+  },
+  "npm_pinned_versions": {
+    "svelte": "5.61.0",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "vite": "8.4.2",
+    "vite-plus": "1.10.0",
+    "typescript": "7.1.1-rc",
+    "tsrs": "7.1.0-rc.1",
+    "@types/node": "26.6.12",
+    "valibot": "1.6.0",
+    "drizzle-orm": "0.45.4",
+    "drizzle-kit": "0.31.11",
+    "postgres": "4.3.0",
+    "pg": "8.23.1",
+    "@neondatabase/serverless": "1.2.2",
+    "better-auth": "1.7.30",
+    "bits-ui": "2.24.1",
+    "runed": "0.38.0",
+    "phosphor-svelte": "3.1.1",
+    "@iconify/svelte": "5.2.5",
+    "svelte-sonner": "1.2.3",
+    "mode-watcher": "1.1.0",
+    "@sveltejs/enhanced-img": "1.0.1",
+    "@sveltejs/adapter-node": "6.0.7",
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/adapter-cloudflare": "10.0.0",
+    "@sveltejs/adapter-vercel": "7.0.5",
+    "@sveltejs/adapter-auto": "10.0.0",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/config": "1.1.1",
+    "gsap": "3.15.1",
+    "three": "0.187.0",
+    "ogl": "1.0.11",
+    "lenis": "1.3.30",
+    "tempus": "1.0.0",
+    "playwright-core": "1.66.0",
+    "@playwright/test": "1.66.0",
+    "vitest": "5.1.2",
+    "sv": "1.10.0",
+    "oxlint": "1.97.0",
+    "oxfmt": "0.82.0"
+  },
+  "hard_banned_packages": {
+    "tailwind": [
+      "tailwindcss",
+      "@tailwindcss/vite",
+      "tailwind-variants",
+      "tailwind-merge"
+    ],
+    "lucide": [
+      "lucide-svelte",
+      "@lucide/svelte",
+      "lucide"
+    ],
+    "unmaintained_rust": [
+      "chrono"
+    ]
+  },
+  "styling_policy": "vanilla_css_only (scoped Svelte <style>, CSS custom properties, @property, @starting-style, container queries, OKLCH, native CSS nesting)",
+  "icon_policy": [
+    "phosphor-svelte",
+    "@iconify/svelte",
+    "inline_svg"
+  ],
+  "sveltekit_3_4_and_svelte_5_60_syntax_lock": {
+    "forbidden_in_gold_outputs": [
+      "svelte.config.js",
+      "$lib/",
+      "$app/stores",
+      "$app/environment",
+      "$service-worker",
+      "pushState(",
+      "replaceState(",
+      "invalidateAll(",
+      "resolveRoute(",
+      "./.svelte-kit/tsconfig.json",
+      "export let ",
+      "$:",
+      "on:click",
+      "<slot",
+      "createEventDispatcher",
+      "@apply",
+      "{@const ",
+      "wrangler.toml",
+      "wrangler.jsonc",
+      "platform.env",
+      "$env/static/",
+      "$env/dynamic/",
+      "typescript@7.0.2",
+      "svelte-check"
+    ],
+    "required_modern_equivalents": {
+      "config": "sveltekit({}) inside vite.config.ts/js",
+      "lib_alias": "#lib/* via package.json imports with explicit extensions",
+      "state": "$app/state (page.url is ReadonlyURL)",
+      "env": "$app/env",
+      "service_worker": "$app/manifest + $app/paths + $app/service-worker",
+      "paths": "asset('...') and resolve(...) without leading / on asset/path strings",
+      "navigation": "goto(url, { shallow, replace, reset, state }) and refreshAll()",
+      "tsconfig": "extends \"$app/tsconfig\"",
+      "dom_motion_bindings": "{@attach ...} (svelte/attachments) or $effect cleanup return"
+    }
+  },
+  "bonsai_2_5_end_to_end_lock": {
+    "reference": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "mtp_draft_head": {
+      "preserve_on_merge_export": true,
+      "frozen_during_qlora": true,
+      "mtp_num_hidden_layers": 1,
+      "mtp_num_experts": 512,
+      "mtp_num_experts_per_tok": 10,
+      "target_decode_speedup": "1.5x-1.8x"
+    },
+    "vision_tower_split": {
+      "text_only_training": false,
+      "multimodal_vlm_training": true,
+      "visual_frozen": true,
+      "visual_lora_tensors": 0,
+      "image_token_id": 248056,
+      "optional_mmproj_sidecar": true
+    },
+    "qwen3_8_sampling_lock": {
+      "forbid_default_min_p_0_05": true,
+      "thinking": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      },
+      "instruct": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1.0
+      },
+      "supported_reasoning_efforts": [
+        "xhigh",
+        "medium"
+      ]
+    },
+    "anti_blind_script_agentic_gate": {
+      "require_repro_before_fix": true,
+      "require_tool_observation_before_completion": true,
+      "reject_false_completion_and_hallucinated_api": true
+    }
+  },
+  "trainer_architecture_lock": {
+    "base_model": "Qwen/Qwen3.8-Flash-Next",
+    "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+    "reap_manifest_sha256": "4dea7d0894c607732d45995f621cad7e3216eb00599b9cec277cca443a7c30d0",
+    "lora_r": 128,
+    "lora_alpha": 256,
+    "use_rslora": false,
+    "lora_master_dtype": "float32",
+    "gdn_packed_isolation": "cu_seqlens + seq_idx (0.0 cross-doc output and grad leakage)",
+    "divpo_min_valid_pairs_per_pool": 25,
+    "colab_live_session_do_not_touch": "fa-a100_hm"
+  },
+  "package_manager_policy": {
+    "allowed": [
+      "pnpm",
+      "vp"
+    ],
+    "forbidden_cli": [
+      "npm",
+      "npx",
+      "yarn",
+      "bun"
+    ],
+    "forbidden_lockfiles": [
+      "package-lock.json",
+      "yarn.lock",
+      "bun.lock",
+      "bun.lockb"
+    ],
+    "note": "Use pnpm and vite-plus (vp) ONLY for all installs, scripts, builds, and tests. Never npm/npx/yarn/bun."
+  },
+  "rust_edition": "2024",
+  "rust_targets_required": [
+    "aarch64-apple-darwin",
+    "wasm32-unknown-unknown"
+  ],
+  "rust_crate_pinned_versions": {
+    "wasm-bindgen": "0.2.130",
+    "wasm-bindgen-futures": "0.4.80",
+    "js-sys": "0.3.107",
+    "web-sys": "0.3.107",
+    "serde-wasm-bindgen": "0.6.5",
+    "gloo": "0.13.0",
+    "console_error_panic_hook": "0.1.7",
+    "axum": "0.8.9",
+    "tokio": "1.54.2",
+    "tower": "0.5.3",
+    "tower-http": "0.7.1",
+    "sqlx": "0.9.1",
+    "tonic": "0.14.10",
+    "tonic-prost": "0.14.10",
+    "tonic-prost-build": "0.14.10",
+    "serde": "1.0.230",
+    "serde_json": "1.0.157",
+    "thiserror": "2.0.21",
+    "anyhow": "1.0.105",
+    "tracing": "0.1.44",
+    "leptos": "0.8.23",
+    "dioxus": "0.7.10",
+    "wgpu": "31.0.1",
+    "bytemuck": "1.25.2",
+    "ts-rs": "12.0.1",
+    "tauri": "2.13.1",
+    "hyper": "1.13.1",
+    "hyper-util": "0.1.22",
+    "http": "1.6.0",
+    "argon2": "0.6.0",
+    "password-hash": "0.6.1",
+    "jsonwebtoken": "12.0.0",
+    "ring": "0.17.14",
+    "rustls": "0.23.49",
+    "reqwest": "0.13.5",
+    "redis": "1.8.5",
+    "deadpool-postgres": "0.15.0",
+    "dashmap": "6.2.1",
+    "parking_lot": "0.13.0",
+    "bytes": "1.12.2",
+    "futures": "0.3.34",
+    "rayon": "1.12.0",
+    "uuid": "1.29.3",
+    "jiff": "1.1.1",
+    "tracing-subscriber": "0.3.23",
+    "opentelemetry": "0.33.1",
+    "prost": "0.14.6",
+    "garde": "0.23.0",
+    "config": "0.15.27",
+    "secrecy": "0.10.3"
+  }
+}

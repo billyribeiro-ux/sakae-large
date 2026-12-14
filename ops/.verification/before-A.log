@@ -1,0 +1,8 @@
+flock implementation: fixture CLI -> kernel fcntl.flock
+concurrent: SAKAR_ACCEPTED SAKAR_BUSY parents exited: True
+session leader: True
+fresh contender after both parents exited: SAKAR_BUSY
+stale pidfile still records first PID: True
+fresh token after SIGKILL: SAKAR_ACCEPTED
+PID replaced: True
+replay of dead first owner while replacement holds lock: SAKAR_OWNED

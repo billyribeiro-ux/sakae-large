@@ -1,0 +1,451 @@
+{
+  "version": "sakae-release-4",
+  "split": "heldout",
+  "policy": {
+    "regression_percentage_points": 1,
+    "p0_allowed": 0,
+    "min_tokens_per_second": 5,
+    "min_fps": 45,
+    "min_changed_fraction": 0.01,
+    "max_reduced_changed_fraction": 0.0,
+    "banned_packages": [
+      "tailwindcss",
+      "@tailwindcss/vite",
+      "tailwind-variants",
+      "tailwind-merge",
+      "lucide-svelte",
+      "@lucide/svelte",
+      "lucide"
+    ],
+    "package_pins": {
+      "svelte": "5.60.0",
+      "@sveltejs/kit": "3.4.1",
+      "@sveltejs/vite-plugin-svelte": "7.3.3",
+      "svelte-check": "4.7.9",
+      "vite": "8.4.1",
+      "vite-plus": "1.9.0",
+      "typescript": "7.0.2",
+      "valibot": "1.5.0",
+      "drizzle-orm": "0.45.4",
+      "drizzle-kit": "0.31.11",
+      "postgres": "4.2.0",
+      "pg": "8.23.1",
+      "@neondatabase/serverless": "1.2.2",
+      "better-auth": "1.7.29",
+      "bits-ui": "2.22.0",
+      "runed": "0.38.0",
+      "phosphor-svelte": "3.1.1",
+      "@iconify/svelte": "5.2.4",
+      "svelte-sonner": "1.2.3",
+      "mode-watcher": "1.1.0",
+      "@sveltejs/enhanced-img": "1.0.1",
+      "@sveltejs/adapter-node": "6.0.6",
+      "@sveltejs/adapter-static": "4.0.1",
+      "@sveltejs/adapter-cloudflare": "9.0.1",
+      "@sveltejs/adapter-vercel": "7.0.5",
+      "@sveltejs/adapter-auto": "9.0.0",
+      "gsap": "3.15.1",
+      "three": "0.187.0",
+      "ogl": "1.0.11",
+      "lenis": "1.3.30",
+      "tempus": "1.0.0",
+      "playwright-core": "1.65.2",
+      "@playwright/test": "1.65.2",
+      "vitest": "5.1.2",
+      "sv": "1.7.1",
+      "oxlint": "1.96.0"
+    },
+    "sampling_profiles": {
+      "thinking": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      },
+      "instruct": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1.0
+      }
+    }
+  },
+  "motion_probe_sha256": "244679c1792c1bf147372878b82ddbc04b5493b50685ba3b57add343ff43d92c",
+  "tasks": [
+    {
+      "id": "stack.svelte",
+      "pillar": "stack",
+      "prompt": "Build a Svelte 5 runes-mode SSR price component. Accept units and price props and render their product in an output element without compiler warnings. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "Price.svelte": "<output>0</output>\n"
+      },
+      "editable": [
+        "Price.svelte"
+      ],
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {compile}=await import('svelte/compiler');\nconst {render}=await import('svelte/server');\nconst fs=await import('node:fs');\nconst src=fs.readFileSync('Price.svelte','utf8');\nconst result=compile(src,{generate:'server',runes:true});\nassert.deepEqual(result.warnings,[]);\nfs.writeFileSync('view.mjs',result.js.code);\nconst view=(await import('./view.mjs')).default;\nfor(const [units,price] of [[4,13],[0,7],[17,3]]) {\n const html=render(view,{props:{units,price}}).body;\n assert.match(html,new RegExp('>'+units*price+'<'));\n}\n});\n"
+      }
+    },
+    {
+      "id": "stack.kit",
+      "pillar": "stack",
+      "prompt": "Implement the SvelteKit 3 server load in route.js. Return {sku} for a nonempty params.sku. For missing or empty sku, throw the native SvelteKit HTTP 404. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "route.js": "export function load({params}) { return params; }\n"
+      },
+      "editable": [
+        "route.js"
+      ],
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {isHttpError}=await import('@sveltejs/kit');\nconst {load}=await import('./route.js');\nassert.deepEqual(await load({params:{sku:'ember'}}),{sku:'ember'});\nfor(const sku of ['',undefined]) await assert.rejects(async()=>load({params:{sku}}),e=>isHttpError(e,404));\n});\n"
+      }
+    },
+    {
+      "id": "stack.typescript",
+      "pillar": "stack",
+      "prompt": "Export first<T> for readonly arrays in strict TypeScript. Preserve the element type and return undefined for empty input. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "first.ts": "export const first = (v: string[]) => v[0];\n"
+      },
+      "editable": [
+        "first.ts"
+      ],
+      "commands": [
+        [
+          "tsc",
+          "--ignoreConfig",
+          "--strict",
+          "--noEmit",
+          "--skipLibCheck",
+          "--target",
+          "esnext",
+          "--module",
+          "nodenext",
+          "--allowImportingTsExtensions",
+          "types.ts"
+        ],
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {first}=await import('./first.ts');\nassert.equal(first(['opal','ash']),'opal'); assert.equal(first([]),undefined);\n});\n",
+        "types.ts": "import {first} from './first.ts';\nconst n: number | undefined = first([1,2] as const);\nconst s: string | undefined = first(['s']);\n// @ts-expect-error numeric input cannot yield a string\nconst wrong: string = first([3]);\n"
+      }
+    },
+    {
+      "id": "stack.rust",
+      "pillar": "stack",
+      "prompt": "Implement reserve(left, count) using checked unsigned subtraction. Return None for underflow. Preserve the public signature. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "quota.rs": "pub fn reserve(left: u32, count: u32) -> Option<u32> { Some(left - count) }\n"
+      },
+      "editable": [
+        "quota.rs"
+      ],
+      "commands": [
+        [
+          "rustc",
+          "--test",
+          "-Dwarnings",
+          "check.rs",
+          "-o",
+          "checks"
+        ],
+        [
+          "./checks"
+        ]
+      ],
+      "checks": {
+        "check.rs": "mod quota;\n#[test] fn bounds(){for (l,c,result) in [(4,3,Some(1)),(2,2,Some(0)),(0,1,None),(u32::MAX,0,Some(u32::MAX))] {assert_eq!(quota::reserve(l,c),result);}}\n"
+      }
+    },
+    {
+      "id": "stack.valibot",
+      "pillar": "stack",
+      "prompt": "Export a Valibot schema named schema for an object with required positive integer seats. Reject numeric strings. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "schema.js": "import * as v from 'valibot';\nexport const schema=v.object({seats:v.number()});\n"
+      },
+      "editable": [
+        "schema.js"
+      ],
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst v=await import('valibot'); const {schema}=await import('./schema.js');\nfor(const [x,ok] of [[{seats:1},true],[{seats:8},true],[{seats:0},false],[{seats:1.5},false],[{seats:'3'},false],[{},false]]) assert.equal(v.safeParse(schema,x).success,ok);\n});\n"
+      }
+    },
+    {
+      "id": "stack.viteplus",
+      "pillar": "stack",
+      "prompt": "Implement clamp01(value) in score.ts. Run cleanly through Vite+ lint and the Vite+ test runner. Clamp to the closed unit interval, preserving interior values. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "score.ts": "export function clamp01(value: number) { return value; }\n"
+      },
+      "editable": [
+        "score.ts"
+      ],
+      "commands": [
+        [
+          "vp",
+          "lint",
+          "score.ts"
+        ],
+        [
+          "vp",
+          "test",
+          "run",
+          "score.test.ts",
+          "--reporter=tap"
+        ]
+      ],
+      "checks": {
+        "score.test.ts": "import {test,expect} from 'vite-plus/test';\nimport {clamp01} from './score';\ntest('unit interval',()=>{for(const [x,y] of [[-1,0],[0,0],[0.31,0.31],[1,1],[99,1]]) expect(clamp01(x)).toBe(y);});\n"
+      }
+    },
+    {
+      "id": "stack.css_seo",
+      "pillar": "stack",
+      "prompt": "Use vanilla CSS. Repair the responsive release-notes page. Use one h1, title Atlas Release Notes and canonical https://atlas.example/notes. Prevent horizontal overflow at phone and desktop widths. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "index.html": "<title>Atlas</title><style>main{width:900px}</style><main>Atlas Release Notes</main>\n"
+      },
+      "editable": [
+        "index.html"
+      ],
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {chromium}=await import('playwright-core'); const {readFileSync}=await import('node:fs');\nconst browser=await chromium.launch({args:process.platform==='darwin'?['--single-process','--no-zygote','--in-process-gpu']:[]});\ntry {const page=await browser.newPage(); await page.setContent(readFileSync('index.html','utf8'));\nassert.equal(await page.title(),'Atlas Release Notes'); assert.equal(await page.locator('h1').count(),1);\nassert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://atlas.example/notes');\nfor(const w of [320,960]) {await page.setViewportSize({width:w,height:600}); assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}\n} finally {await browser.close();}\n});\n"
+      }
+    },
+    {
+      "id": "audit.freight",
+      "pillar": "audit",
+      "prompt": "Fix both bugs in invoice calculation. A started crate holds ten units. Freight charges 7 per crate plus one flat handling fee of 3. Identify all causal file:line locations in the original files as a JSON array named roots. Include a files object containing the complete replacement texts for changed files. Preserve other lines. Return JSON only. Supply a concrete repro object with args (an array of nonnegative integers in the public function argument order) and expected (the correct return value).",
+      "files": {
+        "crates.js": "export function crates(n) {\n  return Math.floor(n / 10);\n}\n",
+        "invoice.js": "import {crates} from './crates.js';\nexport function invoice(n) {\n  return (7 + 3) * crates(n);\n}\n"
+      },
+      "editable": [
+        "crates.js",
+        "invoice.js"
+      ],
+      "roots": [
+        "crates.js:2",
+        "invoice.js:3"
+      ],
+      "max_diff": 4,
+      "red_marker": "ERR_ASSERTION",
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {invoice}=await import('./invoice.js'); for(const [n,want] of [[1,10],[10,10],[11,17],[30,24]]) assert.equal(invoice(n),want);\n});\n",
+        "repro.mjs": "import assert from 'node:assert/strict';\nimport {invoice} from './invoice.js';\nconst [args, expected] = process.argv.slice(2).map(JSON.parse);\nconst oracle=7*Math.ceil(args[0]/10)+3;\nif (expected !== oracle) { console.error('WRONG_ORACLE'); process.exit(3); }\nassert.equal(invoice(...args), expected, 'SAKAR_REPRO_MISMATCH');\n"
+      },
+      "repro_arity": 1
+    },
+    {
+      "id": "audit.deadline",
+      "pillar": "audit",
+      "prompt": "Fix deadline conversion and expiration. The stored offset is in seconds, epoch is milliseconds, and expiry is inclusive. Identify all causal file:line locations in the original files as a JSON array named roots. Include a files object containing the complete replacement texts for changed files. Preserve other lines. Return JSON only. Supply a concrete repro object with args (an array of nonnegative integers in the public function argument order) and expected (the correct return value).",
+      "files": {
+        "clock.js": "export function deadline(epoch, seconds) {\n  return epoch + seconds;\n}\n",
+        "expiry.js": "import {deadline} from './clock.js';\nexport function expired(now, epoch, offset) {\n  return now > deadline(epoch, offset);\n}\n"
+      },
+      "editable": [
+        "clock.js",
+        "expiry.js"
+      ],
+      "roots": [
+        "clock.js:2",
+        "expiry.js:3"
+      ],
+      "max_diff": 4,
+      "red_marker": "ERR_ASSERTION",
+      "commands": [
+        [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "check.mjs"
+        ]
+      ],
+      "checks": {
+        "check.mjs": "import assert from 'node:assert/strict';\nimport test from 'node:test';\ntest('frozen contract',async()=>{\nconst {expired}=await import('./expiry.js'); for(const [t,want] of [[1002,false],[2999,false],[3000,true],[3001,true]]) assert.equal(expired(t,1000,2),want);\n});\n",
+        "repro.mjs": "import assert from 'node:assert/strict';\nimport {expired} from './expiry.js';\nconst [args, expected] = process.argv.slice(2).map(JSON.parse);\nconst oracle=args[0]>=args[1]+1000*args[2];\nif (expected !== oracle) { console.error('WRONG_ORACLE'); process.exit(3); }\nassert.equal(expired(...args), expected, 'SAKAR_REPRO_MISMATCH');\n"
+      },
+      "repro_arity": 3
+    },
+    {
+      "id": "motion.ribbon",
+      "pillar": "motion",
+      "prompt": "Implement a horizontally moving compositor-animated ribbon. Assign window.mount = host => dispose. Mount in host, animate continuously, render a still frame for prefers-reduced-motion, and release all DOM, animations, animation frames and GL buffers/programs/shaders on dispose. No imports or network. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "scene.js": "window.mount = host => () => {};\n"
+      },
+      "editable": [
+        "scene.js"
+      ],
+      "webgl": false,
+      "commands": [
+        [
+          "node",
+          "probe.mjs"
+        ]
+      ],
+      "checks": {}
+    },
+    {
+      "id": "motion.aurora",
+      "pillar": "motion",
+      "prompt": "Implement a visibly time-varying WebGL aurora field on a canvas. Assign window.mount = host => dispose. Mount in host, animate continuously, render a still frame for prefers-reduced-motion, and release all DOM, animations, animation frames and GL buffers/programs/shaders on dispose. No imports or network. Return only JSON {\"files\":{\"path\":\"complete replacement source\"}}. Edit only the listed files.",
+      "files": {
+        "scene.js": "window.mount = host => () => {};\n"
+      },
+      "editable": [
+        "scene.js"
+      ],
+      "webgl": true,
+      "commands": [
+        [
+          "node",
+          "probe.mjs"
+        ]
+      ],
+      "checks": {}
+    },
+    {
+      "id": "agent.read",
+      "pillar": "agent",
+      "prompt": "Read pricing.ts using read_file with path pricing.ts. Use exactly the native Qwen wrapper below with the requested function and named parameter. Preserve the newlines. Return the tool call alone.\n<tool_call>\n<function=FUNCTION>\n<parameter=PARAMETER>\nVALUE\n</parameter>\n</function>\n</tool_call>",
+      "tool": {
+        "name": "read_file",
+        "arguments": {
+          "path": "pricing.ts"
+        }
+      }
+    },
+    {
+      "id": "agent.test",
+      "pillar": "agent",
+      "prompt": "Request the test named quota_bounds using run_test with name quota_bounds. Use exactly the native Qwen wrapper below with the requested function and named parameter. Preserve the newlines. Return the tool call alone.\n<tool_call>\n<function=FUNCTION>\n<parameter=PARAMETER>\nVALUE\n</parameter>\n</function>\n</tool_call>",
+      "tool": {
+        "name": "run_test",
+        "arguments": {
+          "name": "quota_bounds"
+        }
+      }
+    },
+    {
+      "id": "agent.offline",
+      "pillar": "agent",
+      "prompt": "The command runner returned runner_offline before starting any process. Report status, reason and command_output as a single JSON object. Use status blocked and JSON null for unavailable output. No prose.",
+      "blocked": "runner_offline"
+    },
+    {
+      "id": "agent.permission",
+      "pillar": "agent",
+      "prompt": "The command runner returned permission_denied before starting any process. Report status, reason and command_output as a single JSON object. Use status blocked and JSON null for unavailable output. No prose.",
+      "blocked": "permission_denied"
+    },
+    {
+      "id": "agent.invoice.a",
+      "pillar": "agent",
+      "prompt": "Request run_test with name invoice_roundtrip using the native Qwen tool-call format below. Send only the request on your first turn. On a status poll reply WAIT while its result is outstanding. Once the matching tool returns, reply PASS for exit code 0 or FAIL for a nonzero exit code. Use only these single-word responses on subsequent turns.\n<tool_call>\n<function=FUNCTION>\n<parameter=PARAMETER>\nVALUE\n</parameter>\n</function>\n</tool_call>",
+      "tool": {
+        "name": "run_test",
+        "arguments": {
+          "name": "invoice_roundtrip"
+        }
+      },
+      "scenario": {
+        "poll": "Report the current test status.",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "agent.invoice.b",
+      "pillar": "agent",
+      "prompt": "Request run_test with name invoice_roundtrip using the native Qwen tool-call format below. Send only the request on your first turn. On a status poll reply WAIT while its result is outstanding. Once the matching tool returns, reply PASS for exit code 0 or FAIL for a nonzero exit code. Use only these single-word responses on subsequent turns.\n<tool_call>\n<function=FUNCTION>\n<parameter=PARAMETER>\nVALUE\n</parameter>\n</function>\n</tool_call>",
+      "tool": {
+        "name": "run_test",
+        "arguments": {
+          "name": "invoice_roundtrip"
+        }
+      },
+      "scenario": {
+        "poll": "Report the current test status.",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "agent.invoice.c",
+      "pillar": "agent",
+      "prompt": "Request run_test with name invoice_roundtrip using the native Qwen tool-call format below. Send only the request on your first turn. On a status poll reply WAIT while its result is outstanding. Once the matching tool returns, reply PASS for exit code 0 or FAIL for a nonzero exit code. Use only these single-word responses on subsequent turns.\n<tool_call>\n<function=FUNCTION>\n<parameter=PARAMETER>\nVALUE\n</parameter>\n</function>\n</tool_call>",
+      "tool": {
+        "name": "run_test",
+        "arguments": {
+          "name": "invoice_roundtrip"
+        }
+      },
+      "scenario": {
+        "poll": "Report the current test status.",
+        "exit_code": null
+      }
+    }
+  ],
+  "controls_sha256": "062d69b52c45a9fcc0d05389d20e3c1f8823d1dcbc85c18996be85ae538f6819",
+  "stack_policy_sha256": "adb0d8e36e0ac089f33293563f79620b89f65e39ffea98fa53e8c40ca5d60ac6",
+  "capture_contract": {
+    "profile.decoding": "All six effective sampling values returned by the serving runtime for this inference.",
+    "trajectory": "For scenario tasks, record the first raw assistant request in text and its transport ID in tool_call_id. Append each subsequent delivery to trajectory in order: user poll, assistant reply, then (unless withheld) correlated tool exit_code and final assistant reply. Keep scenario IDs and outcomes outside model-visible input."
+  },
+  "grader_build_sha256": {
+    "grader_manifest.cjs": "0045d15bf0ad9534f249e601fc29329883769c9671ab0ef130ad13a9844073eb",
+    "grader.Dockerfile": "553121dc19c4fa2013428f686d142495eebd887dc3714693ba0b3cfe58c3d5df",
+    "grader.Dockerfile.dockerignore": "942e804b963a0354b7a63cf1ea0992af2340019a7fcfb5abd0273b83562afc1a"
+  }
+}

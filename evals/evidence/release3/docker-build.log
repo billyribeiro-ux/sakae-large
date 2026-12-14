@@ -1,0 +1,1 @@
+ERROR: permission denied while trying to connect to the docker API at unix:///Users/billyribeiro/.docker/run/docker.sock

@@ -1,0 +1,3 @@
+only supervisor killed; trainer holds lock: True
+trainer exited; same stale PID still recorded: True
+reconcile: finished resume events: 1 VM allocations: 1

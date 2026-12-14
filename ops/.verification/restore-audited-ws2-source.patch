@@ -1,0 +1,543 @@
+--- a/sakae_launch.py
++++ b/sakae_launch.py
+@@ -283,32 +283,6 @@
+                 target.chmod(member.mode & 0o755)
+ 
+ 
+-@contextmanager
+-def vm_locks(root):
+-    """Hold both generations of the VM lock, always in the same order."""
+-    from contextlib import ExitStack
+-    import subprocess
+-
+-    with ExitStack() as stack:
+-        descriptors = []
+-        for name in (".sakae_train.lock", ".sakar_train.lock"):
+-            fd = stack.enter_context((root / name).open("a+")).fileno()
+-            rc = subprocess.run(["flock", "-n", str(fd)], pass_fds=(fd,)).returncode
+-            if rc == 1:
+-                stack.close()
+-                yield ()
+-                return
+-            if rc:
+-                raise RuntimeError(f"VM lock probe failed for {name} (exit {rc})")
+-            descriptors.append(fd)
+-        yield tuple(descriptors)
+-
+-
+-def vm_lock_source():
+-    import inspect
+-    return "from contextlib import contextmanager\n" + inspect.getsource(vm_locks) + "\n"
+-
+-
+ def bootstrap(app, app_hash, payload, root=CONTENT):
+     """This small function is sent to Jupyter as source. All external inputs are literals."""
+     import fcntl
+@@ -324,16 +298,24 @@
+     legacy = Path(app).name.startswith(".sakar-")
+     prefix = "sakar" if legacy else "sakae"
+     receipt = root / ("." + prefix + "-issued-" + payload["attempt"])
++    old_lock = root / ".sakar_train.lock"
++    use_old_lock = legacy or payload.get("legacy_lock") or old_lock.exists()
++    lock_path = old_lock if use_old_lock else root / ".sakae_train.lock"
++    if use_old_lock and (root / ".sakae_train.lock").exists():
++        print("SAKAE_BUSY")
++        return
+     owner_path = root / (".sakae-owner-" + payload["attempt"])
+-    with vm_locks(root) as fds, owner_path.open("a+") as owner:
+-        if not fds:
+-            if receipt.exists():
++    with lock_path.open("a+") as lock, owner_path.open("a+") as owner:
++        fd = lock.fileno()
++        rc = subprocess.run(["flock", "-n", str(fd)], pass_fds=(fd,)).returncode
++        if rc:
++            if rc == 1 and receipt.exists():
+                 try:
+                     fcntl.flock(owner, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                 except BlockingIOError:
+                     print("SAKAE_OWNED")
+                     return
+-            print("SAKAE_BUSY")
++            print("SAKAE_BUSY" if rc == 1 else "SAKAE_LOCK_ERROR")
+             return
+         if receipt.exists():
+             print("SAKAE_ALREADY_ISSUED")
+@@ -345,10 +327,8 @@
+         job.write_text(json.dumps(payload))
+         fcntl.flock(owner, fcntl.LOCK_EX)
+         with (root / (prefix + "_train.log")).open("wb") as log:
+-            # Historical worker archives consume only the first descriptor argument.
+-            worker_fds = tuple(reversed(fds)) if legacy or payload.get("legacy_lock") else fds
+-            process = subprocess.Popen([sys.executable, "-u", app, "worker", str(job), *map(str, worker_fds)],
+-                                       pass_fds=(*fds, owner.fileno()), cwd=root, stdin=subprocess.DEVNULL,
++            process = subprocess.Popen([sys.executable, "-u", app, "worker", str(job), str(fd)],
++                                       pass_fds=(fd, owner.fileno()), cwd=root, stdin=subprocess.DEVNULL,
+                                        stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+         # The worker also writes the receipt before starting training.
+         receipt.touch()
+@@ -379,10 +359,14 @@
+ 
+ def unlocked_after_loss(c, attempt, *, legacy=False, terminal=False):
+     # Only the reconciler uses this after stale or missing telemetry. Never signal the kernel.
+-    code = vm_lock_source() + """import json,time
++    code = """import fcntl,json,time
+ from pathlib import Path
+-with vm_locks(Path('/content')) as fds:
+-    if not fds:
++old = Path('/content/.sakar_train.lock')
++path = old if OLD_LOCK or old.exists() else Path('/content/.sakae_train.lock')
++with path.open('a') as probe:
++    try:
++        fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
++    except BlockingIOError:
+         print('SAKAE_OWNER_ALIVE')
+     else:
+         try:
+@@ -394,7 +378,7 @@
+         terminal = beat.get('phase') in {'finished','failed'}
+         print('SAKAE_OBSERVE' if same and (recent or terminal) and not (TERMINAL_OK and terminal) else 'SAKAE_OWNER_GONE')
+ """
+-    code = (code.replace("ATTEMPT", repr(attempt))
++    code = (code.replace("ATTEMPT", repr(attempt)).replace("OLD_LOCK", repr(legacy or c.name.startswith("sakar-")))
+             .replace("TERMINAL_OK", repr(terminal))
+             .replace("HEART_PATH", repr("/content/sakar_heartbeat.json" if legacy else "/content/" + HEART)))
+     return "SAKAE_OWNER_GONE" in c.call("exec", code=code).splitlines()
+@@ -436,7 +420,7 @@
+ 
+ def dispatch(c, app, app_hash, payload):
+     import inspect
+-    code = vm_lock_source() + inspect.getsource(bootstrap).replace("root=CONTENT", "root='/content'")
++    code = inspect.getsource(bootstrap).replace("root=CONTENT", "root='/content'")
+     code += f"\nbootstrap({app!r}, {app_hash!r}, {payload!r})\n"
+     out = c.call("exec", code=code)
+     markers = [s.strip() for s in out.splitlines()]
+@@ -477,10 +461,7 @@
+             raise ValueError("incomplete optimizer/adapter/anchor checkpoint")
+         files = {name: path / sync.safe_key(name) for name in receipt}
+         files["commit.json"] = path / "commit.json"
+-        try:
+-            body = sync.snapshot(store, files, prefix, "checkpoint", step)
+-        except sync.IntegrityError as exc:
+-            raise sync.IntegrityError(f"{stage} step {step}: {exc}") from exc
++        body = sync.snapshot(store, files, prefix, "checkpoint", step)
+         if any(body["files"][name]["sha256"] != h for name, h in receipt.items()):
+             raise ValueError("trainer commit digest mismatch")
+         body["stage"] = stage
+@@ -521,27 +502,27 @@
+     return final
+ 
+ 
+-def read_progress(stream, offset, cursors):
+-    stream.seek(offset)
+-    for raw in stream:
+-        if not raw.endswith(b"\n"):
+-            break
+-        offset += len(raw)
+-        if not raw.startswith(b"{"):
+-            continue
+-        try:
+-            event = json.loads(raw)
+-        except ValueError:
+-            continue
+-        if isinstance(event, dict) and event.get("stage") in cursors and type(event.get("step")) is int:
+-            cursors[event["stage"]] = max(cursors[event["stage"]], event["step"])
++def read_progress(log, offset, cursors):
++    with log.open("rb") as stream:
++        stream.seek(offset)
++        for raw in stream:
++            if not raw.endswith(b"\n"):
++                break
++            offset += len(raw)
++            if not raw.startswith(b"{"):
++                continue
++            try:
++                event = json.loads(raw)
++            except ValueError:
++                continue
++            if isinstance(event, dict) and event.get("stage") in cursors and type(event.get("step")) is int:
++                cursors[event["stage"]] = max(cursors[event["stage"]], event["step"])
+     return offset
+ 
+ 
+-def train_worker(payload, fd, root=CONTENT, *, additional_fds=()):
++def train_worker(payload, fd, root=CONTENT):
+     """The supervisor and its child both retain the VM lock across controller loss."""
+     root = Path(root)
+-    worker_fds = (fd, *additional_fds)
+     sync.SCRATCH = root
+     attempt = payload["attempt"]
+     (root / (".sakae-issued-" + attempt)).touch()
+@@ -562,33 +543,12 @@
+             state.update(updates, timestamp=time.time())
+             sync.atomic(root / HEART, sync.canonical(state))
+ 
+-    def publish_with_retry(action, label):
+-        failures = 0
+-        while True:
+-            try:
+-                action()
+-                if state.get("sync_error"):
+-                    beat(sync_error=None)
+-                return
+-            except sync.IntegrityError as exc:
+-                failures += 1
+-                detail = f"{label}: {exc}"
+-                beat(sync_error=detail)
+-                if failures >= 3:
+-                    beat(phase="artifact_integrity")
+-                    raise sync.IntegrityError(f"{detail} after {failures} attempts") from exc
+-            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+-                beat(sync_error=type(exc).__name__)
+-            time.sleep(5)
+-
+-    # Keep reading the same inode as the trainer if telemetry is unlinked or rotated.
+-    progress_stream = (root / LOG).open("rb")
+     offset = 0
+     progress_lock = threading.Lock()
+     def telemetry():
+         nonlocal offset
+         with progress_lock:
+-            offset = read_progress(progress_stream, offset, cursors)
++            offset = read_progress(root / LOG, offset, cursors)
+             if sum(cursors.values()) > state["step"]:
+                 beat(step=sum(cursors.values()), progress_at=time.time(), cursors=dict(cursors))
+             return dict(cursors)
+@@ -632,7 +592,7 @@
+         tokens = dict(work=work, nf4=root / "reap440_nf4", content=root)
+         if spec.get("setup"):
+             beat(phase="setup")
+-            subprocess.run(arguments(spec["setup"], tokens), cwd=work, check=True, pass_fds=worker_fds)
++            subprocess.run(arguments(spec["setup"], tokens), cwd=work, check=True, pass_fds=(fd,))
+         local = spec["store"].startswith("file://")
+         store = sync.Files(root / ("sakae-outbox-" + attempt)) if local else sync.backend(spec["store"])
+         incoming = FlatInbox(root, attempt) if local else store
+@@ -672,15 +632,23 @@
+         env = dict(os.environ, PYTHONUNBUFFERED="1", SAKAE_PREFLIGHT_STEPS="2")
+         if (output / "preflight.json").exists():
+             raise ValueError("bundle contains stale preflight receipt")
+-        subprocess.run([*base_cmd, "--preflight-only"], cwd=work, env=env, check=True, pass_fds=worker_fds)
++        subprocess.run([*base_cmd, "--preflight-only"], cwd=work, env=env, check=True, pass_fds=(fd,))
+         preflight_receipt(output)
+         beat(phase="training", progress_at=time.time())
+-        child = subprocess.Popen(cmd, cwd=work, env=env, pass_fds=worker_fds)
++        child = subprocess.Popen(cmd, cwd=work, env=env, pass_fds=(fd,))
+         committed = set()
+         while True:
+             status = child.poll()
++            progress = telemetry()
+             # Completed checkpoint names are an atomic trainer interface.
+-            publish_with_retry(lambda: collect(store, prefix, output, committed, telemetry()), "checkpoint")
++            try:
++                collect(store, prefix, output, committed, progress)
++                if state.get("sync_error"):
++                    beat(sync_error=None)
++            except (OSError, RuntimeError, subprocess.SubprocessError, sync.IntegrityError) as e:
++                beat(sync_error=type(e).__name__)
++                time.sleep(5)
++                continue
+             if status is not None:
+                 if status:
+                     raise subprocess.CalledProcessError(status, cmd)
+@@ -694,13 +662,18 @@
+             raise ValueError("observed optimizer steps differ from the specified total")
+         final = package_final(work, output)
+         beat(phase="publishing")
+-        def publish_final():
+-            body = sync.snapshot(store, {final.name: final}, prefix, "final", state["step"])
+-            body["checkpoints"] = [
+-                f"{prefix}/checkpoints/{stage}-{step:012}/{sync.SUMS}"
+-                for stage, end in cursors.items() for step in range(50, end + 1, 50)]
+-            sync.save_manifest(store, f"{prefix}/final/{sync.SUMS}", body)
+-        publish_with_retry(publish_final, "final")
++        while True:
++            try:
++                body = sync.snapshot(store, {final.name: final}, prefix, "final", state["step"])
++                body["checkpoints"] = [
++                    f"{prefix}/checkpoints/{stage}-{step:012}/{sync.SUMS}"
++                    for stage, end in cursors.items() for step in range(50, end + 1, 50)]
++                sync.save_manifest(store, f"{prefix}/final/{sync.SUMS}", body)
++                beat(sync_error=None)
++                break
++            except (OSError, RuntimeError, subprocess.SubprocessError, sync.IntegrityError) as e:
++                beat(sync_error=type(e).__name__)
++                time.sleep(5)
+         rc = 0
+     except Exception as e:
+         traceback.print_exc()
+@@ -709,15 +682,9 @@
+         beat(error=str(e), failed_phase=state["phase"])
+     finally:
+         if child is not None and child.poll() is None:
+-            child.terminate()
+-            try:
+-                child.wait(timeout=10)
+-            except subprocess.TimeoutExpired:
+-                child.kill()
+-                child.wait()
++            child.wait()
+         stop.set()
+         thread.join()
+-        progress_stream.close()
+         beat(phase="finished" if rc == 0 else "failed", exit_code=rc)
+     return rc
+ 
+@@ -725,8 +692,7 @@
+ def main():
+     if sys.argv[1:2] == ["worker"]:
+         job = Path(sys.argv[2])
+-        raise SystemExit(train_worker(json.loads(job.read_text()), int(sys.argv[3]), job.parent,
+-                                      additional_fds=tuple(map(int, sys.argv[4:]))))
++        raise SystemExit(train_worker(json.loads(job.read_text()), int(sys.argv[3]), job.parent))
+     from sakae_runbook import controller_cli
+     controller_cli(launch_only=True)
+ 
+--- a/sakae_monitor.py
++++ b/sakae_monitor.py
+@@ -22,17 +22,14 @@
+             return {"phase": "unknown", "alerts": ["heartbeat unavailable"]}
+         if h.get("run_id") != c.run_id or h.get("attempt") != attempt:
+             return {"phase": "unknown", "alerts": ["heartbeat belongs to another attempt"]}
++        c.download("/content/" + ("sakar_train.log" if legacy else LOG), tmp / "log")
+         alarms = set()
+-        try:
+-            c.download("/content/" + ("sakar_train.log" if legacy else LOG), tmp / "log")
+-            with (tmp / "log").open(errors="replace") as log:
+-                for line in log:
+-                    if re.search(r"\bnan\b|non[- ]finite", line, re.I):
+-                        alarms.add("NaN")
+-                    if re.search(r"\boom\b|out of memory|OutOfMemoryError", line, re.I):
+-                        alarms.add("OOM")
+-        except (OSError, Transport):
+-            alarms.add("training log unavailable")
++        with (tmp / "log").open(errors="replace") as log:
++            for line in log:
++                if re.search(r"\bnan\b|non[- ]finite", line, re.I):
++                    alarms.add("NaN")
++                if re.search(r"\boom\b|out of memory|OutOfMemoryError", line, re.I):
++                    alarms.add("OOM")
+     now = time.time() if now is None else now
+     phase = h["phase"]
+     ts = h["timestamp"]
+@@ -45,9 +42,7 @@
+             alarms.add("heartbeat stale")
+         if phase == "training" and now - h["progress_at"] > 120:
+             alarms.add("step stalled")
+-    if h.get("failed_phase") == "artifact_integrity":
+-        alarms.add("artifact integrity failure")
+-    elif h.get("sync_error"):
++    if h.get("sync_error"):
+         alarms.add("artifact transfer requires retry")
+     rate = delta = eta = None
+     if previous and previous.get("attempt") == attempt:
+--- a/sakae_runbook.py
++++ b/sakae_runbook.py
+@@ -88,19 +88,13 @@
+         except (sync.IntegrityError, OutboxUnavailable) as exc:
+             quarantine(key, exc)
+             continue
+-        for attempt in range(1, 4):
+-            try:
+-                sync.mirror(source, store, key, body)
+-            except (sync.SourceIntegrityError, OutboxUnavailable) as exc:
+-                quarantine(key, exc)
+-                break
+-            except sync.IntegrityError as exc:
+-                if attempt == 3:
+-                    raise sync.IntegrityError(f"mirror {key} failed after {attempt} attempts: {exc}") from exc
+-            else:
+-                record["mirrored"].append(key)
+-                write(c, record)
+-                break
++        try:
++            sync.mirror(source, store, key, body)
++        except (sync.SourceIntegrityError, OutboxUnavailable) as exc:
++            quarantine(key, exc)
++            continue
++        record["mirrored"].append(key)
++        write(c, record)
+     return bool(rejected)
+ 
+ 
+@@ -291,16 +285,11 @@
+             rejected = False
+             if isinstance(store, sync.Files):
+                 rejected = pull(c, store, record, final=sample["phase"] == "finished", owner_gone=gone)
+-            if gone and sample.get("failed_phase") == "artifact_integrity":
+-                raise RuntimeError(f"artifact integrity failure: {sample.get('error')}")
+             if gone and (stale or unknown or rejected):
+                 record = new_attempt(c, prefix, record["endpoint"])
+                 previous = None
+                 continue
+             if sample["phase"] == "failed":
+-                if not gone:
+-                    time.sleep(interval)
+-                    continue
+                 if sample.get("failed_phase") in {"preparing", "restoring", "training"}:
+                     retries = record.get("recovery_retries", 0)
+                     if retries < retry_limit:
+--- a/sakae_sync.py
++++ b/sakae_sync.py
+@@ -5,7 +5,6 @@
+ import argparse
+ from concurrent.futures import ThreadPoolExecutor
+ from contextlib import contextmanager
+-import fcntl
+ import hashlib
+ import json
+ import os
+@@ -27,11 +26,6 @@
+ 
+ class IntegrityError(ValueError):
+     pass
+-
+-
+-def checkpoint_manifest(key):
+-    parts = key.rsplit("/", 3)
+-    return len(parts) >= 3 and parts[-3] == "checkpoints" and parts[-1] == SUMS
+ 
+ 
+ def object_digest(key):
+@@ -100,45 +94,32 @@
+     def put(self, key, src):
+         dest = self.root / safe_key(key)
+         dest.parent.mkdir(parents=True, exist_ok=True)
+-        digest_key = object_digest(key)
+-        immutable = bool(digest_key or checkpoint_manifest(key))
+-        expected = digest_key or sha(src)
+-        # Keep the lock inode stable across replacement, process death and retries.
+-        with (dest.with_name("." + dest.name + ".lock")).open("a") as lock:
+-            fcntl.flock(lock, fcntl.LOCK_EX)
+-            exists = dest.exists()
+-            if immutable and exists:
+-                if sha(dest) == expected:
+-                    self.sync_parent(dest)
+-                    return
+-                if not digest_key:
+-                    raise IntegrityError(f"checkpoint manifest conflict: {key}")
+-            with temporary(dest.parent) as tmp:
+-                staged = tmp / "data"
+-                shutil.copyfile(src, staged)
+-                if sha(staged) != expected:
+-                    raise IntegrityError(f"staged digest mismatch: {key}")
+-                with staged.open("rb") as stream:
+-                    os.fsync(stream.fileno())
+-                if immutable and not exists:
+-                    try:
+-                        os.link(staged, dest)
+-                    except FileExistsError:
+-                        pass  # Verify the winning installation below.
+-                else:
+-                    # An existing digest reaches here only after verifying it is corrupt.
+-                    os.replace(staged, dest)
++        expected = object_digest(key)
++        if expected and dest.exists():
++            if sha(dest) != expected:
++                raise IntegrityError(f"existing object digest mismatch: {key}")
++            return
++        with temporary(dest.parent) as tmp:
++            staged = tmp / "data"
++            shutil.copyfile(src, staged)
++            if sha(staged) != (expected or sha(src)):
++                raise IntegrityError(key)
++            with staged.open("rb") as stream:
++                os.fsync(stream.fileno())
++            if expected:
++                try:
++                    os.link(staged, dest)
++                except FileExistsError:
++                    pass  # Another writer won. Verify its immutable value.
+                 if sha(dest) != expected:
+                     raise IntegrityError(f"installed object digest mismatch: {key}")
+-                self.sync_parent(dest)
+-
+-    @staticmethod
+-    def sync_parent(dest):
+-        fd = os.open(dest.parent, os.O_RDONLY)
+-        try:
+-            os.fsync(fd)
+-        finally:
+-            os.close(fd)
++            else:
++                os.replace(staged, dest)
++            fd = os.open(dest.parent, os.O_RDONLY)
++            try:
++                os.fsync(fd)
++            finally:
++                os.close(fd)
+ 
+     def keys(self, prefix):
+         base = self.root / safe_key(prefix)
+@@ -164,7 +145,7 @@
+             raise OSError(f"GCS read failed for {key} (exit {result.returncode})")
+ 
+     def promote(self, staged_key, key, verified_local):
+-        if object_digest(key) or checkpoint_manifest(key):
++        if object_digest(key):
+             source = self.uri + "/" + safe_key(staged_key)
+             dest = self.uri + "/" + key
+             if self.tool == ["gsutil"]:
+@@ -175,15 +156,15 @@
+             if result.returncode:
+                 # A competing writer or lost ACK is safe only with verified final bytes.
+                 with temporary() as tmp:
+-                    checked_get(self, key, tmp / "winner", sha(verified_local))
++                    checked_get(self, key, tmp / "winner", object_digest(key))
+             subprocess.run([*self.tool, "rm", source], check=True)
+             return
+         subprocess.run([*self.tool, "mv", self.uri + "/" + safe_key(staged_key),
+                         self.uri + "/" + safe_key(key)], check=True)
+ 
+     def put(self, key, src):
+-        if (expected := object_digest(key)) or checkpoint_manifest(key):
+-            return verified_put(self, key, src, expected or sha(src))
++        if expected := object_digest(key):
++            return verified_put(self, key, src, expected)
+         subprocess.run([*self.tool, "cp", src, self.uri + "/" + safe_key(key)], check=True)
+ 
+     def keys(self, prefix):
+@@ -223,30 +204,30 @@
+ 
+     def promote(self, staged_key, key, verified_local):
+         from huggingface_hub import CommitOperationAdd, CommitOperationDelete
+-        immutable = bool(object_digest(key) or checkpoint_manifest(key))
++        expected = object_digest(key)
+         for attempt in range(3):
+             try:
+                 options = {}
+                 operations = [CommitOperationDelete(path_in_repo=safe_key(staged_key))]
+-                if immutable:
++                if expected:
+                     head = self.api.repo_info(self.repo, repo_type="model").sha
+                     if not head:
+                         raise IntegrityError("missing HF parent commit")
+                     options["parent_commit"] = head
+-                if not immutable or not self.api.file_exists(self.repo, key, revision=head):
++                if not expected or not self.api.file_exists(self.repo, key, revision=head):
+                     operations.insert(0, CommitOperationAdd(path_in_repo=safe_key(key),
+                                                             path_or_fileobj=str(verified_local)))
+                 self.api.create_commit(repo_id=self.repo, commit_message="Commit verified Sakae object",
+                                        operations=operations, **options)
+                 return
+             except Exception as e:
+-                if (not immutable or attempt == 2 or
++                if (not expected or attempt == 2 or
+                         getattr(getattr(e, "response", None), "status_code", None) not in {409, 412}):
+                     raise OSError(f"HF commit failed for {key}") from e
+ 
+     def put(self, key, src):
+-        if (expected := object_digest(key)) or checkpoint_manifest(key):
+-            return verified_put(self, key, src, expected or sha(src))
++        if expected := object_digest(key):
++            return verified_put(self, key, src, expected)
+         try:
+             self.api.upload_file(repo_id=self.repo, path_or_fileobj=str(src),
+                                  path_in_repo=safe_key(key), commit_message="Stage Sakae object")
+@@ -288,7 +269,7 @@
+     with temporary() as tmp:
+         remote = "staging/" + uuid.uuid4().hex if hasattr(store, "promote") else key
+         readback = tmp / "readback"
+-        if (key_hash or checkpoint_manifest(key)) and remote != key:
++        if key_hash and remote != key:
+             try:
+                 checked_get(store, key, readback, expected)
+                 return

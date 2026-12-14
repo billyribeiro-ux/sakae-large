@@ -1,0 +1,8 @@
+new private config + explicit name + literal argument OK
+status private config + explicit name + literal argument OK
+exec private config + explicit name + literal argument OK
+ls private config + explicit name + literal argument OK
+upload private config + explicit name + literal argument OK
+download private config + explicit name + literal argument OK
+operation blocked: ssh
+dispatch literal round-trip: True

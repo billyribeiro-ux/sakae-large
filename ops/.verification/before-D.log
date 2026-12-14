@@ -1,0 +1,11 @@
+cut => OSError
+manifest count: 1 restored: 50 original object OK: True
+bitflip => IntegrityError
+manifest count: 1 restored: 50 original object OK: True
+promotion-boundary fault => SHA-256 mismatch: objects/3458e42b03ae531beffb6ec6ccf9a01fdd97b1e0114af10965d689ab0b0c9191 after three reads
+manifest count: 1 original object OK: False
+Rejected checkpoint 50: SHA-256 mismatch: objects/3458e42b03ae531beffb6ec6ccf9a01fdd97b1e0114af10965d689ab0b0c9191 after three reads
+fresh restore: all committed checkpoints invalid
+previously restored local copy OK: True
+final_valid with unreadable checkpoint: True
+tarball: bundle SHA-256 mismatch | extraction directory exists: False

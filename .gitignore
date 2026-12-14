@@ -1,0 +1,28 @@
+# Toolchains, caches & vendor dirs
+.offline_toolchain
+.offline_toolchain_v2/
+.pnpm-store/
+.pytest_cache/
+__pycache__/
+*.pyc
+node_modules/
+target/
+evals/.work/
+
+# Large binary/model/dataset artifacts & upstream reference clones
+exports/
+assets/vlm_images/
+renders/
+refs/
+refs_enterprise_curated/
+refs_rust_fullstack/
+data_*/
+trainer/releases/
+*.safetensors
+*.pt
+*.jsonl
+*.png
+*.jpg
+*.webp
+*.tar.gz
+.DS_Store

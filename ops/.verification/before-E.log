@@ -1,0 +1,7 @@
+missing => None | status calls 1 | backup False
+bad JSON => invalid local session state | status calls 0 | backup False
+foreign key => unexpected session in isolated state | status calls 0 | backup False
+missing CLI fields => None | status calls 1 | backup True
+backup still has required CLI fields: False
+empty with no prior assignment => None | status calls 1 | backup False
+lost both assignment records => assignment records lost; cannot establish server-side preemption

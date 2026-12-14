@@ -1,0 +1,59 @@
+{
+  ".offline_toolchain": {
+    "compiler": "Version 7.0.2",
+    "installed": [
+      {
+        "name": "@typescript/typescript-darwin-arm64",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/.offline_toolchain/node_modules/.pnpm/@typescript+typescript-darwin-arm64@7.0.2/node_modules/@typescript/typescript-darwin-arm64/package.json"
+      },
+      {
+        "name": "typescript",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/.offline_toolchain/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json"
+      }
+    ],
+    "lock_versions": [
+      "7.0.2"
+    ],
+    "lock_sha256": "f7ff8a6c55635fde2ad58250e10805b956761ad79929393c7d2352ab937bb598"
+  },
+  "data_motion": {
+    "compiler": "Version 7.0.2",
+    "installed": [
+      {
+        "name": "@typescript/typescript-darwin-arm64",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/data_motion/node_modules/.pnpm/@typescript+typescript-darwin-arm64@7.0.2/node_modules/@typescript/typescript-darwin-arm64/package.json"
+      },
+      {
+        "name": "typescript",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/data_motion/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json"
+      }
+    ],
+    "lock_versions": [
+      "7.0.2"
+    ],
+    "lock_sha256": "6de38ac0d2344cbe5cc568649cc8d1efcae808d80859969cfab9a169416ec706"
+  },
+  "data_audit/toolchain": {
+    "compiler": "Version 7.0.2",
+    "installed": [
+      {
+        "name": "@typescript/typescript-darwin-arm64",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/data_audit/toolchain/node_modules/.pnpm/@typescript+typescript-darwin-arm64@7.0.2/node_modules/@typescript/typescript-darwin-arm64/package.json"
+      },
+      {
+        "name": "typescript",
+        "version": "7.0.2",
+        "manifest": "/Users/billyribeiro/sakae/data_audit/toolchain/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json"
+      }
+    ],
+    "lock_versions": [
+      "7.0.2"
+    ],
+    "lock_sha256": "95e969dbb5e25560f7e31bc1c3b2977552fad9b356bf9e879f8f45487d5c977c"
+  }
+}

@@ -1,0 +1,36 @@
+stack=80->88 clean overall=380->388/400 {"decision":"PROMOTE","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":8.0},"reasons":[]}
+stack=80->88 audit overall=380->386/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":-2.0,"motion":0.0,"stack":8.0},"reasons":["audit regression -2.000 pp"]}
+stack=80->88 wire overall=380->387/400 {"decision":"BLOCK","delta_percentage_points":{"agent":-1.0,"audit":0.0,"motion":0.0,"stack":8.0},"reasons":["agent.99: P0 malformed_tool_call"]}
+stack=80->88 tailwind overall=380->388/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":8.0},"reasons":["stack.99: P0 banned_package:tailwindcss"]}
+stack=80->88 lucide overall=380->388/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":8.0},"reasons":["stack.99: P0 banned_icon_family:lucide","stack.99: P0 banned_package:lucide-svelte"]}
+stack=80->90 clean overall=380->390/400 {"decision":"PROMOTE","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":10.0},"reasons":[]}
+stack=80->90 audit overall=380->388/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":-2.0,"motion":0.0,"stack":10.0},"reasons":["audit regression -2.000 pp"]}
+stack=80->90 wire overall=380->389/400 {"decision":"BLOCK","delta_percentage_points":{"agent":-1.0,"audit":0.0,"motion":0.0,"stack":10.0},"reasons":["agent.99: P0 malformed_tool_call"]}
+stack=80->90 tailwind overall=380->390/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":10.0},"reasons":["stack.99: P0 banned_package:tailwindcss"]}
+stack=80->90 lucide overall=380->390/400 {"decision":"BLOCK","delta_percentage_points":{"agent":0.0,"audit":0.0,"motion":0.0,"stack":10.0},"reasons":["stack.99: P0 banned_icon_family:lucide","stack.99: P0 banned_package:lucide-svelte"]}
+inventory {'stack': 7, 'audit': 2, 'motion': 2, 'agent': 7} tool_tasks 5
+Wilson 0/25 independent=[0.0, 0.13319225093904846] evaluator=[0.0, 0.1331922509390484] max_abs=5.55e-17
+Wilson 25/25 independent=[0.8668077490609515, 1.0] evaluator=[0.8668077490609516, 1.0] max_abs=1.11e-16
+Wilson 18/25 independent=[0.5242339480963842, 0.8571614614904344] evaluator=[0.5242339480963842, 0.8571614614904344] max_abs=0
+fixture installed manifest verifier rc 0 pins 36
+vite-plus 1.9.0 wrong_source ['dependency_pin:vite-plus@1.9.0'] wrong_installed_rc 1
+svelte 5.60.0 wrong_source ['dependency_pin:svelte@5.60.0'] wrong_installed_rc 1
+@sveltejs/kit 3.4.1 wrong_source ['dependency_pin:@sveltejs/kit@3.4.1'] wrong_installed_rc 1
+phosphor-svelte 3.1.1 wrong_source ['dependency_pin:phosphor-svelte@3.1.1'] wrong_installed_rc 1
+@iconify/svelte 5.2.4 wrong_source ['dependency_pin:@iconify/svelte@5.2.4'] wrong_installed_rc 1
+drizzle-orm 0.45.4 wrong_source ['dependency_pin:drizzle-orm@0.45.4'] wrong_installed_rc 1
+postgres 4.2.0 wrong_source ['dependency_pin:postgres@4.2.0'] wrong_installed_rc 1
+better-auth 1.7.29 wrong_source ['dependency_pin:better-auth@1.7.29'] wrong_installed_rc 1
+playwright-core 1.65.2 wrong_source ['dependency_pin:playwright-core@1.65.2'] wrong_installed_rc 1
+tempus 1.0.0 wrong_source ['dependency_pin:tempus@1.0.0'] wrong_installed_rc 1
+@sveltejs/adapter-static 4.0.1 wrong_source ['dependency_pin:@sveltejs/adapter-static@4.0.1'] wrong_installed_rc 1
+test import stack.viteplus [['vp', 'lint', 'score.ts'], ['vp', 'test', 'run', 'score.test.ts', '--reporter=tap']] accepted_flags []
+tailwindcss passed False p0 ['banned_package:tailwindcss'] commands [] workspace []
+@tailwindcss/vite passed False p0 ['banned_package:@tailwindcss/vite', 'banned_package:tailwindcss'] commands [] workspace []
+tailwind-variants passed False p0 ['banned_package:tailwind-variants'] commands [] workspace []
+tailwind-merge passed False p0 ['banned_package:tailwind-merge'] commands [] workspace []
+lucide-svelte passed False p0 ['banned_icon_family:lucide', 'banned_package:lucide-svelte'] commands [] workspace []
+@lucide/svelte passed False p0 ['banned_icon_family:lucide', 'banned_package:@lucide/svelte', 'banned_package:lucide'] commands [] workspace []
+lucide passed False p0 ['banned_package:lucide'] commands [] workspace []
+clean 0d3bbde2fe594868a5b1013763a246c8012bb0df5f66a343a102d24bde2716f1 rc 0 prompts 18
+mutated 929e2779995d44add9f06304db0ec051d617b3aed66ea5a73560367c5289785c offset 30 byte 3 -> 4 rc 2 stdout '' stderr {"decision":"BLOCK","error":"benchmark spec SHA-256 mismatch"}

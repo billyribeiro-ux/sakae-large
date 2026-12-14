@@ -1,0 +1,8 @@
+google-colab-cli 0.8.0
+cache probe: exec CLI args: () host timeout: 600
+CLI exec timeout default: 30.0
+sakar_launch.py subprocess call lines: [108, 182, 230, 246, 470, 504, 544, 547]
+sakar_monitor.py subprocess call lines: []
+sakar_runbook.py subprocess call lines: [258]
+sakar_sync.py subprocess call lines: [117, 126, 130, 134]
+test_sakar_ops.py subprocess call lines: [259, 420, 423, 567]

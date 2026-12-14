@@ -1,0 +1,10 @@
+compiler graph [{"name":"@typescript/typescript-darwin-arm64","version":"7.0.2","manifest":"/Users/billyribeiro/sakae/.offline_toolchain/node_modules/.pnpm/@typescript+typescript-darwin-arm64@7.0.2/node_modules/@typescript/typescript-darwin-arm64/package.json"},{"name":"typescript","version":"7.0.2","manifest":"/Users/billyribeiro/sakae/.offline_toolchain/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json"}]
+tsc Version 7.0.2 spec 687e6e3c0061730757e4eabc425168c963e90494b11a7f55864571ebef5453e9
+type-control 1 type-control.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+type-control 0 
+baseline 15 BASELINE None
+clean 18 PROMOTE []
+audit 17 BLOCK ['audit regression -50.000 pp']
+wire 17 BLOCK ['agent regression -14.286 pp', 'agent.read: P0 malformed_tool_call']
+tailwindcss 17 BLOCK ['stack.kit: P0 banned_package:tailwindcss']
+lucide-svelte 17 BLOCK ['stack.kit: P0 banned_icon_family:lucide', 'stack.kit: P0 banned_package:lucide-svelte']

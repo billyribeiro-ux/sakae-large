@@ -1,0 +1,113 @@
+# Sakae Large — Master Reset & Execution Tracker (`SAKAE_MASTER_TRACKER.md`)
+
+> **THIS IS THE ONLY LIVING MASTER TRACKER IN `/Users/billyribeiro/sakae/`.**
+> Every decision, deletion, audit, dataset build, training run, and eval gate MUST be recorded in the Running Work Log at the bottom of this file with exact commands, timestamps, and hard evidence.
+
+---
+
+## 1. Non-Negotiable Ground Rules (Zero Repeats of the Last 3 Weeks)
+
+1. **Single Writer + Real `git` History:** Initialize `git` in `/Users/billyribeiro/sakae/` immediately after cleanup so every change is diffable and reversible. Never let two concurrent sessions mutate the same release directory.
+2. **Zero Patches on Patches / Zero Synthetic Shortcuts:**
+   - **No Python string-template recombination** that clones 90%+ identical code lines across 60 rows just to beat a cluster hash.
+   - **No DivPO length-padding or prose-wrapping hacks** (`"I reviewed..."`, `"General UI Refresh Notes"`, self-confessing `<think>` tells).
+   - **Real Stage B DivPO must be harvested on-policy** from the actual Stage A SFT checkpoint's real mistakes (plus clean, verified structural contrast pairs with natural parity).
+3. **Hard Evidence Only — Zero Assumptions:** Every claim must be backed by live compilers (`svelte/compiler` `runes: true`, `tsc`/`tsgo`, `oxlint`, `rustc --edition 2024 --test`, `cargo check --offline`), `svelte-autofixer`, `sakae_trainer.py --check-data`, and live `promotion_gate_v2.py` — never trust a stale receipt.
+4. **Training Discipline:**
+   - Train **Stage A SFT ONLY** first → export & screen locally (`SAB70_v2`, `arena_briefs_20`, `eval_44`, `motion_filmstrip_bench_20`, live `forge-acp` Code & Plan mode) BEFORE deciding on Stage B DivPO.
+   - **Never promote or symlink `/Users/billyribeiro/models/sakae-v2`** until the full `promotion_gate_v2.py` suite passes simultaneously (no partial-probe promotion).
+5. **Hard Boundaries:**
+   - Never touch sibling Colab session `forge-v9-polish`, `/Users/billyribeiro/forge-design-27b/`, or unrelated models in `/Users/billyribeiro/models/`.
+   - Never weaken `evals/promotion_gate_v2.py`, `evals/benchmark_spec.json`, or frozen benchmarks.
+
+---
+
+## 2. Exact Repo Reset Inventory (`KEEP` vs `DELETE` vs `REBUILD FROM SCRATCH`)
+
+### A. KEEP — Proven Real Infrastructure, Toolchains, & Reference Repos
+- **Core Training & Wire Engine:**
+  - `trainer/sakae_trainer.py`
+  - `trainer/rendering.py`
+  - `trainer/chat_template.jinja` (`sha256: af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375`)
+  - `exports/sakae_v2_unified_run/export_unified_mlx.py` & `run_g4_screen.py` (move into clean `scripts/` or keep in `trainer/`)
+- **Frozen Evaluation & Gate Suite:**
+  - `evals/promotion_gate_v2.py`, `evals/benchmark_spec.json`, `evals/run_benchmark.py`, `evals/stack_policy.py`, `evals/grader_manifest.cjs`, `evals/motion_probe.mjs`, `evals/test_*.py`
+  - `verify_lock.py` (frozen v1 verifier — do not weaken)
+- **Offline Toolchains & Real Reference Repos:**
+  - `.offline_toolchain_v2/` (`1.1G`, Svelte `5.61.0`, SK `3.5.2`, Valibot `1.6.0`, Vite+ `1.10.0`, TS `7.1.1-rc`, `oxlint 1.97.0`) + `.offline_toolchain` symlink
+  - `refs/`, `refs_enterprise_curated/`, `refs_rust_fullstack/` (real upstream OSS repos for grounding)
+  - `trainer/releases/sakae_v2/vlm_images/` (the `754` verified real UI screenshot PNGs — move to a clean shared `assets/vlm_images/` before deleting old releases)
+  - `exports/sakae_v2_unified_run/merge_verification_manifest.json` (cryptographic BF16 merge contract for `Qwen3.8-Flash-Next`)
+- **Ops Utilities (keep only live helpers, delete old `.md`s):**
+  - `ops/colab_setup_flash_next.py`
+- **This Master Tracker:**
+  - `SAKAE_MASTER_TRACKER.md`
+
+### B. DELETE — Stale `.md` Files, Competing Releases, Broken/Templated Builds, & Clutter
+1. **ALL existing `.md` files (60+ files) EXCEPT `SAKAE_MASTER_TRACKER.md` and upstream OSS `README.md`/`CHANGELOG.md` inside `refs*`:**
+   - Root: `DISTINGUISHED_ENGINEER_POST_TRAINING_PLAYBOOK_2026_12_11.md`, `gap.md`, `SAKAE_LARGE_SESSION_A_CORE_AUDIT_RECEIPT.json`
+   - `trainer/*.md` (8 stale evidence/red-team docs)
+   - `ops/*.md` & `ops/.verification/*.md` (7 stale blueprints/prompts/evidence docs)
+   - `exports/**/*.md` (6 stale evidence/blueprint/screening docs)
+   - `evals/*.md` (2 stale docs — `EVALS_EVIDENCE.md`, `RED_TEAM_AUDIT.md`)
+   - `data_*/*.md` & `data_motion/evidence/**/*.md` (all stale evidence/red-team docs)
+2. **ALL 10 Competing / Broken / Patched Dataset Releases & Staging Copies:**
+   - `trainer/releases/sakae_master_optb/`
+   - `trainer/releases/sakae_v2/` *(after rescuing `vlm_images/` to `assets/vlm_images/`)*
+   - `trainer/releases/sakae_v2_stage_b/`
+   - `trainer/releases/sakae_v2_dec13_unified/`
+   - `trainer/releases/sakae_v2_dec13_gold_backup_pre_remediation/`
+   - `trainer/releases/sakae_v2_dec13_gold_staging/`
+   - `trainer/releases/sakae_v2_dec13_gold/` *(contains 356 template-cloned SFT rows + multi-patched synthetic DivPO)*
+   - `session_a_corpus/` (`265M`)
+   - `data_rust_fullstack_v3/` (`89M` — quarantined `SUPERSEDED_FAIL`)
+   - `data_staged_sakae_anime/` (`54M`)
+   - `trainer/sakae_v2_dec13_remediation/` (stale patch scripts & `_work/` backups)
+3. **Legacy / Poisoned Raw Generators & Old Model Exports:**
+   - `data_enterprise_ui_v1/` (`28M`, poisoned single-pool clone monopoly)
+   - `pipeline_enterprise_ui/` (`1.1M`)
+   - `exports/sakae_v2_blueprint/backup_dec12_pre_upgrade/` (`57M`), `netnew_pools/`, `repaired_pools/` (old patched pools)
+   - `exports/sakae_master_run/`, `exports/sakae_v2_run/`
+   - *(Optional — confirm before deleting)* `exports/sakae_v2_unified_run/` (`5.9G` — currently symlinked by `/Users/billyribeiro/models/sakae-v2`; keep until a clean model replaces it OR remove if you want a 100% clean slate).
+4. **Legacy `trainer/` script sprawl:** Audit the 83 `.py` scripts in `trainer/` and delete every obsolete v1/v2 one-off generator/patcher, keeping ONLY `sakae_trainer.py`, `rendering.py`, and verified active utilities.
+
+### C. REBUILD FROM SCRATCH (Clean, First-Principles, Zero Shortcuts)
+1. **Fresh Clean Documentation (ONLY 2 concise, grounded `.md` files total):**
+   - `SAKAE_MASTER_TRACKER.md` (this living tracker & work log)
+   - `STACK_AND_ARCHITECTURE.md` (fresh Dec 2026 stack contract, `forge-acp` wire contract, 6-pillar schema, and verification commands — 100% verified against live registries & `.offline_toolchain_v2`)
+2. **Single Reconciled Stack Lock:**
+   - Keep `SAKAE_LOCK.json` cleanly aligned with `verify_lock.py` OR maintain explicit `SAKAE_LOCK_V2.json` (Dec 2026 live pins) with its own `verify_lock_v2.py` so **100% of lock verifiers exit 0**.
+3. **Fresh, First-Principles SFT Corpus (`trainer/releases/sakae_v3_clean/`):**
+   - Audit every kept raw `data_*` pool from scratch (only keep genuinely diverse, real-compiler-verified, runtime-tested, zero-template-clone rows).
+   - Author net-new rows cleanly for genuine gaps (Svelte 5.61 / SK 3.5 / Valibot 1.6 / Pure CSS OKLCH, Rust Ed 2024 `cargo test` verified, `forge-acp` Plan/Code mode & project handoff, calibrated 3-way `PASS`/`FAIL`/`ESCALATE` 5-key JSON PR audits, real VLM visual craft, Docker hardening) — **enforcing true code-line diversity (`uniq_code_line_ratio >= 0.30` per pool) so template clones are impossible**.
+4. **Fresh, On-Policy Stage B DivPO (ONLY AFTER Stage A SFT is Trained & Screened Locally):**
+   - Do NOT fabricate synthetic DivPO pairs upfront. Train Stage A SFT first, run the full benchmark suite locally, and harvest real on-policy mistakes from Stage A if Stage B DivPO is even needed.
+
+---
+
+## 3. Ordered Execution Checklist
+
+- [x] **Phase 0.1** — Create canonical `SAKAE_MASTER_TRACKER.md` before deleting anything.
+- [ ] **Phase 0.2** — User sign-off on exact DELETE list (including whether to keep or remove `exports/sakae_v2_unified_run` / `/Users/billyribeiro/models/sakae-v2` and legacy `data_*` dirs).
+- [ ] **Phase 1 — Clean Slate & Git Init:**
+  - [ ] Rescue `vlm_images/` (`754` verified PNGs) to `assets/vlm_images/` and `merge_verification_manifest.json` to `config/`.
+  - [ ] Delete all approved stale `.md` files, 10 competing releases, stale remediation scripts, and legacy `trainer/` clutter.
+  - [ ] Initialize `git` in `/Users/billyribeiro/sakae/` with a clean `.gitignore` (ignoring `node_modules/`, `target/`, `.offline_toolchain*`, `refs*/`, `*.safetensors`, `*.pt`, `*.jsonl`) and create the baseline commit.
+- [ ] **Phase 2 — Ground-Truth Infrastructure & Lock Audit:**
+  - [ ] Audit every remaining file in `trainer/`, `evals/`, `ops/`, and `forge-acp` from scratch (`py_compile`, unit tests, `chat_template.jinja` parity, `verify_lock` exits `0`).
+  - [ ] Write fresh, concise `STACK_AND_ARCHITECTURE.md` backed 100% by live compiler & registry checks.
+- [ ] **Phase 3 — First-Principles SFT Corpus Build (`sakae_v3_clean`):**
+  - [ ] Audit each surviving raw `data_*` source individually; admit ONLY genuinely diverse, compiler + runtime-test verified rows.
+  - [ ] Author genuinely distinct net-new rows for real gaps (enforcing `uniq_code_line_ratio >= 0.30`, `0` policy leaks, `0` template clones, `0` benchmark/cross-split leakage).
+  - [ ] Pass `sakae_trainer.py --check-data` + `local_pre_gpu_gate.py` (`parity`, `compilers`, `leakage`) + independent raw-row audit with `0` defects.
+- [ ] **Phase 4 — Stage A SFT Training & Full Local Promotion Gate:**
+  - [ ] Train Stage A SFT ONLY on a clean, dedicated 80GB+ GPU (`--sft-only`).
+  - [ ] Export to MLX (hydrating all `84/84` local base shards first) and run the **FULL** `promotion_gate_v2.py` suite (`SAB70_v2`, `arena_briefs_20`, `eval_44`, `motion_filmstrip_bench_20`, `forge-acp` Code & Plan E2E, 8 live probes).
+- [ ] **Phase 5 — Optional On-Policy Stage B DivPO (Only If Stage A Misses Any Gate):**
+  - [ ] Harvest real on-policy mistakes from Stage A SFT, verify `0` shortcuts / `0` confessions / `0` symmetry violations, train light DivPO, and re-run full `promotion_gate_v2.py` before symlinking `/Users/billyribeiro/models/sakae-v2`.
+
+---
+
+## 4. Running Work Log
+
+- **2026-12-14 13:13 EST:** Created canonical `SAKAE_MASTER_TRACKER.md` with full repo inventory (`60+` stale `.md` files, `10` competing dataset releases, `83` trainer scripts, `12 GiB` footprint, no `.git`). Waiting for user sign-off on Phase 0.2 delete scope before touching any existing files.
