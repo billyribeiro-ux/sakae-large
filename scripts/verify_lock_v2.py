@@ -74,8 +74,9 @@ def verify_template_and_manifest_parity(lock_v2: dict[str, Any], manifest: dict[
 
     tpl_sha = sha256_file(TEMPLATE_PATH)
     wire = lock_v2.get("rendering_and_wire_parity_lock") or {}
+    manifest_rendering = manifest.get("rendering") or {}
     expected_v2 = wire.get("template_sha256")
-    expected_manifest = (manifest.get("rendering") or {}).get("template_sha256")
+    expected_manifest = manifest_rendering.get("template_sha256")
 
     sys.path.insert(0, str(ROOT / "trainer"))
     import rendering  # type: ignore[import-not-found]
@@ -99,13 +100,66 @@ def verify_template_and_manifest_parity(lock_v2: dict[str, Any], manifest: dict[
             "issue": f"template_sha256 mismatch: file={tpl_sha}, manifest={expected_manifest}",
         })
 
+    # Verify tokenizer_sha256 parity across rendering.py, lock_v2, and manifest
+    tok_sha = rendering.TOKENIZER_SHA
+    if tok_sha != wire.get("tokenizer_sha256"):
+        findings.append({
+            "severity": "P0",
+            "scope": "config/SAKAE_LOCK_V2.json",
+            "issue": f"tokenizer_sha256 mismatch: rendering.py={tok_sha}, lock_v2={wire.get('tokenizer_sha256')}",
+        })
+    if tok_sha != manifest_rendering.get("tokenizer_sha256"):
+        findings.append({
+            "severity": "P0",
+            "scope": "config/merge_verification_manifest.json",
+            "issue": f"tokenizer_sha256 mismatch: rendering.py={tok_sha}, manifest={manifest_rendering.get('tokenizer_sha256')}",
+        })
+
+    # Verify rendering policy flags across rendering.py, lock_v2, and manifest
+    policy = rendering.RENDER_POLICY
+    if policy.get("preserve_thinking") is not False or wire.get("preserve_thinking") is not False or manifest_rendering.get("preserve_thinking") is not False:
+        findings.append({
+            "severity": "P0",
+            "scope": "rendering_policy",
+            "issue": (
+                f"preserve_thinking must be False everywhere: rendering={policy.get('preserve_thinking')!r}, "
+                f"lock_v2={wire.get('preserve_thinking')!r}, manifest={manifest_rendering.get('preserve_thinking')!r}"
+            ),
+        })
+    for key in ("enable_thinking", "add_generation_prompt", "labels"):
+        if policy.get(key) != manifest_rendering.get(key):
+            findings.append({
+                "severity": "P0",
+                "scope": "config/merge_verification_manifest.json",
+                "issue": f"rendering.{key} mismatch: rendering.py={policy.get(key)!r}, manifest={manifest_rendering.get(key)!r}",
+            })
+
+    # Read-only forge-acp canonical tool parity when sibling repo is present locally
+    canonical_tools = wire.get("canonical_tools") or []
+    forge_acp_tools_rs = Path("/Users/billyribeiro/forge-acp/src/tools.rs")
+    forge_acp_checked = False
+    if forge_acp_tools_rs.is_file():
+        forge_acp_checked = True
+        tools_src = forge_acp_tools_rs.read_text(encoding="utf-8", errors="ignore")
+        missing_tools = [t for t in canonical_tools if f'"{t}"' not in tools_src]
+        if missing_tools:
+            findings.append({
+                "severity": "P0",
+                "scope": "forge-acp/src/tools.rs",
+                "issue": f"Canonical tools missing from forge-acp/src/tools.rs: {missing_tools}",
+            })
+
     # Verify rendering.template() self-check passes
     rendering.template()
 
     return {
         "template_sha256": tpl_sha,
-        "tokenizer_sha256": rendering.TOKENIZER_SHA,
-        "preserve_thinking": rendering.RENDER_POLICY["preserve_thinking"],
+        "tokenizer_sha256": tok_sha,
+        "preserve_thinking": policy["preserve_thinking"],
+        "enable_thinking": policy["enable_thinking"],
+        "labels": policy["labels"],
+        "canonical_tool_count": len(canonical_tools),
+        "forge_acp_tools_checked": forge_acp_checked,
     }, findings
 
 
@@ -154,16 +208,42 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
     pkg_json = json.loads((TOOLCHAIN_V2 / "package.json").read_text(encoding="utf-8"))
     deps = {**pkg_json.get("dependencies", {}), **pkg_json.get("devDependencies", {})}
     pinned = lock_v2.get("npm_pinned_versions") or {}
+    local_tc = lock_v2.get("local_toolchains") or {}
+    local_tc_pkg_pins = {
+        k: v
+        for k, v in {
+            "@types/node": local_tc.get("node_types"),
+            "@sveltejs/mcp": local_tc.get("svelte_mcp"),
+        }.items()
+        if v
+    }
+    # Packages intentionally bundled transitively (e.g. vitest via vite-plus/test)
+    allowed_transitive = {"vitest"}
     banned = {p for grp in (lock_v2.get("hard_banned_packages") or {}).values() for p in grp}
 
+    # 1. Forward check: every direct dependency in .offline_toolchain_v2/package.json
     for name in sorted(deps):
         if name in banned:
             findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": f"BANNED package installed: {name}"})
-        if name in pinned and deps[name] != pinned[name]:
+        if name in pinned:
+            if deps[name] != pinned[name]:
+                findings.append({
+                    "severity": "P0",
+                    "scope": ".offline_toolchain_v2",
+                    "issue": f"Version drift for {name}: toolchain={deps[name]!r}, lock_v2={pinned[name]!r}",
+                })
+        elif name in local_tc_pkg_pins:
+            if deps[name] != local_tc_pkg_pins[name]:
+                findings.append({
+                    "severity": "P0",
+                    "scope": ".offline_toolchain_v2",
+                    "issue": f"Local toolchain version drift for {name}: toolchain={deps[name]!r}, lock_v2.local_toolchains={local_tc_pkg_pins[name]!r}",
+                })
+        else:
             findings.append({
                 "severity": "P0",
                 "scope": ".offline_toolchain_v2",
-                "issue": f"Version drift for {name}: toolchain={deps[name]!r}, lock_v2={pinned[name]!r}",
+                "issue": f"Unpinned package declared in .offline_toolchain_v2/package.json: {name}@{deps[name]}",
             })
         installed_pkg = TOOLCHAIN_V2 / "node_modules" / name / "package.json"
         if not installed_pkg.is_file():
@@ -180,6 +260,24 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
                     "scope": ".offline_toolchain_v2",
                     "issue": f"Installed node_modules version mismatch for {name}: installed={installed_ver!r}, manifest={deps[name]!r}",
                 })
+
+    # 2. Reverse check: every package in config/SAKAE_LOCK_V2.json npm_pinned_versions must exist
+    transitive_verified: list[str] = []
+    pnpm_store = TOOLCHAIN_V2 / "node_modules" / ".pnpm"
+    for name, expected_ver in sorted(pinned.items()):
+        if name in deps:
+            continue
+        if name in allowed_transitive and pnpm_store.is_dir():
+            store_prefix = f"{name.replace('/', '+')}@{expected_ver}"
+            matches = [p for p in pnpm_store.iterdir() if p.name == store_prefix or p.name.startswith(f"{store_prefix}_")]
+            if matches:
+                transitive_verified.append(f"{name}@{expected_ver}")
+                continue
+        findings.append({
+            "severity": "P0",
+            "scope": ".offline_toolchain_v2",
+            "issue": f"Pinned package from config/SAKAE_LOCK_V2.json missing from .offline_toolchain_v2: {name}@{expected_ver}",
+        })
 
     # Verify live compiler CLI versions
     expected_ts = pinned["typescript"]
@@ -214,24 +312,30 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
     if smoke_out != "SVELTE_COMPILE_OK":
         findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": f"svelte/compiler smoke failed: {smoke_out!r}"})
 
+    has_content_mapper = (TOOLCHAIN_V2 / "node_modules" / "@sveltejs" / "ts-content-mapper" / "package.json").is_file()
+
     receipt.update({
-        "packages_verified": len(deps),
+        "direct_packages_verified": len(deps),
+        "pinned_npm_packages_verified": len(pinned),
+        "transitive_pinned_verified": transitive_verified,
+        "local_toolchain_packages_verified": sorted(f"{k}@{v}" for k, v in local_tc_pkg_pins.items()),
         "tsc": tsc_ver,
         "oxlint": oxlint_ver,
         "svelte_check": sc_ver,
+        "svelte_check_content_mapper_installed": has_content_mapper,
         "svelte_compiler_runes_smoke": smoke_out,
     })
 
     if run_route_check:
         try:
-            receipt["route_checks"] = _verify_route_types_v2(TOOLCHAIN_V2)
+            receipt["route_checks"] = _verify_route_types_v2(TOOLCHAIN_V2, run_svelte_check=has_content_mapper)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             findings.append({"severity": "P0", "scope": ".offline_toolchain_v2/route_checks", "issue": str(exc)})
 
     return receipt, findings
 
 
-def _verify_route_types_v2(project: Path) -> dict[str, Any]:
+def _verify_route_types_v2(project: Path, *, run_svelte_check: bool = False) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="sakae-v2-route-") as directory:
         fixture = Path(directory)
         modules = fixture / "node_modules"
@@ -294,6 +398,11 @@ def _verify_route_types_v2(project: Path) -> dict[str, Any]:
             tsc, (1, 2), ("src/routes/item/[id]/control.ts", "TS2322", "Type 'number' is not assignable to type 'string'")
         )
         control.unlink()
+        if run_svelte_check:
+            sc = ["node_modules/svelte-check/bin/svelte-check", "--tsconfig", "./tsconfig.json"]
+            checks["valid_route_svelte_check"] = run(sc, (0,))
+            page.write_text(valid.replace("data.count.toFixed()", "data.count.toUpperCase()"), encoding="utf-8")
+            checks["invalid_route_svelte_check"] = run(sc, (1,), ("+page.svelte", "toUpperCase"))
         return checks
 
 

@@ -24,7 +24,9 @@
 Sakae intentionally separates its **frozen v1 evaluation/grader lock** from its **live Dec 2026 v2 development toolchain lock**:
 
 1. **Frozen v1 Lock (`SAKAE_LOCK.json`)** — Aligned 1:1 with frozen `evals/benchmark_spec.json` (`36` npm pins, `typescript@7.0.2`, `svelte@5.60.0`, `@sveltejs/kit@3.4.1`, `valibot@1.5.0`, `oxlint@1.96.0`). Enforced by `evals/stack_policy.py`, `evals/grader_manifest.cjs`, `evals/test_evals.py` (`195/195 PASS`), and frozen `verify_lock.py`.
-2. **Live Dec 2026 v2 Lock (`config/SAKAE_LOCK_V2.json`)** — Aligned 1:1 with `.offline_toolchain_v2/` (`37` installed packages verified by `scripts/verify_lock_v2.py`, exit `0`).
+2. **Live Dec 2026 v2 Lock (`config/SAKAE_LOCK_V2.json`)** — Verified bidirectionally against `.offline_toolchain_v2/` by `scripts/verify_lock_v2.py` (exit `0`): `37` top-level installed packages (`35` from `npm_pinned_versions` + `@sveltejs/mcp@0.1.31` and `@types/node@26.6.12` from `local_toolchains`) plus `vitest@5.1.2` bundled transitively under `vite-plus@1.10.0` (`36/36` `npm_pinned_versions` accounted for).
+
+> **Toolchain Note (`svelte-check 4.8.0` + `typescript@7.1.1-rc`):** `svelte-check --version` reports `4.8.0`, and with TypeScript 7.1+ as primary `typescript`, `svelte-check` automatically uses content mappers and requires `@sveltejs/ts-content-mapper` (latest `0.2.0` on npm) to typecheck `.svelte` files directly. Because `@sveltejs/ts-content-mapper` is not yet installed in `.offline_toolchain_v2/`, route verification currently uses `svelte/compiler` (`runes: true`, `0` warnings) + `svelte-kit sync` + `tsc --noEmit` (`Version 7.1.1-rc`), and `scripts/verify_lock_v2.py` automatically enables live `svelte-check` route checks once `@sveltejs/ts-content-mapper` is installed.
 
 ### Verified Toolchain & Registry Snapshot (2026-12-14)
 
@@ -100,7 +102,7 @@ python3 scripts/verify_lock_v2.py
 # 3. Frozen v1 evals & grader unit suite (195 tests)
 uv run --with pytest pytest -q evals/test_evals.py
 
-# 4. Ops orchestration & recovery unit suite (79 tests)
+# 4. Ops orchestration & recovery unit suite (75 tests)
 uv run --with pytest pytest -q ops/test_sakae_ops.py
 
 # 5. Promotion gate v2 unit suite (10 tests; requires external motion_filmstrip_bench_20.jsonl path)

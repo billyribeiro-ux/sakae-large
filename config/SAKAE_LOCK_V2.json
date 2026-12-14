@@ -10,7 +10,7 @@
     "rustc_local": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
     "rustc_latest_stable": "rustc 1.100.1 (20ddd0171 2026-11-25)",
     "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
-    "vp": "1.10.0 (.offline_toolchain_v2) / v1.8.0 (global)",
+    "vp": "1.10.0 (.offline_toolchain_v2 & global)",
     "pnpm_local": "12.18.0",
     "pnpm_latest": "12.29.0",
     "svelte_mcp": "0.1.31"
