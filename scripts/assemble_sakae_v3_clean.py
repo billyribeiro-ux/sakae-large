@@ -39,6 +39,10 @@ TRAIN_SHARDS = [
     SHARDS_DIR / "w2_lane_e_vlm_train.jsonl",
     SHARDS_DIR / "w3_gap1_all_train.jsonl",
     SHARDS_DIR / "w3_gap2_acp_write_grep_train.jsonl",
+    SHARDS_DIR / "w4_p1_all_train.jsonl",
+    SHARDS_DIR / "w4_p2_all_train.jsonl",
+    SHARDS_DIR / "w4_p3_all_train.jsonl",
+    SHARDS_DIR / "w4_p4_all_train.jsonl",
 ]
 
 VALID_SHARDS = [
@@ -54,6 +58,10 @@ VALID_SHARDS = [
     SHARDS_DIR / "w2_lane_e_vlm_valid.jsonl",
     SHARDS_DIR / "w3_gap1_all_valid.jsonl",
     SHARDS_DIR / "w3_gap2_acp_write_grep_valid.jsonl",
+    SHARDS_DIR / "w4_p1_all_valid.jsonl",
+    SHARDS_DIR / "w4_p2_all_valid.jsonl",
+    SHARDS_DIR / "w4_p3_all_valid.jsonl",
+    SHARDS_DIR / "w4_p4_all_valid.jsonl",
 ]
 
 

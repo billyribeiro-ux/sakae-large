@@ -150,7 +150,7 @@ def main():
         gu_q, gu_qs = bnb_F.quantize_4bit(gu_w.view(-1, gu_w.shape[-1]), quant_type="nf4", compress_statistics=True)
         down_q, down_qs = bnb_F.quantize_4bit(down_w.view(-1, down_w.shape[-1]), quant_type="nf4", compress_statistics=True)
 
-        dense_sd = {k: v.to(torch.bfloat16).cpu() for k, v in raw_sd.items()}
+        dense_sd = {k: (v.to(torch.bfloat16) if v.is_floating_point() else v).cpu() for k, v in raw_sd.items()}
         dense_sd["mlp.gate.weight"] = gate_w.detach().cpu()
         evict_shards(set(shards_l))
 
