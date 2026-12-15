@@ -2476,6 +2476,10 @@ def build_model(cfg, directory, config_dir, manifest, kernels, merge_source=None
                 require(tuple(payload["gu_shape"]) == (440, 1280, 2560)
                         and tuple(payload["down_shape"]) == (440, 2560, 640), "NF4 expert shape")
                 dense = payload["dense_state_dict"]
+                ple_int64_sidecar = nf4_dir / "ple_buffers_int64.safetensors"
+                if needs_ple and ple_int64_sidecar.is_file():
+                    dense = dict(dense)
+                    dense.update(st_load_torch(str(ple_int64_sidecar), device="cpu"))
                 require(any(k.startswith("ple.") for k in dense) == needs_ple,
                         f"PLE weight/config mismatch at layer {l_idx}; baseline NF4 omits PLE")
                 with torch.device("meta"):
@@ -4852,11 +4856,22 @@ def train_stages(out, model, datasets, manifest, run_id, identity, cfg, optimize
             began = time.monotonic()
             batch = step_batch(rows, index, accum)
             losses = []
-            for row in batch:
+            if stage == "sft":
+                tok_counts = [
+                    max(1, sum(1 for t in row["labels"][1:] if t != -100))
+                    if isinstance(row.get("labels"), list) and len(row["labels"]) > 1
+                    else 1
+                    for row in batch
+                ]
+                tok_total = max(1, sum(tok_counts))
+            else:
+                tok_counts = []
+                tok_total = 1
+            for b_i, row in enumerate(batch):
                 if stage == "sft":
                     loss = model.score(row)[0]
                     losses.append(finite(loss.item(), "training loss"))
-                    (loss/len(batch)).backward()
+                    (loss * (tok_counts[b_i] / tok_total)).backward()
                     del loss
                 else:
                     loss_val = divpo_backward_sequential(model, row, *refs["ref_lp"][row["id"]], cfg, 1.0 / len(batch))
