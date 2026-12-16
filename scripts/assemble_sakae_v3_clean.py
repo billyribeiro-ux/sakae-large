@@ -43,6 +43,7 @@ TRAIN_SHARDS = [
     SHARDS_DIR / "w4_p2_all_train.jsonl",
     SHARDS_DIR / "w4_p3_all_train.jsonl",
     SHARDS_DIR / "w4_p4_all_train.jsonl",
+    SHARDS_DIR / "w5_anime_all_train.jsonl",
 ]
 
 VALID_SHARDS = [
@@ -62,6 +63,7 @@ VALID_SHARDS = [
     SHARDS_DIR / "w4_p2_all_valid.jsonl",
     SHARDS_DIR / "w4_p3_all_valid.jsonl",
     SHARDS_DIR / "w4_p4_all_valid.jsonl",
+    SHARDS_DIR / "w5_anime_all_valid.jsonl",
 ]
 
 
