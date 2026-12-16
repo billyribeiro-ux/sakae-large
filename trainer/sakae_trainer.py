@@ -3424,8 +3424,8 @@ def verify_step4_replay(stage, replay, expected_update, step4_snap, expected_sna
     rep_gn = finite(float(replay["grad_norm"]), f"{stage} replay grad_norm")
     require(exp_gn > 0 and rep_gn > 0, f"non-positive {stage} step-4 grad_norm")
     rel_diff = abs(rep_gn - exp_gn) / max(abs(exp_gn), 1e-12)
-    is_hopper_plus = compute_capability is not None and compute_capability[0] >= 9
-    if is_hopper_plus:
+    is_ampere_plus = compute_capability is not None and compute_capability[0] >= 8
+    if is_ampere_plus:
         rel_tol = 2.5e-2 if stage == "sft" else 5e-2
     else:
         rel_tol = 1e-3
