@@ -3455,7 +3455,7 @@ def verify_step4_replay(stage, replay, expected_update, step4_snap, expected_sna
     }
 
 
-def preflight(model, cfg, optimizer_factory, kernels, manifest, out, *, expected_base_counts: dict[str, int] | None = None):
+def preflight(model, cfg, optimizer_factory, kernels, manifest, out, *, expected_base_counts: dict[str, int] | None = None, sft_only: bool = False):
     import torch
     require(torch.cuda.is_available() and cfg.max_len in (4096, 8192, 12288),
             f"CUDA preflight requires max_len in (4096, 8192, 12288), got {cfg.max_len}")
@@ -3472,7 +3472,7 @@ def preflight(model, cfg, optimizer_factory, kernels, manifest, out, *, expected
     try:
         receipts["isolation"], receipts["fused_cuda_kernels"] = profiled_isolation(kernels)
         model.train()
-        for stage in ("sft", "divpo"):
+        for stage in (("sft",) if sft_only else ("sft", "divpo")):
             docs = [0]*997 + [1]*(seq_len - 997) if stage == "sft" else [0]*seq_len
             rows = []
             for i in range(8):
@@ -5369,7 +5369,7 @@ def run(args, cfg):
             atomic_json(out/"preflight.json", receipts)
             print(f"[preflight] cryptographically verified and reused {pf_path}", flush=True)
         else:
-            receipts = preflight(model, cfg, opt, kernels, manifest, out, expected_base_counts=base_counts)
+            receipts = preflight(model, cfg, opt, kernels, manifest, out, expected_base_counts=base_counts, sft_only=bool(getattr(args, "sft_only", False)))
             receipts.update(hardware=hardware, rendering=RENDER_POLICY, serving_invariants=manifest, memory_budget=budget(PARAMS), unit_test_only=cfg.allow_small_pools)
             enforce_fail_closed_summary(receipts, context="preflight")
             atomic_json(out/"preflight.json", receipts)
