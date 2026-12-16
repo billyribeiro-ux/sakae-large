@@ -142,6 +142,8 @@ POLICY_LEAK_PATTERNS = {
     "sk_legacy_dollar_lib": re.compile(r"""['"]\$lib/"""),
     "plain_vite_define_config": re.compile(r"""import\s+\{[^}]*\bdefineConfig\b[^}]*\}\s+from\s+['"]vite['"]"""),
     "rust_banned_chrono": re.compile(r"\bchrono::"),
+    "rust_banned_jiff_to_zoned": re.compile(r"\.to_zoned\s*\("),
+    "sk_banned_svelte_check": re.compile(r"\bsvelte-check\b"),
     "sk_legacy_invalidate_all": re.compile(r"\binvalidateAll\s*\("),
     "deprecated_valibot_v0": re.compile(r"\bv\.(?:string|number|boolean|array)\s*\(\s*\["),
     "pkg_mgr_forbidden_cli": re.compile(r"(?<![\w/.-])(?:npm\s+(?:install|run|test|exec|ci)|npx\s+|yarn\s+(?:add|install|run|test)|bun\s+(?:add|install|run|test))"),
