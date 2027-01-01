@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed Single Source of Truth (SSOT) verifier for Project Sakae.
 
-Audits all 5 workstreams under the Sakae workspace root against SAKAE_LOCK.json:
+Audits the workstreams under the Sakae workspace root against SAKAE_LOCK.json:
   1. Exact npm version pin compliance in every package.json (no older/stale pins).
   2. Zero banned Tailwind or Lucide dependencies in any package.json.
   3. Presence of Bonsai 2.5 end-to-end locks (MTP preservation in trainer/, Qwen3.8 min_p=0.0 in evals/).
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("SAKAE_ROOT", Path(__file__).resolve().parent)).resolve()
 LOCK_PATH = Path(os.environ.get("SAKAE_LOCK_PATH", ROOT / "SAKAE_LOCK.json")).resolve()
-WORKSTREAMS = ("trainer", "ops", "data_audit", "data_motion", "evals")
+LEGACY_DATA_PROJECTS = {"data_audit": "data_audit/toolchain", "data_motion": "data_motion"}
 IGNORED_DIRS = {"node_modules", ".venv", ".work", "__pycache__", ".pytest_cache", "evidence", ".runtime"}
 
 
@@ -31,9 +31,22 @@ def clean_ver(spec: str) -> str:
     return spec.strip().lstrip("^~>=< ")
 
 
+def project_layout(root: Path) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """V2 shares one compiler. Continue checking legacy data projects where present."""
+    if (root / "config/SAKAE_LOCK_V2.json").is_file():
+        legacy = tuple(name for name in LEGACY_DATA_PROJECTS if (root / name).exists())
+        shared = ".offline_toolchain_v2"
+        scopes = ("trainer", "evals", "ops", "scripts", shared, *legacy)
+    else:
+        legacy = tuple(LEGACY_DATA_PROJECTS)
+        shared = ".offline_toolchain"
+        scopes = ("trainer", "evals", "ops", *legacy)
+    return scopes, (shared, *(LEGACY_DATA_PROJECTS[name] for name in legacy))
+
+
 def verify_typescript(root: Path, expected: str) -> tuple[list[dict], list[dict]]:
     receipts, findings = [], []
-    for scope in (".offline_toolchain", "data_audit/toolchain", "data_motion"):
+    for scope in project_layout(root)[1]:
         project = root / scope
         try:
             manifest = json.loads((project / "package.json").read_bytes())
@@ -90,10 +103,10 @@ def verify_route_types(project: Path, check_components: bool) -> dict:
             if not package.name.startswith((".", "$")):
                 (modules / package.name).symlink_to(package)
 
-        def run(arguments, expected_code=0, markers=()):
+        def run(arguments, expected_codes=(0,), markers=()):
             result = subprocess.run(["node", *arguments], cwd=fixture, timeout=90, text=True,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            if result.returncode != expected_code or any(m not in result.stdout for m in markers):
+            if result.returncode not in expected_codes or any(m not in result.stdout for m in markers):
                 raise ValueError(f"{arguments}: exit {result.returncode}\n{result.stdout}")
             return {"exit": result.returncode, "output": result.stdout.strip()}
 
@@ -126,17 +139,21 @@ def verify_route_types(project: Path, check_components: bool) -> dict:
         control.write_text(assignment)
         checks["valid_route"] = run(tsc)
         control.write_text(assignment.replace("count: number", "count: string"))
-        checks["invalid_route"] = run(tsc, 1, ("src/routes/item/[id]/control.ts", "TS2322",
+        checks["invalid_route"] = run(tsc, (1, 2), ("src/routes/item/[id]/control.ts", "TS2322",
                                                "Type 'number' is not assignable to type 'string'"))
         control.unlink()
         if check_components:
-            checker = ["node_modules/svelte-check/bin/svelte-check", "--experimental-ts7",
+            tsconfig = fixture / "tsconfig.json"
+            config = json.loads(tsconfig.read_text())
+            config["contentMappers"] = [{"package": "@sveltejs/ts-content-mapper"}]
+            tsconfig.write_text(json.dumps(config))
+            checker = ["node_modules/svelte-check/bin/svelte-check",
                        "--tsconfig", "tsconfig.json", "--fail-on-warnings", "--output", "machine"]
             page.write_text(valid.replace("toFixed()", "madeUpMethod()"))
-            checks["invalid_template"] = run(checker, 1, ('ERROR "src/routes/item/[id]/+page.svelte" 2:',
-                "Property 'madeUpMethod' does not exist on type 'number'", "1 FILES 1 ERRORS 0 WARNINGS"))
+            checks["invalid_template"] = run(checker, (1,), ('ERROR "src/routes/item/[id]/+page.svelte" 2:',
+                "Property 'madeUpMethod' does not exist on type 'number'", " FILES 1 ERRORS 0 WARNINGS"))
             page.write_text(valid)
-            checks["fixed_template"] = run(checker, 0, ("1 FILES 0 ERRORS 0 WARNINGS",))
+            checks["fixed_template"] = run(checker, (0,), (" FILES 0 ERRORS 0 WARNINGS",))
         return checks
 
 
@@ -190,7 +207,8 @@ def main() -> int:
     if pinned["typescript"] != "7.1.2":
         print("FAIL_CLOSED: Sakae requires exactly typescript@7.1.2", file=sys.stderr)
         return 1
-    is_bundle = (ROOT / "sakae_master" / "MASTER_MANIFEST.json").is_file() and not (ROOT / ".offline_toolchain").is_dir()
+    workstreams, toolchains = project_layout(ROOT)
+    is_bundle = (ROOT / "sakae_master" / "MASTER_MANIFEST.json").is_file() and not (ROOT / toolchains[0]).is_dir()
     if is_bundle and sys.argv[1:] not in (["--typescript-only"], ["--typescript-integration"]):
         receipts, findings = [], []
     else:
@@ -205,7 +223,7 @@ def main() -> int:
             scope = receipt["project"]
             try:
                 receipt["route_checks"] = verify_route_types(
-                    ROOT / scope, check_components=scope in (".offline_toolchain", "data_audit/toolchain"))
+                    ROOT / scope, check_components=scope != "data_motion")
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 findings.append({"severity": "P0", "scope": scope, "issue": str(exc)})
     if sys.argv[1:] in (["--typescript-only"], ["--typescript-integration"]):
@@ -214,7 +232,7 @@ def main() -> int:
         return int(bool(findings))
 
     # 1 & 2. Audit every package.json and lockfile inside workstreams (skipping node_modules/.venv/.work)
-    active_workstreams = ("trainer", "evals") if is_bundle else WORKSTREAMS
+    active_workstreams = ("trainer", "evals") if is_bundle else workstreams
     for ws in active_workstreams:
         ws_dir = ROOT / ws
         if not ws_dir.is_dir():
@@ -322,7 +340,6 @@ def main() -> int:
         })
 
     # 4. Detect stray root-level duplicate files
-    # The public data-audit CLI delegates to data_audit/sft_gate.py.
     allowed_root_files = {"SAKAE_LOCK.json", "verify_lock.py", "sft_gate.py", ".gitignore", ".DS_Store", ".node-version", "rust-toolchain.toml"}
     if is_bundle:
         allowed_root_files |= {"PRE_COLAB_FLIGHT_CHECKLIST.json"}
@@ -338,7 +355,7 @@ def main() -> int:
 
     # 5. Detect leftover 'sakar' filenames
     sakar_named = []
-    for ws in WORKSTREAMS:
+    for ws in active_workstreams:
         ws_dir = ROOT / ws
         if not ws_dir.is_dir():
             continue

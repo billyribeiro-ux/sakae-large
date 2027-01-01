@@ -36,10 +36,12 @@ LOCKED_BASE_MTP_TENSOR_COUNT = 31
 MOTION_BENCH_PATH = Path(
     os.environ.get(
         "SAKAE_MOTION_BENCH_PATH",
-        SAKAE_ROOT.parent / "forge-27b-v1/v1_1/evals/benchmarks/motion_filmstrip_bench_20.jsonl",
+        SAKAE_ROOT / "evals/benchmarks/motion_filmstrip_bench_20.jsonl",
     )
 )
-MOTION_BENCH_SHA256 = "d1c57277a7acf37e880377b1df6d45413ad06bff679d99c1477721271cd61f25"
+# forge-design@989efe7f04fc3114d8b9aea607476d4b07753fb4, suite forge_design_motion_filmstrip_20.
+# Both receipts must identify this suite so older motion scores cannot be reused.
+MOTION_BENCH_SHA256 = "98a5b80bab502c563944853abf57d89d60b445a8e31592e01782d0fe9f40310a"
 MOTION_BENCH_ROWS = 20
 
 CANONICAL_TRAINER_SLOTS = ("sft_anchor", "ep0_25", "ep0_50", "ep0_75", "ep1_00")
@@ -133,7 +135,8 @@ def verify_svelte5_rust_and_update_plan_smoke(
     if svelte_source.count("<script") != svelte_source.count("</script>"):
         errors.append("svelte5_smoke: unbalanced <script> tags")
 
-    svelte_compiler_pkg = SAKAE_ROOT / ".offline_toolchain" / "node_modules" / "svelte" / "compiler"
+    toolchain = ".offline_toolchain_v2" if (SAKAE_ROOT / "config/SAKAE_LOCK_V2.json").is_file() else ".offline_toolchain"
+    svelte_compiler_pkg = SAKAE_ROOT / toolchain / "node_modules" / "svelte" / "compiler"
     node_bin = shutil.which("node")
     if use_compilers and node_bin and svelte_compiler_pkg.is_dir():
         svelte_compiler_ran = True
@@ -279,6 +282,9 @@ def evaluate_promotion(
 
     try:
         bench_info = verify_motion_filmstrip_bench(motion_bench_path)
+        for role, receipt in (("candidate", candidate), ("anchor", anchor)):
+            if receipt.get("motion_bench_sha256") != bench_info["sha256"]:
+                reasons.append(f"{role}: missing or mismatched motion_bench_sha256, rerun the motion suite")
     except ValueError as exc:
         bench_info = {"status": "MISSING_BENCH", "error": str(exc)}
         reasons.append(str(exc))
@@ -431,8 +437,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--verify-bench", action="store_true", help="Verify motion_filmstrip_bench_20.jsonl presence and SHA-256")
     ap.add_argument("--motion-bench", type=Path, default=MOTION_BENCH_PATH, help="Optional override path to motion_filmstrip_bench_20.jsonl")
-    ap.add_argument("--candidate", type=Path, help="Candidate full-suite receipt JSON")
-    ap.add_argument("--anchor", type=Path, help="SFT anchor full-suite receipt JSON")
+    ap.add_argument("--candidate", type=Path, help="Candidate full-suite JSON with motion_bench_sha256")
+    ap.add_argument("--anchor", type=Path, help="SFT anchor full-suite JSON with motion_bench_sha256")
     args = ap.parse_args(argv)
 
     if args.verify_bench:

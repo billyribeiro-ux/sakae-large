@@ -41,11 +41,11 @@ from typing import Any
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_NO_ADVISORY_WARNINGS", "1")
 
-SAKAE_ROOT = Path("/Users/billyribeiro/sakae")
+SAKAE_ROOT = Path(__file__).resolve().parents[1]
 TRAINER_DIR = SAKAE_ROOT / "trainer"
 FORGE_ACP_SRC = Path("/Users/billyribeiro/forge-acp/src")
 FORGE_ACP_BIN = Path("/Users/billyribeiro/.cargo/bin/forge-acp")
-TOKENIZER_PATH = Path("/Users/billyribeiro/forge-flash-next-reap/data/tokenizer/tokenizer.json")
+TOKENIZER_PATH = Path(os.environ.get("SAKAE_TOKENIZER_PATH", SAKAE_ROOT / "exports/forgev1_base/tokenizer.json"))
 LOCK_PATH = SAKAE_ROOT / "SAKAE_LOCK.json"
 LOCK_V2_PATH = SAKAE_ROOT / "config" / "SAKAE_LOCK_V2.json"
 OFFLINE_TC_V2 = SAKAE_ROOT / ".offline_toolchain_v2"
@@ -67,8 +67,9 @@ FROZEN_BENCHMARKS = {
     "arena_enterprise_20": Path("/Users/billyribeiro/forge-design-27b/evals/arena_enterprise_20.jsonl"),
     "canary_10": Path("/Users/billyribeiro/forge-design-27b/evals/canary_10.jsonl"),
     "benchmark_spec": SAKAE_ROOT / "evals/benchmark_spec.json",
+    "motion_filmstrip_bench_20": SAKAE_ROOT / "evals/benchmarks/motion_filmstrip_bench_20.jsonl",
 }
-MOTION_BENCH_SHA256 = "d1c57277a7acf37e880377b1df6d45413ad06bff679d99c1477721271cd61f25"
+MOTION_BENCH_SHA256 = "98a5b80bab502c563944853abf57d89d60b445a8e31592e01782d0fe9f40310a"
 
 CANONICAL_TOOLS = frozenset({
     "read_file",
