@@ -28,8 +28,8 @@ def project_lock():
 
 def locked_pins(policy, lock):
     pins = lock["npm_pinned_versions"]
-    if pins.get("typescript") != "7.0.2":
-        raise ValueError("this evaluator requires typescript@7.0.2")
+    if pins.get("typescript") != "7.1.2":
+        raise ValueError("this evaluator requires typescript@7.1.2")
     if policy.get("package_pins") != pins or not pins or any(
         not isinstance(v, str) or not re.fullmatch(r"\d+\.\d+\.\d+", v) or v == "0.0.0"
         for v in pins.values()

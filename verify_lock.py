@@ -187,8 +187,8 @@ def main() -> int:
     forbidden_lockfiles: set[str] = set(pm_policy.get("forbidden_lockfiles", []))
     forbidden_clis: tuple[str, ...] = tuple(pm_policy.get("forbidden_cli", []))
 
-    if pinned["typescript"] != "7.0.2":
-        print("FAIL_CLOSED: Sakae requires exactly typescript@7.0.2", file=sys.stderr)
+    if pinned["typescript"] != "7.1.2":
+        print("FAIL_CLOSED: Sakae requires exactly typescript@7.1.2", file=sys.stderr)
         return 1
     is_bundle = (ROOT / "sakae_master" / "MASTER_MANIFEST.json").is_file() and not (ROOT / ".offline_toolchain").is_dir()
     if is_bundle and sys.argv[1:] not in (["--typescript-only"], ["--typescript-integration"]):
@@ -272,12 +272,12 @@ def main() -> int:
                         "issue": "Forbidden bare Tailwind CSS '@apply' directive detected (vanilla CSS only)",
                     })
 
-    forbidden_gold = (lock.get("sveltekit_3_4_and_svelte_5_60_syntax_lock") or {}).get("forbidden_in_gold_outputs") or []
+    forbidden_gold = (lock.get("sveltekit_3_7_and_svelte_5_64_syntax_lock") or {}).get("forbidden_in_gold_outputs") or []
     if "@apply" not in forbidden_gold:
         findings.append({
             "severity": "P0",
             "scope": "SAKAE_LOCK.json",
-            "issue": "Bare CSS '@apply' directive must be listed in sveltekit_3_4_and_svelte_5_60_syntax_lock.forbidden_in_gold_outputs",
+            "issue": "Bare CSS '@apply' directive must be listed in sveltekit_3_7_and_svelte_5_64_syntax_lock.forbidden_in_gold_outputs",
         })
 
     # 3. Audit Bonsai 2.5 end-to-end locks
@@ -323,7 +323,7 @@ def main() -> int:
 
     # 4. Detect stray root-level duplicate files
     # The public data-audit CLI delegates to data_audit/sft_gate.py.
-    allowed_root_files = {"SAKAE_LOCK.json", "verify_lock.py", "sft_gate.py", ".gitignore", "README.md"}
+    allowed_root_files = {"SAKAE_LOCK.json", "verify_lock.py", "sft_gate.py", ".gitignore", ".DS_Store", ".node-version", "rust-toolchain.toml"}
     if is_bundle:
         allowed_root_files |= {"PRE_COLAB_FLIGHT_CHECKLIST.json"}
     stray_root = sorted(

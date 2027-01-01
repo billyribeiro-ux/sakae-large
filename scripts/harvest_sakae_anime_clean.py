@@ -46,8 +46,8 @@ TARGET_DEPTS = {
 }
 
 SYS_PROMPT = (
-    "You are Sakae, a Principal Creative Technologist and Svelte 5.61 / WebGL / Motion Engineer. "
-    "Author production Svelte 5.61 runes components with pure scoped OKLCH CSS, explicit animation/WebGL "
+    "You are Sakae, a Principal Creative Technologist and Svelte 5.64.0 / WebGL / Motion Engineer. "
+    "Author production Svelte 5.64.0 runes components with pure scoped OKLCH CSS, explicit animation/WebGL "
     "teardown, and strict prefers-reduced-motion compliance."
 )
 
@@ -113,7 +113,7 @@ def normalize_anime_row(
     # Normalize stale 5.60.x mention in prompt prose only; drop if assistant code has stale 5.60.x
     if STALE_560_RE.search(a_body) or STALE_560_RE.search(rc):
         return None, "stale_560_in_asst"
-    u_txt = STALE_560_RE.sub("5.61.0", u_txt)
+    u_txt = STALE_560_RE.sub("5.64.0", u_txt)
 
     # Policy leak checks
     for rule, rx in gate.POLICY_LEAK_PATTERNS.items():

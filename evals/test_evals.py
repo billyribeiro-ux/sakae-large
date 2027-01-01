@@ -383,7 +383,7 @@ def test_full_release_entry_points_with_synthetic_oci_adapter(work,monkeypatch,c
 
     def simulate(image,d,t,argv):
         if t["id"]=="preflight":
-            if argv == ["tsc", "--version"]: return 0, "Version 7.0.2\n"
+            if argv == ["tsc", "--version"]: return 0, "Version 7.1.2\n"
             return 0, json.dumps(project_lock()["npm_pinned_versions"]) if "/opt/grader_manifest.cjs" in argv else ""
         if t["pillar"]=="motion": return 0,json.dumps(telemetry())
         if t["pillar"]=="audit" and all((d/k).read_text()==v for k,v in t["files"].items()):
@@ -558,7 +558,7 @@ def test_grader_install_manifest_and_preflight_match_the_full_lock(work, monkeyp
         folder.mkdir(parents=True)
         (folder/"package.json").write_text(json.dumps(dict(name=name,version=version)))
     def installed(image, path, t, cmd):
-        if cmd == ["tsc", "--version"]: return 0, "Version 7.0.2\n"
+        if cmd == ["tsc", "--version"]: return 0, "Version 7.1.2\n"
         if "/opt/grader_manifest.cjs" in cmd:
             p = subprocess.run([*args,str(work)], capture_output=True, text=True)
             return p.returncode, p.stdout + p.stderr
@@ -788,18 +788,18 @@ def test_paired_study_requires_independent_families_and_trusted_receipts(work):
 def test_whole_installed_graph_requires_exact_compiler(work, relative, name):
     modules = work/"node_modules"
     (modules/"typescript").mkdir(parents=True)
-    (modules/"typescript/package.json").write_text(json.dumps(dict(name="typescript",version="7.0.2")))
+    (modules/"typescript/package.json").write_text(json.dumps(dict(name="typescript",version="7.1.2")))
     (modules/"helper").mkdir()
     (modules/"helper/package.json").write_text(json.dumps(dict(name="helper",version="1.0.0")))
     package = modules/relative
     package.mkdir(parents=True)
     command = [node_binary(), str(gate.ROOT/"grader_manifest.cjs"), str(gate.ROOT.parent/"SAKAE_LOCK.json"),
                str(gate.ROOT/"benchmark_spec.json"), "--typescript-only", str(modules)]
-    for version in ("6.0.3","7.0.1","7.0.3","7.0.2"):
+    for version in ("6.0.3","7.0.1","7.0.3","7.1.2"):
         (package/"package.json").write_text(json.dumps(dict(name=name,version=version)))
         p = subprocess.run(command, text=True,capture_output=True)
-        if version == "7.0.2":
-            assert p.returncode == 0 and {r["version"] for r in gate.loads(p.stdout)} == {"7.0.2"}
+        if version == "7.1.2":
+            assert p.returncode == 0 and {r["version"] for r in gate.loads(p.stdout)} == {"7.1.2"}
         else:
             assert p.returncode and "unexpected compiler version" in p.stderr
 
@@ -818,25 +818,25 @@ def test_grader_workspace_and_matching_stale_locks(work):
     lock = project_lock()
     suite = gate.spec()
     args = [node_binary(), str(gate.ROOT/"grader_manifest.cjs"), str(work/"lock"), str(work/"spec"), "--workspace"]
-    for version in ("7.0.2","6.0.3"):
+    for version in ("7.1.2","6.0.3"):
         lock["npm_pinned_versions"]["typescript"] = suite["policy"]["package_pins"]["typescript"] = version
         (work/"lock").write_text(json.dumps(lock))
         (work/"spec").write_text(json.dumps(suite))
         r = subprocess.run(args,text=True,capture_output=True)
-        if version == "7.0.2":
-            assert r.returncode == 0 and r.stdout.strip() == 'overrides:\n  typescript: "7.0.2"'
+        if version == "7.1.2":
+            assert r.returncode == 0 and r.stdout.strip() == 'overrides:\n  typescript: "7.1.2"'
         else:
-            assert r.returncode and "requires typescript@7.0.2" in r.stderr
+            assert r.returncode and "requires typescript@7.1.2" in r.stderr
 
 
 @pytest.mark.parametrize("body", [
     'overrides:\n  typescript: VERSION',
-    'overrides:\n  "@sveltejs/kit@3.4.1>typescript": "VERSION"',
-    '{"pnpm":{"overrides":{"@sveltejs/kit@3.4.1>typescript":"VERSION"}}}',
+    'overrides:\n  "@sveltejs/kit@3.7.1>typescript": "VERSION"',
+    '{"pnpm":{"overrides":{"@sveltejs/kit@3.7.1>typescript":"VERSION"}}}',
     '{"dependencies":{"private-compiler":"npm:typescript@VERSION"}}',
 ])
 def test_submitted_compiler_overrides_require_exact_pin(body):
     policy = gate.spec()["policy"]
-    for rejected in ("6.0.3", "7.0.1", "7.0.3", "^7.0.2", "latest"):
-        assert "dependency_pin:typescript@7.0.2" in gate.submitted_violations(body.replace("VERSION",rejected),policy)
-    assert gate.submitted_violations(body.replace("VERSION","7.0.2"),policy) == []
+    for rejected in ("6.0.3", "7.0.1", "7.0.3", "^7.1.2", "latest"):
+        assert "dependency_pin:typescript@7.1.2" in gate.submitted_violations(body.replace("VERSION",rejected),policy)
+    assert gate.submitted_violations(body.replace("VERSION","7.1.2"),policy) == []

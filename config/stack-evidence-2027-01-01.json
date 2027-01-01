@@ -1,0 +1,1257 @@
+{
+  "as_of": "2027-01-01",
+  "checked_utc": "2027-01-01T22:44:43Z",
+  "selection": {
+    "node": "Highest LTS version in the official Node distribution index",
+    "npm": "Stable latest dist-tag with publication time at or before the cutoff",
+    "rustc": "Official stable Rust channel",
+    "rust": "Highest stable non-yanked release in the crates.io index at the cutoff"
+  },
+  "toolchain": {
+    "node": {
+      "version": "26.15.1",
+      "published": "2026-12-17",
+      "lts": "Lithium",
+      "source": "https://nodejs.org/dist/index.json"
+    },
+    "rustc": {
+      "version": "1.101.0",
+      "published": "2026-12-24",
+      "source": "https://static.rust-lang.org/dist/2026-12-24/channel-rust-stable.toml",
+      "cargo_package_version": "0.102.0",
+      "cargo_cli": "1.101.0"
+    }
+  },
+  "rust": {
+    "anyhow": {
+      "version": "1.0.106",
+      "published": "2027-01-01T04:25:49Z",
+      "checksum": "a5b13bfb3f64e9155c470b8d0b16e1dd2d18bb800d6733af3e0eb9815c32edc2",
+      "source": "https://index.crates.io/an/yh/anyhow"
+    },
+    "argon2": {
+      "version": "0.6.0",
+      "published": "2026-08-27T16:54:18Z",
+      "checksum": "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c",
+      "source": "https://index.crates.io/ar/go/argon2"
+    },
+    "axum": {
+      "version": "0.8.9",
+      "published": "2026-04-14T07:55:20Z",
+      "checksum": "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90",
+      "source": "https://index.crates.io/ax/um/axum"
+    },
+    "bytemuck": {
+      "version": "1.25.2",
+      "published": "2026-07-19T19:36:16Z",
+      "checksum": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "source": "https://index.crates.io/by/te/bytemuck"
+    },
+    "bytes": {
+      "version": "1.12.2",
+      "published": "2026-11-17T20:58:59Z",
+      "checksum": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c",
+      "source": "https://index.crates.io/by/te/bytes"
+    },
+    "config": {
+      "version": "0.15.27",
+      "published": "2026-09-30T00:35:54Z",
+      "checksum": "38e9fbc53afcec54441422f1c596cd054655b32e70e1cbac956651b7b175a404",
+      "source": "https://index.crates.io/co/nf/config"
+    },
+    "console_error_panic_hook": {
+      "version": "0.1.7",
+      "published": "2021-10-11T17:01:02Z",
+      "checksum": "a06aeb73f470f66dcdbf7223caeebb85984942f22f1adb2a088cf9668146bbbc",
+      "source": "https://index.crates.io/co/ns/console_error_panic_hook"
+    },
+    "dashmap": {
+      "version": "6.2.1",
+      "published": "2026-05-17T21:28:34Z",
+      "checksum": "e6361d5c062261c78a176addb82d4c821ae42bed6089de0e12603cd25de2059c",
+      "source": "https://index.crates.io/da/sh/dashmap"
+    },
+    "deadpool-postgres": {
+      "version": "0.15.0",
+      "published": "2026-12-02T10:54:26Z",
+      "checksum": "73ae0d1a6b3abf2e959a982672706e462c200844d26372a4120d4c7585d41342",
+      "source": "https://index.crates.io/de/ad/deadpool-postgres"
+    },
+    "dioxus": {
+      "version": "0.7.10",
+      "published": "2026-07-30T23:14:52Z",
+      "checksum": "9320593eda4f01858f046698b42441603d2af5fcb62a6c1f9046a0c2eebd6d9b",
+      "source": "https://index.crates.io/di/ox/dioxus"
+    },
+    "futures": {
+      "version": "0.3.34",
+      "published": "2026-08-11T12:13:28Z",
+      "checksum": "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3",
+      "source": "https://index.crates.io/fu/tu/futures"
+    },
+    "garde": {
+      "version": "0.23.0",
+      "published": "2026-05-23T15:01:07Z",
+      "checksum": "5d7f479d28d1daedf23970890723b8774d120aa627abcb33c1d7c93d0965e6c3",
+      "source": "https://index.crates.io/ga/rd/garde"
+    },
+    "gloo": {
+      "version": "0.13.0",
+      "published": "2026-11-15T11:09:32Z",
+      "checksum": "8dde91ca3d312345fd0f837dda5f8dbb7af00408e259f5fe338c8bd4a8606dd7",
+      "source": "https://index.crates.io/gl/oo/gloo"
+    },
+    "http": {
+      "version": "1.6.0",
+      "published": "2026-12-01T18:53:07Z",
+      "checksum": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
+      "source": "https://index.crates.io/ht/tp/http"
+    },
+    "hyper": {
+      "version": "1.13.1",
+      "published": "2026-12-07T15:45:20Z",
+      "checksum": "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c",
+      "source": "https://index.crates.io/hy/pe/hyper"
+    },
+    "hyper-util": {
+      "version": "0.1.23",
+      "published": "2026-12-29T13:06:36Z",
+      "checksum": "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7",
+      "source": "https://index.crates.io/hy/pe/hyper-util"
+    },
+    "jiff": {
+      "version": "1.2.0",
+      "published": "2026-12-31T23:59:05Z",
+      "checksum": "a0555a5f2ac759c253a55f129e234c771e6fc23d9c904f4ac86b58a6628f1318",
+      "source": "https://index.crates.io/ji/ff/jiff"
+    },
+    "js-sys": {
+      "version": "0.3.109",
+      "published": "2026-12-31T03:22:48Z",
+      "checksum": "a1480b4ad6df5021934febb2496e2df2c0eaf8e9ae156d6abdf92aea7f95a111",
+      "source": "https://index.crates.io/js/-s/js-sys"
+    },
+    "jsonwebtoken": {
+      "version": "12.0.0",
+      "published": "2026-11-13T14:18:13Z",
+      "checksum": "f347a975eb5fa8f5c4eadce6c1152c11c326cf32cf839fb64ff12d5cb8f4ce8b",
+      "source": "https://index.crates.io/js/on/jsonwebtoken"
+    },
+    "leptos": {
+      "version": "0.8.24",
+      "published": "2027-01-01T15:07:13Z",
+      "checksum": "c930ba1053151eebfd3c44a27e2f08738a1b585f0003695c124bd081637cfd89",
+      "source": "https://index.crates.io/le/pt/leptos"
+    },
+    "opentelemetry": {
+      "version": "0.33.1",
+      "published": "2026-10-09T20:45:06Z",
+      "checksum": "8c1f1a6ac9c875a4941e4c7c085b61e8f4daa326de03b4701768c3491a6ad9ee",
+      "source": "https://index.crates.io/op/en/opentelemetry"
+    },
+    "parking_lot": {
+      "version": "0.13.0",
+      "published": "2026-10-21T10:30:45Z",
+      "checksum": "a9cf937ca4e1d0b7578784559063422fc39ae7c5a00f02471f2614d5486fd226",
+      "source": "https://index.crates.io/pa/rk/parking_lot"
+    },
+    "password-hash": {
+      "version": "0.6.1",
+      "published": "2026-04-08T01:00:26Z",
+      "checksum": "aab41826031698d6ffcd9cff78ef56ef998e39dc7e5067cdfebe373842d4723b",
+      "source": "https://index.crates.io/pa/ss/password-hash"
+    },
+    "prost": {
+      "version": "0.14.6",
+      "published": "2026-11-12T17:42:17Z",
+      "checksum": "3ef0b569d1d907ab3a28596aee62cf1f61dacb0529a4bedcd8e7460e2d5228b4",
+      "source": "https://index.crates.io/pr/os/prost"
+    },
+    "rayon": {
+      "version": "1.12.0",
+      "published": "2026-04-14T00:56:56Z",
+      "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "source": "https://index.crates.io/ra/yo/rayon"
+    },
+    "redis": {
+      "version": "1.8.6",
+      "published": "2026-12-27T05:22:14Z",
+      "checksum": "6643a5433313aed133ba2ef16d3511b4c28b6f2ba10441cd3099d3ff014d29d1",
+      "source": "https://index.crates.io/re/di/redis"
+    },
+    "reqwest": {
+      "version": "0.13.6",
+      "published": "2026-12-29T14:49:15Z",
+      "checksum": "0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6",
+      "source": "https://index.crates.io/re/qw/reqwest"
+    },
+    "ring": {
+      "version": "0.17.14",
+      "published": "2025-03-11T19:42:03Z",
+      "checksum": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+      "source": "https://index.crates.io/ri/ng/ring"
+    },
+    "rustls": {
+      "version": "0.23.49",
+      "published": "2026-12-11T17:41:47Z",
+      "checksum": "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f",
+      "source": "https://index.crates.io/ru/st/rustls"
+    },
+    "secrecy": {
+      "version": "0.10.3",
+      "published": "2024-10-09T19:23:36Z",
+      "checksum": "e891af845473308773346dc847b2c23ee78fe442e0472ac50e22a18a93d3ae5a",
+      "source": "https://index.crates.io/se/cr/secrecy"
+    },
+    "serde": {
+      "version": "1.0.230",
+      "published": "2026-12-08T22:29:31Z",
+      "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "source": "https://index.crates.io/se/rd/serde"
+    },
+    "serde-wasm-bindgen": {
+      "version": "0.6.5",
+      "published": "2024-02-27T21:32:21Z",
+      "checksum": "8302e169f0eddcc139c70f139d19d6467353af16f9fce27e8c30158036a1e16b",
+      "source": "https://index.crates.io/se/rd/serde-wasm-bindgen"
+    },
+    "serde_json": {
+      "version": "1.0.158",
+      "published": "2026-12-30T18:25:27Z",
+      "checksum": "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a",
+      "source": "https://index.crates.io/se/rd/serde_json"
+    },
+    "sqlx": {
+      "version": "0.9.1",
+      "published": "2026-11-18T01:37:20Z",
+      "checksum": "edb1dddfbdfe5fb99dba0541a87b2edb8adbd59e45815db22d32d4fbbb8813dd",
+      "source": "https://index.crates.io/sq/lx/sqlx"
+    },
+    "tauri": {
+      "version": "2.13.1",
+      "published": "2026-12-12T22:29:05Z",
+      "checksum": "f32140a0823ba467697848cbe41f0b5dd1f90daf82bcef4ac35f37c59ad220cf",
+      "source": "https://index.crates.io/ta/ur/tauri"
+    },
+    "thiserror": {
+      "version": "2.0.31",
+      "published": "2027-01-01T17:54:55Z",
+      "checksum": "57fbff919f794f6ba95147b59dae8081ef492bc1074df2c8b37ce353e448a76c",
+      "source": "https://index.crates.io/th/is/thiserror"
+    },
+    "tokio": {
+      "version": "1.55.1",
+      "published": "2026-12-27T19:19:34Z",
+      "checksum": "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec",
+      "source": "https://index.crates.io/to/ki/tokio"
+    },
+    "tonic": {
+      "version": "0.14.11",
+      "published": "2026-12-16T00:13:23Z",
+      "checksum": "1dfb7aff91a5e87d127cd57d64b28c318ecce73f8c494cdfa3dede165eaa5064",
+      "source": "https://index.crates.io/to/ni/tonic"
+    },
+    "tonic-prost": {
+      "version": "0.14.11",
+      "published": "2026-12-16T00:13:36Z",
+      "checksum": "8b9b1c05c69c6c411668895468406dc13fe15785ca349e50d3817ccc24b21dbc",
+      "source": "https://index.crates.io/to/ni/tonic-prost"
+    },
+    "tonic-prost-build": {
+      "version": "0.14.11",
+      "published": "2026-12-16T00:14:00Z",
+      "checksum": "2ce20d800dbf14ee4f5df0483bc9021f538a38381bb4a19f64601f5bb2201fde",
+      "source": "https://index.crates.io/to/ni/tonic-prost-build"
+    },
+    "tower": {
+      "version": "0.5.3",
+      "published": "2026-01-12T18:43:05Z",
+      "checksum": "ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4",
+      "source": "https://index.crates.io/to/we/tower"
+    },
+    "tower-http": {
+      "version": "0.7.1",
+      "published": "2026-08-31T14:49:25Z",
+      "checksum": "08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c",
+      "source": "https://index.crates.io/to/we/tower-http"
+    },
+    "tracing": {
+      "version": "0.1.45",
+      "published": "2026-12-14T21:02:45Z",
+      "checksum": "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77",
+      "source": "https://index.crates.io/tr/ac/tracing"
+    },
+    "tracing-subscriber": {
+      "version": "0.3.24",
+      "published": "2026-12-14T21:20:01Z",
+      "checksum": "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213",
+      "source": "https://index.crates.io/tr/ac/tracing-subscriber"
+    },
+    "ts-rs": {
+      "version": "12.0.1",
+      "published": "2026-01-31T19:05:25Z",
+      "checksum": "756050066659291d47a554a9f558125db17428b073c5ffce1daf5dcb0f7231d8",
+      "source": "https://index.crates.io/ts/-r/ts-rs"
+    },
+    "uuid": {
+      "version": "1.30.1",
+      "published": "2026-12-31T02:15:16Z",
+      "checksum": "d565c3f46bc4b62bdbff868a5e8625e36af4ec6e6f1d95e4a0a224166335fdb7",
+      "source": "https://index.crates.io/uu/id/uuid"
+    },
+    "wasm-bindgen": {
+      "version": "0.2.132",
+      "published": "2026-12-31T03:22:46Z",
+      "checksum": "45cc1476b9a4c61ec1b19912bdf1ccd03c8a8e4484e12ee90bc00f2cff4c3cbb",
+      "source": "https://index.crates.io/wa/sm/wasm-bindgen"
+    },
+    "wasm-bindgen-futures": {
+      "version": "0.4.82",
+      "published": "2026-12-31T03:22:53Z",
+      "checksum": "ea6b7d02f901da6ac4d265b1bbac82ff476baa0d71c44dc2d11b932ba7b40729",
+      "source": "https://index.crates.io/wa/sm/wasm-bindgen-futures"
+    },
+    "web-sys": {
+      "version": "0.3.109",
+      "published": "2026-12-31T03:22:51Z",
+      "checksum": "7d71417e47eca67f937e5f3998ffa2986ee334c34c799d05c0fbdfaa47f866ff",
+      "source": "https://index.crates.io/we/b-/web-sys"
+    },
+    "wgpu": {
+      "version": "31.0.1",
+      "published": "2026-12-05T00:34:04Z",
+      "checksum": "317ad7329421c30fe5a69a906f730dc07af8a20df6341d9289fcff9af7a9b4cf",
+      "source": "https://index.crates.io/wg/pu/wgpu"
+    }
+  },
+  "npm": {
+    "@axe-core/playwright": {
+      "version": "4.14.1",
+      "published": "2026-11-24T15:59:38.852Z",
+      "latest_tag": "4.14.1",
+      "integrity": "sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==",
+      "source": "https://registry.npmjs.org/@axe-core%2fplaywright"
+    },
+    "@deck.gl/core": {
+      "version": "10.0.0",
+      "published": "2026-12-25T11:22:26.028Z",
+      "latest_tag": "10.0.0",
+      "integrity": "sha512-PubJmwDuOpO7rwye6Hf+tBccxRKc+MDfozIuebU6AoGKjVac5swfulISgpGMU0/5B68TRc0uDIlWYtix2i/JcQ==",
+      "source": "https://registry.npmjs.org/@deck.gl%2fcore"
+    },
+    "@deck.gl/layers": {
+      "version": "10.0.0",
+      "published": "2026-12-25T11:22:33.117Z",
+      "latest_tag": "10.0.0",
+      "integrity": "sha512-ysOOqSXrX0UZ8ed87iRRBr7bsam2f8IKROGBomzh23+Kp6E9z8izXfbNW3pARf79T8T6mQ6MYkZQ5dzEYDJl/Q==",
+      "source": "https://registry.npmjs.org/@deck.gl%2flayers"
+    },
+    "@dimforge/rapier2d-compat": {
+      "version": "0.21.0",
+      "published": "2026-09-25T08:48:04.983Z",
+      "latest_tag": "0.21.0",
+      "integrity": "sha512-cMStLQZbY5D/ajAPjOwTwoYuAJAungTYB45MNFEa5B+LGaMiZfxLwjHsfpxH5B0sDa+gkmcQFJJKiHNKnlpMnA==",
+      "source": "https://registry.npmjs.org/@dimforge%2frapier2d-compat"
+    },
+    "@dimforge/rapier3d-compat": {
+      "version": "0.21.0",
+      "published": "2026-09-25T08:46:23.636Z",
+      "latest_tag": "0.21.0",
+      "integrity": "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==",
+      "source": "https://registry.npmjs.org/@dimforge%2frapier3d-compat"
+    },
+    "@fontsource-variable/archivo": {
+      "version": "6.0.3",
+      "published": "2027-01-01T10:36:38.603Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-VSUAY9KtFEdHErpz5WUjWcJmFwhl0wg2gEZqCO59yQgjooh45ah+3XlMeP1WHEO7sZHE17EdXYvpE2TUJOgwfw==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2farchivo"
+    },
+    "@fontsource-variable/bricolage-grotesque": {
+      "version": "6.0.3",
+      "published": "2026-12-30T15:21:19.353Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fbricolage-grotesque"
+    },
+    "@fontsource-variable/fraunces": {
+      "version": "6.0.4",
+      "published": "2027-01-01T10:40:44.575Z",
+      "latest_tag": "6.0.4",
+      "integrity": "sha512-YAXmzADLTtBhfIVKGy8MeFPE6JQZvgGEaPaqIS2Uz45jp5eEAiv5MtGXUK0g4uIPHjfr7NrvexeSrL2VIESVWg==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2ffraunces"
+    },
+    "@fontsource-variable/jetbrains-mono": {
+      "version": "6.0.3",
+      "published": "2027-01-01T10:41:54.158Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-XZiuWH+HXF2s0GmKXoNvMbKD7bMDPa027GpRsRdb6oly4OrgXtQ8lx0D0vXd8JGXi6jEZwIUTDYZsYE142bIkQ==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fjetbrains-mono"
+    },
+    "@fontsource-variable/newsreader": {
+      "version": "6.0.3",
+      "published": "2026-12-30T15:30:21.367Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-Fnlorab32O2xWW3mfOSOHkgKdWSNQiXZmtFu6gSnStET/n8AdLNe0VV7SJOj84xpqExI7WJj33VZlrgkv3IO9A==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fnewsreader"
+    },
+    "@fontsource-variable/plus-jakarta-sans": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:39:20.693Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-psErxGd+AJbpvIx4vwTETBtnIwp9XsqpMeZrfj1WN518yVzt6IBdsCuEiDZFxr18jlFhdxjj9W3G1X0Yd5x5ow==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fplus-jakarta-sans"
+    },
+    "@fontsource-variable/rethink-sans": {
+      "version": "6.0.1",
+      "published": "2026-12-30T15:42:10.616Z",
+      "latest_tag": "6.0.1",
+      "integrity": "sha512-1oOKJ+m6Nhu6/Fu67CMICKn+7zsPgY5iJhnybOitMuR+WR3lpmdiONXYItUw2jcrkJJNFsWTLqdVD4g6JNRQFw==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2frethink-sans"
+    },
+    "@fontsource-variable/roboto-flex": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:40:13.514Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-CMqe0UeZPop8n5G3taQFWd9AOXsr/Nhyi3zpi5TPB9jE4GAFcLP3bF1T/5SEJmKDGNMgJx+UYVTBtqt32f8UkA==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2froboto-flex"
+    },
+    "@fontsource-variable/space-grotesk": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:35:40.079Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-B/2qx6F1pzgXU4BMWgTbX/dM9Na5NVTta/TjmTIKgRxkKZ883tGG2FhjIWxUQzii2hbRK8pWeqRAhk0RDEif6w==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fspace-grotesk"
+    },
+    "@fontsource-variable/syne": {
+      "version": "6.0.1",
+      "published": "2026-12-30T15:41:03.389Z",
+      "latest_tag": "6.0.1",
+      "integrity": "sha512-pKUOyGMNGkJK67AHTH9KmaJrEb9OFtGKkFV9dkDYIPvRZDFCSZtxsOktxS7v9fKV5oM3cRt6PNJ59046oj8Crw==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2fsyne"
+    },
+    "@fontsource-variable/unbounded": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:41:13.787Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-cRkv8rjwkWXlQMXGUyitASB/AGPvfa62nl7auVc04JcbsypdnWw7fGJM/7VZdF+4M0aajjHSgLUrRjMEuDVKxA==",
+      "source": "https://registry.npmjs.org/@fontsource-variable%2funbounded"
+    },
+    "@fontsource/archivo-black": {
+      "version": "6.0.1",
+      "published": "2026-12-30T15:21:09.519Z",
+      "latest_tag": "6.0.1",
+      "integrity": "sha512-TrZ1YvBMU2aTRTTrm02LuuOVAdgppxrbAONPZ38PhXbQCsUMmXm5B7JGDl+kBvB46dbcJmkXTv2/ql3szbExxA==",
+      "source": "https://registry.npmjs.org/@fontsource%2farchivo-black"
+    },
+    "@fontsource/barlow-condensed": {
+      "version": "6.0.3",
+      "published": "2027-01-01T10:39:05.146Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-N+JrbvmAb0NXpzqQCAUkpctlxi6Fp25N2rQViTK1d0NXlOdZFp0LXoH2CTWFr9DtueQFjCmvcUZmMLyCd5UwRA==",
+      "source": "https://registry.npmjs.org/@fontsource%2fbarlow-condensed"
+    },
+    "@fontsource/bodoni-moda": {
+      "version": "6.0.2",
+      "published": "2027-01-01T10:37:54.595Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-IKLu1j1S9xmTJ2V4TCuhQcNY+YaHPw0OKdjJ6ex+lSupwDS92U9sjv3P4N4lkFH4A8LoIg4EMoa3vJg9I3gZAA==",
+      "source": "https://registry.npmjs.org/@fontsource%2fbodoni-moda"
+    },
+    "@fontsource/cormorant-garamond": {
+      "version": "6.0.3",
+      "published": "2027-01-01T10:38:14.867Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-EkutszW4B1X9ZxfeKWkld0WblkoMBZ5te8DFvS2yvMuPv6kaZOHaAFU1Jgm1AQHiTmwRFkIoxKiUy1z/vvc7EA==",
+      "source": "https://registry.npmjs.org/@fontsource%2fcormorant-garamond"
+    },
+    "@fontsource/instrument-serif": {
+      "version": "6.0.1",
+      "published": "2026-12-30T15:27:54.830Z",
+      "latest_tag": "6.0.1",
+      "integrity": "sha512-cOXtS8K2nRXzTGoC5HCwDumAmkHs5jNpnuTx438hl/kAT02CV9JEc4TOq2iw20uMM/Td6SY8QbCjSbzbvSB0Rw==",
+      "source": "https://registry.npmjs.org/@fontsource%2finstrument-serif"
+    },
+    "@fontsource/manrope": {
+      "version": "6.0.1",
+      "published": "2027-01-01T10:45:08.284Z",
+      "latest_tag": "6.0.1",
+      "integrity": "sha512-SxWslTdVqgvpvwBynA3JnIwmnNKKFoBeiZeXaEZc02ci89NESqDtgV+B7PtghzIjEYve2e56ohcsGmAcI3JEVw==",
+      "source": "https://registry.npmjs.org/@fontsource%2fmanrope"
+    },
+    "@fontsource/space-grotesk": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:37:31.729Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-8gK8Ap75z//mHyxKNRoMByYel89sJ421bC9p1PDShgcqIWnrtr3PoSZOVSxVL/2OMxNBskpc5UR4D7EzWCTWgQ==",
+      "source": "https://registry.npmjs.org/@fontsource%2fspace-grotesk"
+    },
+    "@fontsource/space-mono": {
+      "version": "6.0.2",
+      "published": "2026-12-30T15:35:41.534Z",
+      "latest_tag": "6.0.2",
+      "integrity": "sha512-63wmQIzU+ZUGCD3aqH4BzWTp+M14cUqiA79y1N6Hrylx7y6yXNXGeofo8ptSaouoaecvRHanasarbhnIznxcGg==",
+      "source": "https://registry.npmjs.org/@fontsource%2fspace-mono"
+    },
+    "@iconify/svelte": {
+      "version": "5.2.5",
+      "published": "2026-12-05T06:54:02.027Z",
+      "latest_tag": "5.2.5",
+      "integrity": "sha512-NaWPXgANsGqPgWFO09vAvHBVmQLlsasDnkLijiNKroh/HU7kpRthFh25yF1HSLBKVtmlg2UFPbYEncTJQCUi4Q==",
+      "source": "https://registry.npmjs.org/@iconify%2fsvelte"
+    },
+    "@lottiefiles/dotlottie-web": {
+      "version": "0.86.0",
+      "published": "2026-12-28T18:43:42.255Z",
+      "latest_tag": "0.86.0",
+      "integrity": "sha512-bl12AOWUJSMIjRaKnAcCLRUiuAe104LvA+Lz3+nRj/W4lDHpLji5EmvqA3x65UkIENaILFgmbihzXWN7yxwghQ==",
+      "source": "https://registry.npmjs.org/@lottiefiles%2fdotlottie-web"
+    },
+    "@neondatabase/serverless": {
+      "version": "1.2.2",
+      "published": "2026-11-27T12:04:17.334Z",
+      "latest_tag": "1.2.2",
+      "integrity": "sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==",
+      "source": "https://registry.npmjs.org/@neondatabase%2fserverless"
+    },
+    "@playwright/test": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:42:38.333Z",
+      "latest_tag": "1.66.1",
+      "integrity": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==",
+      "source": "https://registry.npmjs.org/@playwright%2ftest"
+    },
+    "@rive-app/webgl2": {
+      "version": "2.61.0",
+      "published": "2026-12-17T22:53:05.495Z",
+      "latest_tag": "2.61.0",
+      "integrity": "sha512-2MTMdgCmTjAey/0/H1wVadP/+mQDBYcUkqcGPtvPPz5PL6HPrqefFAB0TlphaBdqGh8rVa4Ak+otIT/+ixAeyg==",
+      "source": "https://registry.npmjs.org/@rive-app%2fwebgl2"
+    },
+    "@splinetool/runtime": {
+      "version": "2.0.259",
+      "published": "2026-12-22T12:04:47.989Z",
+      "latest_tag": "2.0.259",
+      "integrity": "sha512-aFemuRXx/kpiEhCaN1psQM74F/BTJ65EVpcoTK66vmYBvn9j37Rek0PY38SoHhZdu3ZIDoE17OX4lx+A0g44AA==",
+      "source": "https://registry.npmjs.org/@splinetool%2fruntime"
+    },
+    "@sveltejs/adapter-auto": {
+      "version": "10.0.0",
+      "published": "2026-12-08T15:15:23.891Z",
+      "latest_tag": "10.0.0",
+      "integrity": "sha512-eWIy3jZ26eWEx6jDC02OeniQp1y/Yl6SjQwFeFLUaUtD9vMts37t/TNJgdJhxK2UIAMAvv4fAsAbXxvIKPBsAw==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fadapter-auto"
+    },
+    "@sveltejs/adapter-cloudflare": {
+      "version": "10.1.0",
+      "published": "2026-12-22T22:23:39.622Z",
+      "latest_tag": "10.1.0",
+      "integrity": "sha512-qm/O6QcdGylEIsLZ/+knQRyJJxakcTkTvOvmb1zwV5j+exc9IFaF4m3CZypSFfdNyA1TR9hJ3wdSmHEVUf/A3A==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fadapter-cloudflare"
+    },
+    "@sveltejs/adapter-node": {
+      "version": "6.0.9",
+      "published": "2026-12-31T09:21:07.874Z",
+      "latest_tag": "6.0.9",
+      "integrity": "sha512-fX3lhc1xkpwS2Bv1YbH8DT3oagct45pB8ZufvaWmIbl6dKmUbEbH31sZ2ZWqdEFSMfmYJK2DTM5EgTfhiTH0sw==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fadapter-node"
+    },
+    "@sveltejs/adapter-static": {
+      "version": "4.0.3",
+      "published": "2026-12-31T09:20:35.158Z",
+      "latest_tag": "4.0.3",
+      "integrity": "sha512-k9nxNspQoHxkfsR0tjkIvzJSiiguf/ICHrErWCsU01n/XMz/TywhU6vN+EAQJ2hZ1NuMskGLfDTrcdbgLsec/A==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fadapter-static"
+    },
+    "@sveltejs/adapter-vercel": {
+      "version": "7.0.6",
+      "published": "2026-12-31T09:21:54.851Z",
+      "latest_tag": "7.0.6",
+      "integrity": "sha512-PbE9h9XfnfEd4LJVVNunS8H19z+VhgrYJp2l0JaZh9JuPIQFFFNFzHuD49Uv32jCP9VxDdmV8lA89n2hLFwmRQ==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fadapter-vercel"
+    },
+    "@sveltejs/enhanced-img": {
+      "version": "1.0.2",
+      "published": "2026-12-22T00:28:03.304Z",
+      "latest_tag": "1.0.2",
+      "integrity": "sha512-P3UkrkxbISlEqrTlOPRVkbw/YAdOFN15Bo3ff96tJnymR04GSRWr+noNCoJowHErqq/AJZIi+rPIQOBVH9LXcA==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fenhanced-img"
+    },
+    "@sveltejs/kit": {
+      "version": "3.7.1",
+      "published": "2026-12-31T09:23:32.877Z",
+      "latest_tag": "3.7.1",
+      "integrity": "sha512-qsGHlsIBg9Z2i7ORjuv8irgNZxECb9xtecJKTNyR2WyxlnFwMChlkLKFnjfalsoZvrFs3kJ/+ZDcX4wV1wTQ+Q==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fkit"
+    },
+    "@sveltejs/mcp": {
+      "version": "0.1.31",
+      "published": "2026-11-17T14:15:36.883Z",
+      "latest_tag": "0.1.31",
+      "integrity": "sha512-N+DSKtpecnWwbwQIYramNrksMGyoyG4mGs+75I+iJchk+ZkDTflPYtGSL1ZPDMUwCjVNC+Lt/qqpzj3/0qmVLQ==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fmcp"
+    },
+    "@sveltejs/vite-plugin-svelte": {
+      "version": "7.4.0",
+      "published": "2026-12-21T19:26:45.006Z",
+      "latest_tag": "7.4.0",
+      "integrity": "sha512-axdrLTE4UTT2j7DNJpinwn/ltwKsnwCd+16Bpk1QDrECqbnijL9PBxe4yBduXldJ8PmToGsp1lne+7gFMI+O8g==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fvite-plugin-svelte"
+    },
+    "@tanstack/svelte-table": {
+      "version": "9.3.8",
+      "published": "2026-12-25T03:55:34.760Z",
+      "latest_tag": "9.3.8",
+      "integrity": "sha512-JiPrdK1/bnxocY4vfKR/Yds+vZVmW/SnGU6ly62/keG8c33Gkx1lv+9UB0pp1jHoGxi5WGvhylvgPPyRwqP/ug==",
+      "source": "https://registry.npmjs.org/@tanstack%2fsvelte-table"
+    },
+    "@threlte/core": {
+      "version": "8.7.0",
+      "published": "2026-11-02T21:06:07.981Z",
+      "latest_tag": "8.7.0",
+      "integrity": "sha512-8WbRlCy33soqiVwIQZZvPAtzWR6Y2i7AwOTpDIcFcsX/Ph0GWIIjsDxg4qcX0gbRp6ym76i1+CBU4dd0gA1g5Q==",
+      "source": "https://registry.npmjs.org/@threlte%2fcore"
+    },
+    "@types/canvas-confetti": {
+      "version": "1.9.0",
+      "published": "2024-12-17T15:02:30.419Z",
+      "latest_tag": "1.9.0",
+      "integrity": "sha512-aBGj/dULrimR1XDZLtG9JwxX1b4HPRF6CX9Yfwh3NvstZEm1ZL7RBnel4keCPSqs1ANRu1u2Aoz9R+VmtjYuTg==",
+      "source": "https://registry.npmjs.org/@types%2fcanvas-confetti"
+    },
+    "@types/chroma-js": {
+      "version": "3.1.3",
+      "published": "2026-10-21T08:07:03.104Z",
+      "latest_tag": "3.1.3",
+      "integrity": "sha512-r4kI3HTbLdayBkY1f2Xv7/1TJaHTS//8f6Etv036NQMIj2jVPngUV11NczKiLFKyy01o6hGYVDypP7tJVoFPew==",
+      "source": "https://registry.npmjs.org/@types%2fchroma-js"
+    },
+    "@types/d3": {
+      "version": "7.4.3",
+      "published": "2023-11-07T19:52:29.365Z",
+      "latest_tag": "7.4.3",
+      "integrity": "sha512-lZXZ9ckh5R8uiFVt8ogUNf+pIrK4EsWrx2Np75WvF/eTpJ0FMHNhjXk8CKEx/+gpHbNQyJWehbFaTvqmHWB3ww==",
+      "source": "https://registry.npmjs.org/@types%2fd3"
+    },
+    "@types/d3-chord": {
+      "version": "3.0.6",
+      "published": "2023-11-07T19:53:18.896Z",
+      "latest_tag": "3.0.6",
+      "integrity": "sha512-LFYWWd8nwfwEmTZG9PfQxd17HbNPksHBiJHaKuY1XeqscXacsS2tyoo6OdRsjf+NQYeB6XrNL3a25E3gH69lcg==",
+      "source": "https://registry.npmjs.org/@types%2fd3-chord"
+    },
+    "@types/d3-contour": {
+      "version": "3.0.6",
+      "published": "2023-11-07T19:53:37.946Z",
+      "latest_tag": "3.0.6",
+      "integrity": "sha512-BjzLgXGnCWjUSYGfH1cpdo41/hgdWETu4YxpezoztawmqsvCeep+8QGfiY6YbDvfgHz/DkjeIkkZVJavB4a3rg==",
+      "source": "https://registry.npmjs.org/@types%2fd3-contour"
+    },
+    "@types/d3-delaunay": {
+      "version": "6.0.4",
+      "published": "2023-11-07T19:53:47.744Z",
+      "latest_tag": "6.0.4",
+      "integrity": "sha512-ZMaSKu4THYCU6sV64Lhg6qjf1orxBthaC161plr5KuPHo3CNm8DTHiLw/5Eq2b6TsNP0W0iJrUOFscY6Q450Hw==",
+      "source": "https://registry.npmjs.org/@types%2fd3-delaunay"
+    },
+    "@types/d3-ease": {
+      "version": "3.0.2",
+      "published": "2023-11-07T19:54:31.301Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-NcV1JjO5oDzoK26oMzbILE6HW7uVXOHLQvHshBUW4UMdZGfiY6v5BeQwh9a9tCzv+CeefZQHJt5SRgK154RtiA==",
+      "source": "https://registry.npmjs.org/@types%2fd3-ease"
+    },
+    "@types/d3-force": {
+      "version": "3.0.10",
+      "published": "2024-06-17T20:08:32.766Z",
+      "latest_tag": "3.0.10",
+      "integrity": "sha512-ZYeSaCF3p73RdOKcjj+swRlZfnYpK1EbaDiYICEEp5Q6sUiqFaFQ9qgoshp5CzIyyb/yD09kD9o2zEltCexlgw==",
+      "source": "https://registry.npmjs.org/@types%2fd3-force"
+    },
+    "@types/d3-geo": {
+      "version": "3.1.1",
+      "published": "2026-07-31T18:08:08.149Z",
+      "latest_tag": "3.1.1",
+      "integrity": "sha512-65Emv9fQiQQqphLlRkuQ5ypPsOmWPhtBGCMv61JDPEPMvsx+gzhGf74yw1a78xFKPj6zw4AgQICJoQv0vK9M2w==",
+      "source": "https://registry.npmjs.org/@types%2fd3-geo"
+    },
+    "@types/d3-hierarchy": {
+      "version": "3.1.7",
+      "published": "2024-03-18T18:36:07.295Z",
+      "latest_tag": "3.1.7",
+      "integrity": "sha512-tJFtNoYBtRtkNysX1Xq4sxtjK8YgoWUNpIiUee0/jHGRwqvzYxkq0hGVbbOGSz+JgFxxRu4K8nb3YpG3CMARtg==",
+      "source": "https://registry.npmjs.org/@types%2fd3-hierarchy"
+    },
+    "@types/d3-interpolate": {
+      "version": "3.0.4",
+      "published": "2023-11-07T19:55:36.521Z",
+      "latest_tag": "3.0.4",
+      "integrity": "sha512-mgLPETlrpVV1YRJIglr4Ez47g7Yxjl1lj7YKsiMCb27VJH9W8NVM6Bb9d8kkpG/uAQS5AmbA48q2IAolKKo1MA==",
+      "source": "https://registry.npmjs.org/@types%2fd3-interpolate"
+    },
+    "@types/d3-polygon": {
+      "version": "3.0.2",
+      "published": "2023-11-07T19:56:06.355Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-ZuWOtMaHCkN9xoeEMr1ubW2nGWsp4nIql+OPQRstu4ypeZ+zk3YKqQT0CXVe/PYqrKpZAi+J9mTs05TKwjXSRA==",
+      "source": "https://registry.npmjs.org/@types%2fd3-polygon"
+    },
+    "@types/d3-scale": {
+      "version": "4.0.9",
+      "published": "2025-02-05T00:46:59.854Z",
+      "latest_tag": "4.0.9",
+      "integrity": "sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw==",
+      "source": "https://registry.npmjs.org/@types%2fd3-scale"
+    },
+    "@types/d3-scale-chromatic": {
+      "version": "3.1.0",
+      "published": "2024-11-27T21:33:24.203Z",
+      "latest_tag": "3.1.0",
+      "integrity": "sha512-iWMJgwkK7yTRmWqRB5plb1kadXyQ5Sj8V/zYlFGMUBbIPKQScw+Dku9cAAMgJG+z5GYDoMjWGLVOvjghDEFnKQ==",
+      "source": "https://registry.npmjs.org/@types%2fd3-scale-chromatic"
+    },
+    "@types/d3-shape": {
+      "version": "3.2.0",
+      "published": "2026-08-21T21:39:11.144Z",
+      "latest_tag": "3.2.0",
+      "integrity": "sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw==",
+      "source": "https://registry.npmjs.org/@types%2fd3-shape"
+    },
+    "@types/flubber": {
+      "version": "0.4.0",
+      "published": "2024-07-06T08:09:35.764Z",
+      "latest_tag": "0.4.0",
+      "integrity": "sha512-q9u6zseKgOBc0sAn/aPyi0vMNtXiLrNHSvj/tMXg+X2vk0jwX7obXgLISBmryGFvfszbId1JGT/8CcwB3vC6yg==",
+      "source": "https://registry.npmjs.org/@types%2fflubber"
+    },
+    "@types/matter-js": {
+      "version": "0.20.2",
+      "published": "2025-09-20T20:32:23.919Z",
+      "latest_tag": "0.20.2",
+      "integrity": "sha512-3PPKy3QxvZ89h9+wdBV2488I1JLVs7DEpIkPvgO8JC1mUdiVSO37ZIvVctOTD7hIq8OAL2gJ3ugGSuUip6DhCw==",
+      "source": "https://registry.npmjs.org/@types%2fmatter-js"
+    },
+    "@types/node": {
+      "version": "26.6.12",
+      "published": "2026-12-10T11:38:42.682Z",
+      "latest_tag": "26.6.12",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "source": "https://registry.npmjs.org/@types%2fnode"
+    },
+    "@types/opentype.js": {
+      "version": "1.3.10",
+      "published": "2026-05-28T17:12:20.676Z",
+      "latest_tag": "1.3.10",
+      "integrity": "sha512-F67EFyk6j02okHz5JCgata3ZRAcZi9GLnzmkHw/rzJq3OCc8/ZVdoKrxMTYjcQP6IYHGBz2cav1cpzkOkPiPCQ==",
+      "source": "https://registry.npmjs.org/@types%2fopentype.js"
+    },
+    "@types/pg": {
+      "version": "8.23.1",
+      "published": "2026-08-17T20:10:18.296Z",
+      "latest_tag": "8.23.1",
+      "integrity": "sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==",
+      "source": "https://registry.npmjs.org/@types%2fpg"
+    },
+    "@types/three": {
+      "version": "0.188.0",
+      "published": "2026-12-21T18:35:16.653Z",
+      "latest_tag": "0.188.0",
+      "integrity": "sha512-3X6QHg/isN1e9lCVKr2nrKGTSYQ20j2qRn1YMDOJi1RK2fIpGarD6X6T5+s+o4Tr7Dl6Y4GG6fLKzS70UQTJzw==",
+      "source": "https://registry.npmjs.org/@types%2fthree"
+    },
+    "@types/topojson-client": {
+      "version": "3.1.5",
+      "published": "2024-09-16T16:08:35.323Z",
+      "latest_tag": "3.1.5",
+      "integrity": "sha512-C79rySTyPxnQNNguTZNI1Ct4D7IXgvyAs3p9HPecnl6mNrJ5+UhvGNYcZfpROYV2lMHI48kJPxwR+F9C6c7nmw==",
+      "source": "https://registry.npmjs.org/@types%2ftopojson-client"
+    },
+    "@types/topojson-specification": {
+      "version": "1.0.5",
+      "published": "2023-11-07T18:03:43.452Z",
+      "latest_tag": "1.0.5",
+      "integrity": "sha512-C7KvcQh+C2nr6Y2Ub4YfgvWvWCgP2nOQMtfhlnwsRL4pYmmwzBS7HclGiS87eQfDOU/DLQpX6GEscviaz4yLIQ==",
+      "source": "https://registry.npmjs.org/@types%2ftopojson-specification"
+    },
+    "@voidzero-dev/vite-plus-core": {
+      "version": "8.4.5000",
+      "published": "2026-12-24T02:01:16.719Z",
+      "latest_tag": "8.4.5000",
+      "integrity": "sha512-5kN7qyccFYGqSuC8mgjMw6laB071PtCHRegdIH4VEEqtJKBW08m/tKXD2e1e5AsUuXT9JTvIsmvt6zJDyVNMdA==",
+      "source": "https://registry.npmjs.org/@voidzero-dev%2fvite-plus-core"
+    },
+    "@voidzero-dev/vite-plus-darwin-arm64": {
+      "version": "1.12.0",
+      "published": "2026-12-24T01:53:49.205Z",
+      "latest_tag": "1.12.0",
+      "integrity": "sha512-o0LryCQhmrpQZJtU15960PDJP4OWz534SjSA/o1OyQtMlPwlJE/ZUMmLGVA3MWIz8SOA/LyyAoNwq99yLTfGSg==",
+      "source": "https://registry.npmjs.org/@voidzero-dev%2fvite-plus-darwin-arm64"
+    },
+    "animejs": {
+      "version": "5.1.0",
+      "published": "2026-12-16T09:00:41.075Z",
+      "latest_tag": "5.1.0",
+      "integrity": "sha512-T/4rpAwK5rkdZ5qtmMThPm5nW1pkFvPRWN2iU3Inqp4LfJSwGdLCx+keG13hAxbiar9I6EdcIBe7lP5DdzrOsg==",
+      "source": "https://registry.npmjs.org/animejs"
+    },
+    "better-auth": {
+      "version": "1.7.32",
+      "published": "2026-12-23T23:28:10.618Z",
+      "latest_tag": "1.7.32",
+      "integrity": "sha512-Q6hhVIxlKfYshK029peN9xjOes9UNfTaJvMQQW+4cYCbKoIvaFJDWRlWUAEowzJq6E8RclTR0KSIcCCOVedZPg==",
+      "source": "https://registry.npmjs.org/better-auth"
+    },
+    "bits-ui": {
+      "version": "2.24.5",
+      "published": "2026-12-30T16:43:04.961Z",
+      "latest_tag": "2.24.5",
+      "integrity": "sha512-crhrsqzq8oePDUGDL4Nty5qu3fyepcvh7UwUWlyqhwi6+i9Fd57xdwdkHQy5cS5y7Y35Q+szSE1URwr3W/VZwQ==",
+      "source": "https://registry.npmjs.org/bits-ui"
+    },
+    "canvas-confetti": {
+      "version": "1.9.4",
+      "published": "2025-10-25T05:15:41.929Z",
+      "latest_tag": "1.9.4",
+      "integrity": "sha512-yxQbJkAVrFXWNbTUjPqjF7G+g6pDotOUHGbkZq2NELZUMDpiJ85rIEazVb8GTaAptNW2miJAXbs1BtioA251Pw==",
+      "source": "https://registry.npmjs.org/canvas-confetti"
+    },
+    "chroma-js": {
+      "version": "3.3.2",
+      "published": "2026-12-29T12:29:51.487Z",
+      "latest_tag": "3.3.2",
+      "integrity": "sha512-A8vynXvin4ju3Md8XwI+JK0JAU0esTsKwnQcSB5wZkMwNJwMROpaK/8HdGuJKmTQ7KO50Yjs3PZlBGs4KnEiLg==",
+      "source": "https://registry.npmjs.org/chroma-js"
+    },
+    "d3": {
+      "version": "7.9.2",
+      "published": "2026-11-03T19:46:07.379Z",
+      "latest_tag": "7.9.2",
+      "integrity": "sha512-ZKb/mONPVKzaO5UlcWcwN8bS4ezvQaYu+bsou+XgNABdGC800kwH651ADTbbTxMPHW13UlvbQafdmJQDk1w7Mg==",
+      "source": "https://registry.npmjs.org/d3"
+    },
+    "d3-chord": {
+      "version": "3.0.2",
+      "published": "2026-11-03T08:22:23.948Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-cGmADo5M2PTi3ewJZ2lcE32eURd4JmHtQ5JwRIUcas5L1SXqufG9yPyjWp8fW0gRi7aZi9bgbZPFZO1eyZ+1CQ==",
+      "source": "https://registry.npmjs.org/d3-chord"
+    },
+    "d3-contour": {
+      "version": "4.0.3",
+      "published": "2026-11-03T05:19:14.372Z",
+      "latest_tag": "4.0.3",
+      "integrity": "sha512-5DYURc8KwXPOhSUBblU0P9rVcArsSPxPOxsfO0Eud0s28oU0sB2e80aRHRL9AZW3usT8ikFKyIHpHHLNWLdRVA==",
+      "source": "https://registry.npmjs.org/d3-contour"
+    },
+    "d3-delaunay": {
+      "version": "6.0.6",
+      "published": "2026-11-03T19:41:03.456Z",
+      "latest_tag": "6.0.6",
+      "integrity": "sha512-DMQIEvSJhZCB6pwedcXaAlQ+MeKU5LlM2XakKtc73b/VM+RBiI1SRXycOEOKg2jsKj4zZ9F0KGYG6nCGwwWu/g==",
+      "source": "https://registry.npmjs.org/d3-delaunay"
+    },
+    "d3-ease": {
+      "version": "3.0.2",
+      "published": "2026-11-03T04:52:25.088Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==",
+      "source": "https://registry.npmjs.org/d3-ease"
+    },
+    "d3-force": {
+      "version": "3.0.1",
+      "published": "2026-11-03T05:58:34.497Z",
+      "latest_tag": "3.0.1",
+      "integrity": "sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ==",
+      "source": "https://registry.npmjs.org/d3-force"
+    },
+    "d3-geo": {
+      "version": "3.1.2",
+      "published": "2026-11-03T06:09:32.104Z",
+      "latest_tag": "3.1.2",
+      "integrity": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg==",
+      "source": "https://registry.npmjs.org/d3-geo"
+    },
+    "d3-hierarchy": {
+      "version": "3.1.3",
+      "published": "2026-11-03T06:15:17.396Z",
+      "latest_tag": "3.1.3",
+      "integrity": "sha512-GRajN5ZcnEwYFWqqdzhG1qJ3+fDg6WWzk47TJg7ePY7yvYAgRfD2r1mUx+wviBOWuCwamCUzjwMSdato43jbGA==",
+      "source": "https://registry.npmjs.org/d3-hierarchy"
+    },
+    "d3-interpolate": {
+      "version": "3.0.2",
+      "published": "2026-11-03T05:26:54.842Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==",
+      "source": "https://registry.npmjs.org/d3-interpolate"
+    },
+    "d3-polygon": {
+      "version": "3.0.2",
+      "published": "2026-11-03T03:33:40.707Z",
+      "latest_tag": "3.0.2",
+      "integrity": "sha512-WAUvPudGU1Dn4mDPfb6+JnnbeVEV53hG/BoT+bxts6AkZsOpTEiV1jHYX+2vtwCICNFG9Wxv8QS+eW1zE/Dwfg==",
+      "source": "https://registry.npmjs.org/d3-polygon"
+    },
+    "d3-scale": {
+      "version": "4.0.3",
+      "published": "2026-11-03T06:52:58.884Z",
+      "latest_tag": "4.0.3",
+      "integrity": "sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==",
+      "source": "https://registry.npmjs.org/d3-scale"
+    },
+    "d3-scale-chromatic": {
+      "version": "3.1.1",
+      "published": "2026-11-03T06:45:09.653Z",
+      "latest_tag": "3.1.1",
+      "integrity": "sha512-lA5gfN2yMvmChubmptnDiBfeGpHD7Yb1EbvCz0TZE0WHXhyR6W2allPuhKtzV5ILQRqeOdefF0qYtERReLUBDg==",
+      "source": "https://registry.npmjs.org/d3-scale-chromatic"
+    },
+    "d3-shape": {
+      "version": "3.2.1",
+      "published": "2026-11-03T04:29:45.265Z",
+      "latest_tag": "3.2.1",
+      "integrity": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==",
+      "source": "https://registry.npmjs.org/d3-shape"
+    },
+    "drizzle-kit": {
+      "version": "0.31.11",
+      "published": "2026-09-21T10:06:58.727Z",
+      "latest_tag": "0.31.11",
+      "integrity": "sha512-YCYqxTLIB2OCqf6w9/Vef13baBVbwQIPcbT4Y56AfO6B9ajZhDhD8Jkveg/hJvT/iuMloKD/IYYkyMMNhr7Kqg==",
+      "source": "https://registry.npmjs.org/drizzle-kit"
+    },
+    "drizzle-orm": {
+      "version": "0.45.4",
+      "published": "2026-10-08T10:50:41.953Z",
+      "latest_tag": "0.45.4",
+      "integrity": "sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ==",
+      "source": "https://registry.npmjs.org/drizzle-orm"
+    },
+    "fflate": {
+      "version": "0.8.4",
+      "published": "2026-12-07T05:46:00.168Z",
+      "latest_tag": "0.8.4",
+      "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
+      "source": "https://registry.npmjs.org/fflate"
+    },
+    "flubber": {
+      "version": "0.4.2",
+      "published": "2018-03-01T17:55:14.815Z",
+      "latest_tag": "0.4.2",
+      "integrity": "sha512-79RkJe3rA4nvRCVc2uXjj7U/BAUq84TS3KHn6c0Hr9K64vhj83ZNLUziNx4pJoBumSPhOl5VjH+Z0uhi+eE8Uw==",
+      "source": "https://registry.npmjs.org/flubber"
+    },
+    "gl-matrix": {
+      "version": "3.4.4",
+      "published": "2025-08-08T20:11:53.810Z",
+      "latest_tag": "3.4.4",
+      "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+      "source": "https://registry.npmjs.org/gl-matrix"
+    },
+    "gsap": {
+      "version": "3.15.1",
+      "published": "2026-11-04T01:06:00.570Z",
+      "latest_tag": "3.15.1",
+      "integrity": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==",
+      "source": "https://registry.npmjs.org/gsap"
+    },
+    "ioredis": {
+      "version": "6.2.0",
+      "published": "2026-12-14T13:33:30.387Z",
+      "latest_tag": "6.2.0",
+      "integrity": "sha512-83CkI1bvtxX/Cw02kXUpLe4vrc5UX1N4q3iQawwXTiM2/+G0zSzkvUrTxn8fW4dCuWe5yDOd/HoYfmGLtk4Nfg==",
+      "source": "https://registry.npmjs.org/ioredis"
+    },
+    "layercake": {
+      "version": "11.0.0",
+      "published": "2026-09-06T00:16:52.477Z",
+      "latest_tag": "11.0.0",
+      "integrity": "sha512-sm6izukvg03axScJNEUyWWcm0X0G5FVgeibclKJdoQh7ugRpCZ2rp7BRz+6s3/4jqn4Jj8dQmk14jsU1jMdCPg==",
+      "source": "https://registry.npmjs.org/layercake"
+    },
+    "lenis": {
+      "version": "1.3.32",
+      "published": "2026-12-18T18:14:19.028Z",
+      "latest_tag": "1.3.32",
+      "integrity": "sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig==",
+      "source": "https://registry.npmjs.org/lenis"
+    },
+    "lightweight-charts": {
+      "version": "5.4.0",
+      "published": "2026-12-09T11:57:26.808Z",
+      "latest_tag": "5.4.0",
+      "integrity": "sha512-DElrN5H4pUYve0///f+BlhfIZpR9jrBuFp/ti+sawcJZld/0Jy3ydlBg2iDExfYUKP7qyeAkrQtlDuhlMd8LKw==",
+      "source": "https://registry.npmjs.org/lightweight-charts"
+    },
+    "lottie-web": {
+      "version": "5.13.0",
+      "published": "2025-05-21T17:23:47.288Z",
+      "latest_tag": "5.13.0",
+      "integrity": "sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==",
+      "source": "https://registry.npmjs.org/lottie-web"
+    },
+    "maplibre-gl": {
+      "version": "6.23.1",
+      "published": "2026-12-21T21:33:21.404Z",
+      "latest_tag": "6.23.1",
+      "integrity": "sha512-9vAWeyIugeEHxp64//YDmnQmM7jEBzpxrw6iZVqwYrDo8BSz1/9H5Dy3OzlaizwDVaZEXP5pf3BvNHZOlkMm9Q==",
+      "source": "https://registry.npmjs.org/maplibre-gl"
+    },
+    "matter-js": {
+      "version": "0.20.0",
+      "published": "2024-06-23T22:26:35.362Z",
+      "latest_tag": "0.20.0",
+      "integrity": "sha512-iC9fYR7zVT3HppNnsFsp9XOoQdQN2tUyfaKg4CHLH8bN+j6GT4Gw7IH2rP0tflAebrHFw730RR3DkVSZRX8hwA==",
+      "source": "https://registry.npmjs.org/matter-js"
+    },
+    "mode-watcher": {
+      "version": "1.1.0",
+      "published": "2025-06-28T00:39:02.520Z",
+      "latest_tag": "1.1.0",
+      "integrity": "sha512-mUT9RRGPDYenk59qJauN1rhsIMKBmWA3xMF+uRwE8MW/tjhaDSCCARqkSuDTq8vr4/2KcAxIGVjACxTjdk5C3g==",
+      "source": "https://registry.npmjs.org/mode-watcher"
+    },
+    "motion": {
+      "version": "15.1.0",
+      "published": "2026-12-31T11:49:14.731Z",
+      "latest_tag": "15.1.0",
+      "integrity": "sha512-XKVFDrDOKRy0mHsexOQnTHHH+803QkMudz2fx5n82ZBgDL9JC2ZabeWn4PIP6YJb4CfpIrDnfwQ6/C2Rj2v3Yg==",
+      "source": "https://registry.npmjs.org/motion"
+    },
+    "ogl": {
+      "version": "1.0.11",
+      "published": "2025-01-27T09:59:29.634Z",
+      "latest_tag": "1.0.11",
+      "integrity": "sha512-kUpC154AFfxi16pmZUK4jk3J+8zxwTWGPo03EoYA8QPbzikHoaC82n6pNTbd+oEaJonaE8aPWBlX7ad9zrqLsA==",
+      "source": "https://registry.npmjs.org/ogl"
+    },
+    "opentype.js": {
+      "version": "2.0.2",
+      "published": "2026-12-12T16:36:31.610Z",
+      "latest_tag": "2.0.2",
+      "integrity": "sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==",
+      "source": "https://registry.npmjs.org/opentype.js"
+    },
+    "oxlint": {
+      "version": "1.100.0",
+      "published": "2026-12-28T10:09:20.524Z",
+      "latest_tag": "1.100.0",
+      "integrity": "sha512-H4qvhfPkVKiO5sA2WH3eE9u2fqd+222aNgyY4lAH7RxtantE5LC1XR47lS6nvD53OTFADyifrVwMB2/+GIiymA==",
+      "source": "https://registry.npmjs.org/oxlint"
+    },
+    "perfect-freehand": {
+      "version": "1.2.3",
+      "published": "2026-02-01T00:51:54.453Z",
+      "latest_tag": "1.2.3",
+      "integrity": "sha512-bHZSfqDHGNlPpgH2yxXgPHlQSPpEbo+qg7li0M78J9vNAi2yjwLeA4x79BEQhX44lEWpCLSFCeRZwpw0niiXPA==",
+      "source": "https://registry.npmjs.org/perfect-freehand"
+    },
+    "pg": {
+      "version": "8.23.1",
+      "published": "2026-09-30T15:39:58.489Z",
+      "latest_tag": "8.23.1",
+      "integrity": "sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==",
+      "source": "https://registry.npmjs.org/pg"
+    },
+    "phosphor-svelte": {
+      "version": "3.1.1",
+      "published": "2026-10-09T04:10:44.762Z",
+      "latest_tag": "3.1.1",
+      "integrity": "sha512-M+CeN2s7YAFHWVxctLj41SyXsjWxoIoNi/rZ15XIYh9XEpbgJ2mE2hn54tA30l6WSagaBg2bA/OazlZJVDUkpQ==",
+      "source": "https://registry.npmjs.org/phosphor-svelte"
+    },
+    "pixi.js": {
+      "version": "8.24.0",
+      "published": "2026-12-18T20:32:48.553Z",
+      "latest_tag": "8.24.0",
+      "integrity": "sha512-7RiwAqZAtePa9t52rQkeP/thD6uvfo+mN3/ysJAdTvfYmYhB9Oe7DtDrQ0CZrM03j4dVUC5UbI2VBtGFY1potw==",
+      "source": "https://registry.npmjs.org/pixi.js"
+    },
+    "playwright": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:43:04.519Z",
+      "latest_tag": "1.66.1",
+      "integrity": "sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==",
+      "source": "https://registry.npmjs.org/playwright"
+    },
+    "playwright-core": {
+      "version": "1.66.1",
+      "published": "2026-12-17T23:46:01.714Z",
+      "latest_tag": "1.66.1",
+      "integrity": "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==",
+      "source": "https://registry.npmjs.org/playwright-core"
+    },
+    "pnpm": {
+      "version": "12.31.0",
+      "published": "2026-12-25T01:15:20.624Z",
+      "latest_tag": "12.31.0",
+      "integrity": "sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==",
+      "source": "https://registry.npmjs.org/pnpm"
+    },
+    "postgres": {
+      "version": "4.4.0",
+      "published": "2026-12-26T12:44:53.285Z",
+      "latest_tag": "4.4.0",
+      "integrity": "sha512-OR7jbRWqjJO0XIKDPkNF7la2bG0ANYGYsrdOsU/CuaPmU+ACp8KsUrlrRlXA6BghcImnLswCI3NZABcdguKs6w==",
+      "source": "https://registry.npmjs.org/postgres"
+    },
+    "postprocessing": {
+      "version": "6.39.7",
+      "published": "2026-12-31T15:37:07.121Z",
+      "latest_tag": "6.39.7",
+      "integrity": "sha512-bQtbvAM9GJmsdb0NNrchHwy0lLDp+ovcT1dOFceLh53OsAet5Q0UOcVNruj5DSeSb9XXC8mtdrFdTK/ngu3dqQ==",
+      "source": "https://registry.npmjs.org/postprocessing"
+    },
+    "prettier": {
+      "version": "3.10.3",
+      "published": "2026-12-14T03:00:08.820Z",
+      "latest_tag": "3.10.3",
+      "integrity": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==",
+      "source": "https://registry.npmjs.org/prettier"
+    },
+    "prettier-plugin-svelte": {
+      "version": "4.2.0",
+      "published": "2026-11-17T21:20:59.524Z",
+      "latest_tag": "4.2.0",
+      "integrity": "sha512-VgUFSR6+7/KLloVSIgKMwY/9OFxaixY/xsOBUCP95ZKaxSa6JBtLKzq6L1L/Tw6Jc1C7K+op7D1Yu5qD+YdPHA==",
+      "source": "https://registry.npmjs.org/prettier-plugin-svelte"
+    },
+    "roughjs": {
+      "version": "4.6.6",
+      "published": "2023-11-20T04:31:26.059Z",
+      "latest_tag": "4.6.6",
+      "integrity": "sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ==",
+      "source": "https://registry.npmjs.org/roughjs"
+    },
+    "runed": {
+      "version": "0.38.0",
+      "published": "2026-10-23T01:25:44.808Z",
+      "latest_tag": "0.38.0",
+      "integrity": "sha512-FHFj57uf23ORgObMisLloEsFSqP2TMzu7aGmbZSpX9NgVw1+HGoOnKTPuS4vZJ3Rk2QuFoLjt3osXAQdbMfgOw==",
+      "source": "https://registry.npmjs.org/runed"
+    },
+    "simplex-noise": {
+      "version": "4.0.3",
+      "published": "2024-07-26T17:06:40.882Z",
+      "latest_tag": "4.0.3",
+      "integrity": "sha512-qSE2I4AngLQG7BXqoZj51jokT4WUXe8mOBrvfOXpci8+6Yu44+/dD5zqDpOx3Ux792eamTd2lLcI8jqFntk/lg==",
+      "source": "https://registry.npmjs.org/simplex-noise"
+    },
+    "sv": {
+      "version": "1.13.0",
+      "published": "2026-12-31T09:46:50.585Z",
+      "latest_tag": "1.13.0",
+      "integrity": "sha512-yRFn05tD3JsLsXR6jPGaG/WiAVZ0NKZfwFFuR3+8mtFow2h+I0LuZAUpHxiUTbLokB46m5yJGeFKaj19CseI1g==",
+      "source": "https://registry.npmjs.org/sv"
+    },
+    "svelte": {
+      "version": "5.64.0",
+      "published": "2026-12-30T13:57:52.653Z",
+      "latest_tag": "5.64.0",
+      "integrity": "sha512-NBYzKfTyB0hUqW0JF5Ql5pLq/gJ4B8srUea1/rKucon2j9zqBiZ0777uJ+3OHoUgTYmbcjo80vzcrt3TMi0x5g==",
+      "source": "https://registry.npmjs.org/svelte"
+    },
+    "svelte-check": {
+      "version": "4.8.2",
+      "published": "2026-12-21T22:27:29.497Z",
+      "latest_tag": "4.8.2",
+      "integrity": "sha512-4r+Oc1KGMGNdlZxOADANFc53Mlqp0mMqo4JCpgAN512EQQ/5HeCZYJLKpFFOc+lBTkBWSJ/zTJ/PhdciMXM2ZQ==",
+      "source": "https://registry.npmjs.org/svelte-check"
+    },
+    "svelte-sonner": {
+      "version": "1.2.3",
+      "published": "2026-11-02T22:13:37.526Z",
+      "latest_tag": "1.2.3",
+      "integrity": "sha512-SjQaDI/k6L/ordD2w84XOkGv3kaZwyGRsJzR+lHW097/aJCaydvp63VblMTFsrakm58BxRjUSySK/BWH9jdY1Q==",
+      "source": "https://registry.npmjs.org/svelte-sonner"
+    },
+    "svg-path-properties": {
+      "version": "2.2.1",
+      "published": "2026-12-19T21:23:49.952Z",
+      "latest_tag": "2.2.1",
+      "integrity": "sha512-X78fq2U88TZjGIe5ZDMiAD42BR9N/JTlT1+cBCXL3mjylbQ0VL2OWEwvmr7xQNdFjz03WDOudMCdieA6ICadVw==",
+      "source": "https://registry.npmjs.org/svg-path-properties"
+    },
+    "tempus": {
+      "version": "1.0.0",
+      "published": "2026-07-29T14:33:25.282Z",
+      "latest_tag": "1.0.0",
+      "integrity": "sha512-yAtEKgbPwrenbvi4dvEFDUADRSZ5cHFqHIeFWQFEN5yrIRNhuBIl4lbTcukgy7KVgnr2qEOGabRixKQe0SCF9w==",
+      "source": "https://registry.npmjs.org/tempus"
+    },
+    "three": {
+      "version": "0.188.0",
+      "published": "2026-12-21T05:03:45.873Z",
+      "latest_tag": "0.188.0",
+      "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
+      "source": "https://registry.npmjs.org/three"
+    },
+    "tone": {
+      "version": "15.1.22",
+      "published": "2025-04-27T15:20:00.673Z",
+      "latest_tag": "15.1.22",
+      "integrity": "sha512-TCScAGD4sLsama5DjvTUXlLDXSqPealhL64nsdV1hhr6frPWve0DeSo63AKnSJwgfg55fhvxj0iPPRwPN5o0ag==",
+      "source": "https://registry.npmjs.org/tone"
+    },
+    "topojson-client": {
+      "version": "3.1.0",
+      "published": "2019-11-06T03:44:54.022Z",
+      "latest_tag": "3.1.0",
+      "integrity": "sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw==",
+      "source": "https://registry.npmjs.org/topojson-client"
+    },
+    "troika-three-text": {
+      "version": "0.54.0",
+      "published": "2026-11-25T16:26:25.744Z",
+      "latest_tag": "0.54.0",
+      "integrity": "sha512-QaVQcG3VOflkjIznBmRWEMmksac/6dW3BxWtypS0fkjB0TmeZuI8BJfz4927/5bEjZIvIhESeMRLtt6X4CXMMw==",
+      "source": "https://registry.npmjs.org/troika-three-text"
+    },
+    "typescript": {
+      "version": "7.1.2",
+      "published": "2026-12-17T21:07:07.951Z",
+      "latest_tag": "7.1.2",
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "source": "https://registry.npmjs.org/typescript"
+    },
+    "valibot": {
+      "version": "1.6.0",
+      "published": "2026-12-04T07:05:35.370Z",
+      "latest_tag": "1.6.0",
+      "integrity": "sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==",
+      "source": "https://registry.npmjs.org/valibot"
+    },
+    "vite": {
+      "version": "8.4.6",
+      "published": "2026-12-24T05:15:29.329Z",
+      "latest_tag": "8.4.6",
+      "integrity": "sha512-b1z0zEJbkB03Zew5iB1JBhEDjfukt/W8pSMyfe+nkXt6H5Etws8QMNrupnu2+sbvy8zwHmW7He47DrYXSgpdAw==",
+      "source": "https://registry.npmjs.org/vite"
+    },
+    "vite-plus": {
+      "version": "1.12.0",
+      "published": "2026-12-24T02:06:41.427Z",
+      "latest_tag": "1.12.0",
+      "integrity": "sha512-J0WhghI4/pbrmVAfdOOXcd7GdHJR2qyClgSLVPv/xY3OIw+vSmZ+WZctJTw2o2KMQfSvsSv1eFzHuR3q8vN+RA==",
+      "source": "https://registry.npmjs.org/vite-plus"
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "published": "2026-11-25T11:52:10.118Z",
+      "latest_tag": "5.1.2",
+      "integrity": "sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==",
+      "source": "https://registry.npmjs.org/vitest"
+    },
+    "world-atlas": {
+      "version": "2.0.2",
+      "published": "2019-09-05T17:16:29.393Z",
+      "latest_tag": "2.0.2",
+      "integrity": "sha512-IXfV0qwlKXpckz1FhwXVwKRjiIhOnWttOskm5CtxMsjgE/MXAYRHWJqgXOpM8IkcPBoXnyTU5lFHcYa5ChG0LQ==",
+      "source": "https://registry.npmjs.org/world-atlas"
+    }
+  },
+  "docker": {
+    "rust:1.101.0-bookworm": "sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19",
+    "node:26.15.1-bookworm": "sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be"
+  }
+}

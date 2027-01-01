@@ -8,7 +8,7 @@ const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const lock = read(lockPath);
 const dependencies = read(specPath).policy.package_pins;
 assert.deepEqual(dependencies, lock.npm_pinned_versions, 'grader pins differ from SAKAE_LOCK.json');
-assert.equal(dependencies.typescript, '7.0.2', 'this grader requires typescript@7.0.2');
+assert.equal(dependencies.typescript, '7.1.2', 'this grader requires typescript@7.1.2');
 const exact = /^\d+\.\d+\.\d+$/;
 for (const version of [...Object.values(dependencies), lock.local_toolchains.pnpm]) {
   assert.ok(exact.test(version) && version !== '0.0.0', 'invalid locked version ' + version);

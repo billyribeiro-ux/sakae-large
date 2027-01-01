@@ -20,7 +20,7 @@ from uuid import uuid4
 from stack_policy import locked_pins, project_lock, submitted_violations
 
 ROOT = Path(__file__).resolve().parent
-SPEC_HASH = "687e6e3c0061730757e4eabc425168c963e90494b11a7f55864571ebef5453e9"
+SPEC_HASH = "a32f0b60d3c4b866f21c8fe623f9a44115390d590ef1021c1a66925a89a38a2e"
 PILLARS = ("stack", "audit", "motion", "agent")
 HEX = re.compile("[0-9a-f]{64}")
 
