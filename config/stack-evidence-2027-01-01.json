@@ -591,6 +591,13 @@
       "integrity": "sha512-N+DSKtpecnWwbwQIYramNrksMGyoyG4mGs+75I+iJchk+ZkDTflPYtGSL1ZPDMUwCjVNC+Lt/qqpzj3/0qmVLQ==",
       "source": "https://registry.npmjs.org/@sveltejs%2fmcp"
     },
+    "@sveltejs/ts-content-mapper": {
+      "version": "0.2.2",
+      "published": "2026-12-21T22:25:03.405Z",
+      "latest_tag": "0.2.2",
+      "integrity": "sha512-BgamNV0e1Pn+3sPRjkfsPCT0ny0YAYPcWJedRLt+bF0ZDw4G9vbvh1kVRxX2ILIcoc5yDAU74xlgXDr9/M3fbw==",
+      "source": "https://registry.npmjs.org/@sveltejs%2fts-content-mapper"
+    },
     "@sveltejs/vite-plugin-svelte": {
       "version": "7.4.0",
       "published": "2026-12-21T19:26:45.006Z",
@@ -927,6 +934,13 @@
       "integrity": "sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ==",
       "source": "https://registry.npmjs.org/drizzle-orm"
     },
+    "eslint": {
+      "version": "10.17.0",
+      "published": "2026-12-11T19:40:36.107Z",
+      "latest_tag": "10.17.0",
+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+      "source": "https://registry.npmjs.org/eslint"
+    },
     "fflate": {
       "version": "0.8.4",
       "published": "2026-12-07T05:46:00.168Z",
@@ -940,6 +954,13 @@
       "latest_tag": "0.4.2",
       "integrity": "sha512-79RkJe3rA4nvRCVc2uXjj7U/BAUq84TS3KHn6c0Hr9K64vhj83ZNLUziNx4pJoBumSPhOl5VjH+Z0uhi+eE8Uw==",
       "source": "https://registry.npmjs.org/flubber"
+    },
+    "formdata-node": {
+      "version": "6.0.3",
+      "published": "2023-10-24T21:55:05.888Z",
+      "latest_tag": "6.0.3",
+      "integrity": "sha512-8e1++BCiTzUno9v5IZ2J6bv4RU+3UKDmqWUQD0MIMVCd9AdhWkO1gw57oo1mNEX1dMq2EGI+FbWz4B92pscSQg==",
+      "source": "https://registry.npmjs.org/formdata-node"
     },
     "gl-matrix": {
       "version": "3.4.4",
@@ -1206,6 +1227,13 @@
       "latest_tag": "0.54.0",
       "integrity": "sha512-QaVQcG3VOflkjIznBmRWEMmksac/6dW3BxWtypS0fkjB0TmeZuI8BJfz4927/5bEjZIvIhESeMRLtt6X4CXMMw==",
       "source": "https://registry.npmjs.org/troika-three-text"
+    },
+    "tsx": {
+      "version": "4.23.18",
+      "published": "2026-12-29T15:08:03.278Z",
+      "latest_tag": "4.23.18",
+      "integrity": "sha512-nnoZb/d0N0Ix36f3lezKPIpiT2LGhUkEHuxApoHhHr4O6qujuljcjdTKmkqPFUAUABUn5pT0BArUZVPMKDK5Wg==",
+      "source": "https://registry.npmjs.org/tsx"
     },
     "typescript": {
       "version": "7.1.2",

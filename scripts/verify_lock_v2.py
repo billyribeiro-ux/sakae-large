@@ -209,6 +209,7 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
             "@types/node": local_tc.get("node_types"),
             "@sveltejs/mcp": local_tc.get("svelte_mcp"),
             "svelte-check": local_tc.get("svelte_check"),
+            "@sveltejs/ts-content-mapper": local_tc.get("svelte_ts_content_mapper"),
         }.items()
         if v
     }
@@ -308,6 +309,8 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
         findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": f"svelte/compiler smoke failed: {smoke_out!r}"})
 
     has_content_mapper = (TOOLCHAIN_V2 / "node_modules" / "@sveltejs" / "ts-content-mapper" / "package.json").is_file()
+    if not has_content_mapper or "@sveltejs/ts-content-mapper" not in deps:
+        findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": "Missing Svelte TypeScript content mapper"})
 
     receipt.update({
         "direct_packages_verified": len(deps),
@@ -323,14 +326,14 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
 
     if run_route_check:
         try:
-            receipt["route_checks"] = _verify_route_types_v2(TOOLCHAIN_V2, run_svelte_check=has_content_mapper)
+            receipt["route_checks"] = _verify_route_types_v2(TOOLCHAIN_V2)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             findings.append({"severity": "P0", "scope": ".offline_toolchain_v2/route_checks", "issue": str(exc)})
 
     return receipt, findings
 
 
-def _verify_route_types_v2(project: Path, *, run_svelte_check: bool = False) -> dict[str, Any]:
+def _verify_route_types_v2(project: Path) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="sakae-v2-route-") as directory:
         fixture = Path(directory)
         modules = fixture / "node_modules"
@@ -393,11 +396,14 @@ def _verify_route_types_v2(project: Path, *, run_svelte_check: bool = False) -> 
             tsc, (1, 2), ("src/routes/item/[id]/control.ts", "TS2322", "Type 'number' is not assignable to type 'string'")
         )
         control.unlink()
-        if run_svelte_check:
-            sc = ["node_modules/svelte-check/bin/svelte-check", "--tsconfig", "./tsconfig.json"]
-            checks["valid_route_svelte_check"] = run(sc, (0,))
-            page.write_text(valid.replace("data.count.toFixed()", "data.count.toUpperCase()"), encoding="utf-8")
-            checks["invalid_route_svelte_check"] = run(sc, (1,), ("+page.svelte", "toUpperCase"))
+        tsconfig = fixture / "tsconfig.json"
+        config = json.loads(tsconfig.read_text())
+        config["contentMappers"] = [{"package": "@sveltejs/ts-content-mapper"}]
+        tsconfig.write_text(json.dumps(config))
+        sc = ["node_modules/svelte-check/bin/svelte-check", "--tsconfig", "./tsconfig.json", "--fail-on-warnings"]
+        checks["valid_route_svelte_check"] = run(sc, (0,))
+        page.write_text(valid.replace("data.count.toFixed()", "data.count.toUpperCase()"), encoding="utf-8")
+        checks["invalid_route_svelte_check"] = run(sc, (1,), ("+page.svelte", "toUpperCase"))
         return checks
 
 

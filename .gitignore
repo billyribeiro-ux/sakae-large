@@ -21,6 +21,7 @@ trainer/releases/
 *.safetensors
 *.pt
 *.jsonl
+!evals/benchmarks/motion_filmstrip_bench_20.jsonl
 *.png
 *.jpg
 *.webp
