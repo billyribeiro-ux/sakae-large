@@ -1,6 +1,6 @@
 # Build from the repository root with -f evals/grader.Dockerfile.
-FROM rust:1.100.0-bookworm AS rust
-FROM node:26.13.1-bookworm
+FROM rust:1.101.0-bookworm AS rust
+FROM node:26.15.1-bookworm
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PLAYWRIGHT_BROWSERS_PATH=/opt/browsers

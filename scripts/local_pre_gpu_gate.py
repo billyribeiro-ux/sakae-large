@@ -5,7 +5,7 @@ Modular 5-stage fail-closed local gate before any cloud GPU spend:
   1. --check-parity    : rendering.py + chat_template.jinja vs forge-acp/{omlx,acp,tools}.rs
                          + 0 empty/double <think>, 0 stripped active-loop rc, 0 parallel bursts,
                          0 blind edits, 0 unknown/legacy tools, 0 VLM [image, text] inversions.
-  2. --check-compilers : svelte/compiler 5.60 (runes: true, 0 warnings), tsc 7.0.2 / Node 26
+  2. --check-compilers : svelte/compiler 5.64.0 (runes: true, 0 warnings), tsc 7.1.2 / Node 26
                          stripTypeScriptTypes, oxlint 1.96, rustc --edition 2024 --test + exec,
                          SAKAE_LOCK policy leaks, and svelte-autofixer cluster attestation.
   3. --check-leakage   : 0% leakage vs frozen benchmarks (SAB70, eval_44, arena_briefs_20,
@@ -936,7 +936,7 @@ def run_check_compilers(splits: dict[str, Path], attestation_path: Path | None) 
                     elif fl.endswith(".rs") or fl in ("rs", "rust"):
                         rust_files.append((f"{rid}:{fname}", code))
 
-    # 1. Batched Svelte 5.60 compiler (runes: true, 0 warnings)
+    # 1. Batched Svelte 5.64.0 compiler (runes: true, 0 warnings)
     sv_res = {"total": len(svelte_files), "compile_ok": 0, "zero_warn_ok": 0, "errors": 0, "warnings": 0}
     if svelte_files:
         with tempfile.TemporaryDirectory(prefix="sakae_gate_sv_") as td:
@@ -969,7 +969,7 @@ console.log(JSON.stringify({{ compile_ok, zero_warn_ok, errors, warnings }}));
             out = subprocess.check_output(["node", "--input-type=module", "-e", js], text=True, timeout=180)
             sv_res.update(json.loads(out.strip().splitlines()[-1]))
 
-    # 2. Node 26 stripTypeScriptTypes + tsc 7.0.2 (--noEmit --strict) + oxlint
+    # 2. Node 26 stripTypeScriptTypes + tsc 7.1.2 (--noEmit --strict) + oxlint
     ts_res: dict[str, Any] = {
         "total": len(ts_files),
         "strip_ok": 0,

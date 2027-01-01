@@ -40,7 +40,7 @@ EVAL_DIR = Path("/content/g4_eval")
 OUT_ROOT = EVAL_DIR / "results"
 
 ARENA_SYS_PROMPT = (
-    "You are Sakae, a Principal Svelte 5.60.2 + SvelteKit 3.5.2 + Vanilla CSS engineer. "
+    "You are Sakae, a Principal Svelte 5.64.0 + SvelteKit 3.7.1 + Vanilla CSS engineer. "
     "Use Svelte 5 runes ($state, $derived, $props, $effect, {@attach}), "
     "pure scoped OKLCH CSS (NO Tailwind, NO @apply), phosphor-svelte/@iconify/svelte/inline SVG (NO Lucide), pnpm/vp only."
 )

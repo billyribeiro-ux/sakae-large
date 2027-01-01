@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
 """Fail-closed v2 Lock & Infrastructure Verifier for Sakae Large.
 
-Complements the frozen v1 verifier (`verify_lock.py`, untouched) by validating:
-  1. Frozen v1 alignment: `SAKAE_LOCK.json` npm_pinned_versions == `evals/benchmark_spec.json`
-     policy.package_pins (`typescript@7.0.2`), ensuring frozen evals/grader tests stay green.
-  2. Live Dec 2026 v2 lock (`config/SAKAE_LOCK_V2.json`) vs `.offline_toolchain_v2/`:
-     - Exact installed package versions for all shared packages (`svelte@5.61.0`,
-       `@sveltejs/kit@3.5.2`, `typescript@7.1.1-rc`, `valibot@1.6.0`, `vite@8.4.2`,
-       `vite-plus@1.10.0`, `svelte-check@4.8.0`, `oxlint@1.97.0`, etc.).
-     - Live `tsc --version`, `oxlint --version`, `svelte-check --version`.
-     - Live `svelte/compiler` (`runes: true`, 0 warnings) + `svelte-kit sync` + `tsc --noEmit`
-       route-typecheck integration test (both valid pass and invalid fail-closed check).
+Checks the benchmark and both project locks against the pinned toolchain.
+  1. Project lock and benchmark package versions must match.
+  2. The offline toolchain must resolve the exact direct dependencies and pass
+     live CLI, compiler and route checks. svelte-check is verifier tooling only.
   3. Zero banned packages (`tailwindcss*`, `lucide*`) and zero `@apply` in tracked workstreams.
   4. Bonsai 2.5 end-to-end locks (MTP preservation, vision-freeze guard `248056`, `min_p=0.0`).
   5. Cryptographic `chat_template.jinja` parity across `trainer/rendering.py`,
@@ -49,11 +43,11 @@ def verify_v1_evals_alignment(lock_v1: dict[str, Any], spec: dict[str, Any]) -> 
     findings: list[dict[str, Any]] = []
     v1_pins = lock_v1.get("npm_pinned_versions") or {}
     spec_pins = (spec.get("policy") or {}).get("package_pins") or {}
-    if v1_pins.get("typescript") != "7.0.2":
+    if v1_pins.get("typescript") != "7.1.2":
         findings.append({
             "severity": "P0",
             "scope": "SAKAE_LOCK.json",
-            "issue": f"Frozen v1 lock must pin typescript@7.0.2 (found {v1_pins.get('typescript')!r})",
+            "issue": f"Project lock must pin typescript@7.1.2 (found {v1_pins.get('typescript')!r})",
         })
     if v1_pins != spec_pins:
         only_lock = sorted(set(v1_pins) - set(spec_pins))
@@ -214,6 +208,7 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
         for k, v in {
             "@types/node": local_tc.get("node_types"),
             "@sveltejs/mcp": local_tc.get("svelte_mcp"),
+            "svelte-check": local_tc.get("svelte_check"),
         }.items()
         if v
     }
@@ -296,8 +291,8 @@ def verify_toolchain_v2(lock_v2: dict[str, Any], *, run_route_check: bool) -> tu
     sc_ver = subprocess.check_output(
         ["node", "node_modules/svelte-check/bin/svelte-check", "--version"], cwd=TOOLCHAIN_V2, text=True, timeout=15
     ).strip()
-    if pinned["svelte-check"] not in sc_ver:
-        findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": f"svelte-check returned {sc_ver!r}, expected {pinned['svelte-check']}"})
+    if local_tc_pkg_pins["svelte-check"] not in sc_ver:
+        findings.append({"severity": "P0", "scope": ".offline_toolchain_v2", "issue": f"svelte-check returned {sc_ver!r}, expected {local_tc_pkg_pins['svelte-check']}"})
 
     # Verify live svelte/compiler runes compile with 0 warnings
     svelte_smoke = (
@@ -460,6 +455,9 @@ def main() -> int:
 
     findings: list[dict[str, Any]] = []
     findings.extend(verify_v1_evals_alignment(lock_v1, spec))
+    for key in ("npm_pinned_versions", "rust_crate_pinned_versions"):
+        if lock_v1.get(key) != lock_v2.get(key):
+            findings.append({"severity": "P0", "scope": key, "issue": "Project locks disagree"})
     wire_receipt, wire_findings = verify_template_and_manifest_parity(lock_v2, manifest)
     findings.extend(wire_findings)
     findings.extend(verify_bonsai_locks(lock_v1))
